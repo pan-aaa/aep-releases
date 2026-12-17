@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .locals 0
 
-    .line 339
+    .line 424
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,7 +32,7 @@
 .method public accept(Ljava/io/File;Ljava/lang/String;)Z
     .locals 0
 
-    .line 340
+    .line 425
     const-string p1, "diag-"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z

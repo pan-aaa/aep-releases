@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->onClick(Landroid/view/View;)V
+    value = Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->open()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
     .locals 0
 
-    .line 299
+    .line 474
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$2;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 300
+    .line 475
     iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$2;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;
 
     invoke-virtual {p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;

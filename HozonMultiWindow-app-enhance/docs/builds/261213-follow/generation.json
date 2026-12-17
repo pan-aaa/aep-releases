@@ -1,0 +1,718 @@
+{
+  "status": "passed-scoped-compile-dex-assembly",
+  "classCount": 18,
+  "sources": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\music\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics.java",
+      "bytes": 16546,
+      "sha256": "92b7e8af1afbab353c0b39f1af68f8650a8f13942e938abab6bec25e540ff9dd"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\music\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower.java",
+      "bytes": 28492,
+      "sha256": "bbc7b4145789c6b5c45d42d6de77d1bef60328eeb797124787358bc969fb2c7c"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\music\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner.java",
+      "bytes": 36342,
+      "sha256": "f1c976a71476a1461be60ac2db2738b1347335ac1a41fc8f889e7845da9ff05b"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\export_music_arbitration.py",
+      "bytes": 4683,
+      "sha256": "6c211f9403651b91e65862c36c81c1ca86ff414b36bbc83e351e2bd55801d2d5"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\offline_music_export.py",
+      "bytes": 33582,
+      "sha256": "bc47e7884298a1f476a7659b5bdd766cf73abeaae4e0314b6ddedd3eb6f44208"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\f10_contract.py",
+      "bytes": 8738,
+      "sha256": "1cd1700e5df08b8fb40c7de94c0960882deb0fe2235ba0a82a9ab96cea4eb5bb"
+    }
+  ],
+  "generated": {
+    "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$1;": {
+      "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics$1.smali",
+      "bytes": 1105,
+      "sha256": "ccbc92e5a22b45aef036fc011fca09ba62215714e1f2c3d60126a50966541a22"
+    },
+    "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;": {
+      "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics$2.smali",
+      "bytes": 2394,
+      "sha256": "221fdd2025ab089fb479548e76c07ddf7076b36bbb2993adc6254bb2efb1f26d"
+    },
+    "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$3;": {
+      "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics$3.smali",
+      "bytes": 2166,
+      "sha256": "00570c5642de1f18bc9f0dd2a860dd5ccd25942d477e4fc5fe53ceab9afc38e8"
+    },
+    "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;": {
+      "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics.smali",
+      "bytes": 90645,
+      "sha256": "2386df3e190272b06fb411b088470c4d318ef22a4ba72da58bcd6d509a927e58"
+    },
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$1;": {
+      "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$1.smali",
+      "bytes": 1864,
+      "sha256": "d79b98bd755fade4973fc65ba0bb3d14ee7c913d089e54b4b00825a370ace44f"
+    },
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;": {
+      "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$Sample.smali",
+      "bytes": 14626,
+      "sha256": "65220f590205d9adf8ffcdd8b0eb73e48916548616b5def8fe32e58cdc5323fb"
+    },
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1;": {
+      "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$Watch$1.smali",
+      "bytes": 9067,
+      "sha256": "5283d97cca687de7abd21fe6cafa2ebf15d9bc88de248be753629c5680945eeb"
+    },
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;": {
+      "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$Watch.smali",
+      "bytes": 10931,
+      "sha256": "3405a31df7d2e380ee93c77fe902386e819cd3eebc904c54634f5e504b3d3370"
+    },
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;": {
+      "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower.smali",
+      "bytes": 121354,
+      "sha256": "6a75499fa0f4ee4a3257ca708260169b4e3f7d4588d3b0b6e638a8bd49ee203e"
+    },
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$1;": {
+      "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$1.smali",
+      "bytes": 1886,
+      "sha256": "7b10b02ba7cfaa5b9cf1ce4514db4f1a724058dca548533f6d006e3a9bb67791"
+    },
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Descriptor;": {
+      "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Descriptor.smali",
+      "bytes": 5811,
+      "sha256": "f8246bbf94b42164a15df8f2ab292c99b66a7f181d86a9a9f62b2b38b4faaed2"
+    },
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;": {
+      "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Identity.smali",
+      "bytes": 9404,
+      "sha256": "a78746ea078e3e1341bfe3eddb2e6027b3409459f9de844b7e707c86935993d1"
+    },
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Proof;": {
+      "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Proof.smali",
+      "bytes": 7864,
+      "sha256": "1e1c1ddb1c6cbe835d9262464b5796e55141aa94d8012115171cff4941839919"
+    },
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Scan;": {
+      "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Scan.smali",
+      "bytes": 1043,
+      "sha256": "90d0dd89dc7847ba9a9f7623b9d7001ea3c4a44aadec37c2c91b71ea2f6d2c79"
+    },
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Seed;": {
+      "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Seed.smali",
+      "bytes": 1848,
+      "sha256": "5183c1eb58470474dd21d366f898b9d6b0857c068509aaf3fcd7070822b0de58"
+    },
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1;": {
+      "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Subscription$1.smali",
+      "bytes": 7805,
+      "sha256": "a1f69178c845a414601c13a4c95fc0cd39a74907dd39a33c5e8259c7e54cf7e6"
+    },
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;": {
+      "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Subscription.smali",
+      "bytes": 4798,
+      "sha256": "2d9d9c3b29944d55b07bbb4646153e857913276a28364ef9a4a0f1f611bc0b34"
+    },
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;": {
+      "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner.smali",
+      "bytes": 185933,
+      "sha256": "ab8a1f07ef2d7ebff2491625536e938ee748e21587e920ecd30c6dd717e36677"
+    }
+  },
+  "dex": {
+    "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\dex\\classes.dex",
+    "bytes": 51800,
+    "sha256": "ea877b7bfdf18aba8751234b9ccebb685d4ddbe881246593ad2f4a6eaaa1304f"
+  },
+  "packageAbi": {
+    "121": [
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$1;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$1.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics$1.smali",
+        "before": "e8667d5993f886983a7f8ae60df13f60f98e86d0d608eda8ccd0a46cec9de9fe",
+        "after": "ccbc92e5a22b45aef036fc011fca09ba62215714e1f2c3d60126a50966541a22",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics$1.smali",
+          "bytes": 1105,
+          "sha256": "ccbc92e5a22b45aef036fc011fca09ba62215714e1f2c3d60126a50966541a22"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics$2.smali",
+        "before": "a26c02667b8b03ab322967182264b86e17b43b84b04b9f241657596cfff7d179",
+        "after": "221fdd2025ab089fb479548e76c07ddf7076b36bbb2993adc6254bb2efb1f26d",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics$2.smali",
+          "bytes": 2394,
+          "sha256": "221fdd2025ab089fb479548e76c07ddf7076b36bbb2993adc6254bb2efb1f26d"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$3;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$3.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics$3.smali",
+        "before": "4a9359b3ad0b149635ca2364724a33475523a01dc0f9752e5cb51f11044fbd3f",
+        "after": "00570c5642de1f18bc9f0dd2a860dd5ccd25942d477e4fc5fe53ceab9afc38e8",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics$3.smali",
+          "bytes": 2166,
+          "sha256": "00570c5642de1f18bc9f0dd2a860dd5ccd25942d477e4fc5fe53ceab9afc38e8"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics.smali",
+        "before": "5e8e17040e902611f0133782b59782a398c6ab9dbf27c901b7d8fa21069a73b1",
+        "after": "2386df3e190272b06fb411b088470c4d318ef22a4ba72da58bcd6d509a927e58",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics.smali",
+          "bytes": 90645,
+          "sha256": "2386df3e190272b06fb411b088470c4d318ef22a4ba72da58bcd6d509a927e58"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$1;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$1.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$1.smali",
+        "before": "d79b98bd755fade4973fc65ba0bb3d14ee7c913d089e54b4b00825a370ace44f",
+        "after": "d79b98bd755fade4973fc65ba0bb3d14ee7c913d089e54b4b00825a370ace44f",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$1.smali",
+          "bytes": 1864,
+          "sha256": "d79b98bd755fade4973fc65ba0bb3d14ee7c913d089e54b4b00825a370ace44f"
+        },
+        "changed": false
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$Sample.smali",
+        "before": "7caac815878eb1b02bd73e0f41b04454bb29adade0606f4e11789668d6a57c43",
+        "after": "65220f590205d9adf8ffcdd8b0eb73e48916548616b5def8fe32e58cdc5323fb",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$Sample.smali",
+          "bytes": 14626,
+          "sha256": "65220f590205d9adf8ffcdd8b0eb73e48916548616b5def8fe32e58cdc5323fb"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$Watch$1.smali",
+        "before": "809cece7a33eb27b56cd7080b2eb405ab4d278ff9d1f74715239e643534b45b6",
+        "after": "5283d97cca687de7abd21fe6cafa2ebf15d9bc88de248be753629c5680945eeb",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$Watch$1.smali",
+          "bytes": 9067,
+          "sha256": "5283d97cca687de7abd21fe6cafa2ebf15d9bc88de248be753629c5680945eeb"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$Watch.smali",
+        "before": "ad8908a565d43b311d26b8fba900abcfa2c0fa6c624dbc7f68241aadcaeea0f2",
+        "after": "3405a31df7d2e380ee93c77fe902386e819cd3eebc904c54634f5e504b3d3370",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$Watch.smali",
+          "bytes": 10931,
+          "sha256": "3405a31df7d2e380ee93c77fe902386e819cd3eebc904c54634f5e504b3d3370"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower.smali",
+        "before": "5c7640e3f8a50beec10a5b2c6f0fda842ecbb4c83b716f774b03d1a0857b7fb0",
+        "after": "6a75499fa0f4ee4a3257ca708260169b4e3f7d4588d3b0b6e638a8bd49ee203e",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower.smali",
+          "bytes": 121354,
+          "sha256": "6a75499fa0f4ee4a3257ca708260169b4e3f7d4588d3b0b6e638a8bd49ee203e"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$1;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$1.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$1.smali",
+        "before": "7b10b02ba7cfaa5b9cf1ce4514db4f1a724058dca548533f6d006e3a9bb67791",
+        "after": "7b10b02ba7cfaa5b9cf1ce4514db4f1a724058dca548533f6d006e3a9bb67791",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$1.smali",
+          "bytes": 1886,
+          "sha256": "7b10b02ba7cfaa5b9cf1ce4514db4f1a724058dca548533f6d006e3a9bb67791"
+        },
+        "changed": false
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Descriptor;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Descriptor.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Descriptor.smali",
+        "before": "a4b41d6c9c76a8b98da79c2b852244eaf8c75865fe7554cf4d8d6176f0dd5835",
+        "after": "f8246bbf94b42164a15df8f2ab292c99b66a7f181d86a9a9f62b2b38b4faaed2",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Descriptor.smali",
+          "bytes": 5811,
+          "sha256": "f8246bbf94b42164a15df8f2ab292c99b66a7f181d86a9a9f62b2b38b4faaed2"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Identity.smali",
+        "before": "0f22ba4cca686466af95f1bcd5e1f5d37b307b02a0063bdc8b0ef1a04a5fc2b4",
+        "after": "a78746ea078e3e1341bfe3eddb2e6027b3409459f9de844b7e707c86935993d1",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Identity.smali",
+          "bytes": 9404,
+          "sha256": "a78746ea078e3e1341bfe3eddb2e6027b3409459f9de844b7e707c86935993d1"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Proof;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Proof.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Proof.smali",
+        "before": "1e1c1ddb1c6cbe835d9262464b5796e55141aa94d8012115171cff4941839919",
+        "after": "1e1c1ddb1c6cbe835d9262464b5796e55141aa94d8012115171cff4941839919",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Proof.smali",
+          "bytes": 7864,
+          "sha256": "1e1c1ddb1c6cbe835d9262464b5796e55141aa94d8012115171cff4941839919"
+        },
+        "changed": false
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Scan;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Scan.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Scan.smali",
+        "before": "f7101c6bc1fc2211b5a0c50f0b89b91dfc0da3b2fe0c4b8e89d4642013b4aac2",
+        "after": "90d0dd89dc7847ba9a9f7623b9d7001ea3c4a44aadec37c2c91b71ea2f6d2c79",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Scan.smali",
+          "bytes": 1043,
+          "sha256": "90d0dd89dc7847ba9a9f7623b9d7001ea3c4a44aadec37c2c91b71ea2f6d2c79"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Seed;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Seed.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Seed.smali",
+        "before": "5183c1eb58470474dd21d366f898b9d6b0857c068509aaf3fcd7070822b0de58",
+        "after": "5183c1eb58470474dd21d366f898b9d6b0857c068509aaf3fcd7070822b0de58",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Seed.smali",
+          "bytes": 1848,
+          "sha256": "5183c1eb58470474dd21d366f898b9d6b0857c068509aaf3fcd7070822b0de58"
+        },
+        "changed": false
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Subscription$1.smali",
+        "before": "4420250682b483e1a33c219641ec7eefdb3f27bbb7a98dbfb27e9d3fe339d491",
+        "after": "a1f69178c845a414601c13a4c95fc0cd39a74907dd39a33c5e8259c7e54cf7e6",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Subscription$1.smali",
+          "bytes": 7805,
+          "sha256": "a1f69178c845a414601c13a4c95fc0cd39a74907dd39a33c5e8259c7e54cf7e6"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Subscription.smali",
+        "before": "d9239b725e397d0cc40e3bd342d7a50b8010ad1b90423fd3a87e80f99d3ebfc9",
+        "after": "2d9d9c3b29944d55b07bbb4646153e857913276a28364ef9a4a0f1f611bc0b34",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Subscription.smali",
+          "bytes": 4798,
+          "sha256": "2d9d9c3b29944d55b07bbb4646153e857913276a28364ef9a4a0f1f611bc0b34"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner.smali",
+        "before": "6f42cd46b929525d6739ae7d588cf3075ca5c917be7c014523220a28c30732cd",
+        "after": "ab8a1f07ef2d7ebff2491625536e938ee748e21587e920ecd30c6dd717e36677",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner.smali",
+          "bytes": 185933,
+          "sha256": "ab8a1f07ef2d7ebff2491625536e938ee748e21587e920ecd30c6dd717e36677"
+        },
+        "changed": true
+      }
+    ],
+    "131": [
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$1;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$1.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\131\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics$1.smali",
+        "before": "e8667d5993f886983a7f8ae60df13f60f98e86d0d608eda8ccd0a46cec9de9fe",
+        "after": "ccbc92e5a22b45aef036fc011fca09ba62215714e1f2c3d60126a50966541a22",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics$1.smali",
+          "bytes": 1105,
+          "sha256": "ccbc92e5a22b45aef036fc011fca09ba62215714e1f2c3d60126a50966541a22"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\131\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics$2.smali",
+        "before": "a26c02667b8b03ab322967182264b86e17b43b84b04b9f241657596cfff7d179",
+        "after": "221fdd2025ab089fb479548e76c07ddf7076b36bbb2993adc6254bb2efb1f26d",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics$2.smali",
+          "bytes": 2394,
+          "sha256": "221fdd2025ab089fb479548e76c07ddf7076b36bbb2993adc6254bb2efb1f26d"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$3;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$3.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\131\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics$3.smali",
+        "before": "4a9359b3ad0b149635ca2364724a33475523a01dc0f9752e5cb51f11044fbd3f",
+        "after": "00570c5642de1f18bc9f0dd2a860dd5ccd25942d477e4fc5fe53ceab9afc38e8",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics$3.smali",
+          "bytes": 2166,
+          "sha256": "00570c5642de1f18bc9f0dd2a860dd5ccd25942d477e4fc5fe53ceab9afc38e8"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\131\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics.smali",
+        "before": "5e8e17040e902611f0133782b59782a398c6ab9dbf27c901b7d8fa21069a73b1",
+        "after": "2386df3e190272b06fb411b088470c4d318ef22a4ba72da58bcd6d509a927e58",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics.smali",
+          "bytes": 90645,
+          "sha256": "2386df3e190272b06fb411b088470c4d318ef22a4ba72da58bcd6d509a927e58"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$1;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$1.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\131\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$1.smali",
+        "before": "d79b98bd755fade4973fc65ba0bb3d14ee7c913d089e54b4b00825a370ace44f",
+        "after": "d79b98bd755fade4973fc65ba0bb3d14ee7c913d089e54b4b00825a370ace44f",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$1.smali",
+          "bytes": 1864,
+          "sha256": "d79b98bd755fade4973fc65ba0bb3d14ee7c913d089e54b4b00825a370ace44f"
+        },
+        "changed": false
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\131\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$Sample.smali",
+        "before": "7caac815878eb1b02bd73e0f41b04454bb29adade0606f4e11789668d6a57c43",
+        "after": "65220f590205d9adf8ffcdd8b0eb73e48916548616b5def8fe32e58cdc5323fb",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$Sample.smali",
+          "bytes": 14626,
+          "sha256": "65220f590205d9adf8ffcdd8b0eb73e48916548616b5def8fe32e58cdc5323fb"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\131\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$Watch$1.smali",
+        "before": "809cece7a33eb27b56cd7080b2eb405ab4d278ff9d1f74715239e643534b45b6",
+        "after": "5283d97cca687de7abd21fe6cafa2ebf15d9bc88de248be753629c5680945eeb",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$Watch$1.smali",
+          "bytes": 9067,
+          "sha256": "5283d97cca687de7abd21fe6cafa2ebf15d9bc88de248be753629c5680945eeb"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\131\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$Watch.smali",
+        "before": "ad8908a565d43b311d26b8fba900abcfa2c0fa6c624dbc7f68241aadcaeea0f2",
+        "after": "3405a31df7d2e380ee93c77fe902386e819cd3eebc904c54634f5e504b3d3370",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$Watch.smali",
+          "bytes": 10931,
+          "sha256": "3405a31df7d2e380ee93c77fe902386e819cd3eebc904c54634f5e504b3d3370"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\131\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower.smali",
+        "before": "5c7640e3f8a50beec10a5b2c6f0fda842ecbb4c83b716f774b03d1a0857b7fb0",
+        "after": "6a75499fa0f4ee4a3257ca708260169b4e3f7d4588d3b0b6e638a8bd49ee203e",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower.smali",
+          "bytes": 121354,
+          "sha256": "6a75499fa0f4ee4a3257ca708260169b4e3f7d4588d3b0b6e638a8bd49ee203e"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$1;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$1.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\131\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$1.smali",
+        "before": "7b10b02ba7cfaa5b9cf1ce4514db4f1a724058dca548533f6d006e3a9bb67791",
+        "after": "7b10b02ba7cfaa5b9cf1ce4514db4f1a724058dca548533f6d006e3a9bb67791",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$1.smali",
+          "bytes": 1886,
+          "sha256": "7b10b02ba7cfaa5b9cf1ce4514db4f1a724058dca548533f6d006e3a9bb67791"
+        },
+        "changed": false
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Descriptor;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Descriptor.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\131\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Descriptor.smali",
+        "before": "a4b41d6c9c76a8b98da79c2b852244eaf8c75865fe7554cf4d8d6176f0dd5835",
+        "after": "f8246bbf94b42164a15df8f2ab292c99b66a7f181d86a9a9f62b2b38b4faaed2",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Descriptor.smali",
+          "bytes": 5811,
+          "sha256": "f8246bbf94b42164a15df8f2ab292c99b66a7f181d86a9a9f62b2b38b4faaed2"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\131\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Identity.smali",
+        "before": "0f22ba4cca686466af95f1bcd5e1f5d37b307b02a0063bdc8b0ef1a04a5fc2b4",
+        "after": "a78746ea078e3e1341bfe3eddb2e6027b3409459f9de844b7e707c86935993d1",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Identity.smali",
+          "bytes": 9404,
+          "sha256": "a78746ea078e3e1341bfe3eddb2e6027b3409459f9de844b7e707c86935993d1"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Proof;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Proof.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\131\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Proof.smali",
+        "before": "1e1c1ddb1c6cbe835d9262464b5796e55141aa94d8012115171cff4941839919",
+        "after": "1e1c1ddb1c6cbe835d9262464b5796e55141aa94d8012115171cff4941839919",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Proof.smali",
+          "bytes": 7864,
+          "sha256": "1e1c1ddb1c6cbe835d9262464b5796e55141aa94d8012115171cff4941839919"
+        },
+        "changed": false
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Scan;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Scan.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\131\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Scan.smali",
+        "before": "f7101c6bc1fc2211b5a0c50f0b89b91dfc0da3b2fe0c4b8e89d4642013b4aac2",
+        "after": "90d0dd89dc7847ba9a9f7623b9d7001ea3c4a44aadec37c2c91b71ea2f6d2c79",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Scan.smali",
+          "bytes": 1043,
+          "sha256": "90d0dd89dc7847ba9a9f7623b9d7001ea3c4a44aadec37c2c91b71ea2f6d2c79"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Seed;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Seed.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\131\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Seed.smali",
+        "before": "5183c1eb58470474dd21d366f898b9d6b0857c068509aaf3fcd7070822b0de58",
+        "after": "5183c1eb58470474dd21d366f898b9d6b0857c068509aaf3fcd7070822b0de58",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Seed.smali",
+          "bytes": 1848,
+          "sha256": "5183c1eb58470474dd21d366f898b9d6b0857c068509aaf3fcd7070822b0de58"
+        },
+        "changed": false
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\131\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Subscription$1.smali",
+        "before": "4420250682b483e1a33c219641ec7eefdb3f27bbb7a98dbfb27e9d3fe339d491",
+        "after": "a1f69178c845a414601c13a4c95fc0cd39a74907dd39a33c5e8259c7e54cf7e6",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Subscription$1.smali",
+          "bytes": 7805,
+          "sha256": "a1f69178c845a414601c13a4c95fc0cd39a74907dd39a33c5e8259c7e54cf7e6"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\131\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Subscription.smali",
+        "before": "d9239b725e397d0cc40e3bd342d7a50b8010ad1b90423fd3a87e80f99d3ebfc9",
+        "after": "2d9d9c3b29944d55b07bbb4646153e857913276a28364ef9a4a0f1f611bc0b34",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Subscription.smali",
+          "bytes": 4798,
+          "sha256": "2d9d9c3b29944d55b07bbb4646153e857913276a28364ef9a4a0f1f611bc0b34"
+        },
+        "changed": true
+      },
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;",
+        "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.smali",
+        "target": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\131\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner.smali",
+        "before": "6f42cd46b929525d6739ae7d588cf3075ca5c917be7c014523220a28c30732cd",
+        "after": "ab8a1f07ef2d7ebff2491625536e938ee748e21587e920ecd30c6dd717e36677",
+        "generated": {
+          "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner.smali",
+          "bytes": 185933,
+          "sha256": "ab8a1f07ef2d7ebff2491625536e938ee748e21587e920ecd30c6dd717e36677"
+        },
+        "changed": true
+      }
+    ]
+  },
+  "hostAbi": {
+    "121": [
+      {
+        "owner": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+        "actual": {
+          "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.smali",
+          "bytes": 221223,
+          "sha256": "c921aadbb85a089dd2a8d21d8487ab881fe5d2c7aace7f3f94d6e38e842c2d0f"
+        },
+        "requiredMethods": [
+          "ssDiagnosticCounters()[J",
+          "ssLog(Ljava/lang/String;Ljava/lang/String;)V",
+          "ssPerfWorker(JJ)J",
+          "ssPerfWorkerEnd(JZ)V",
+          "ssSystemLog(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)Z",
+          "ssLogcatCountersBeforeDispatch()Ljava/lang/String;"
+        ]
+      }
+    ],
+    "131": [
+      {
+        "owner": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+        "actual": {
+          "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\131\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.smali",
+          "bytes": 221223,
+          "sha256": "c921aadbb85a089dd2a8d21d8487ab881fe5d2c7aace7f3f94d6e38e842c2d0f"
+        },
+        "requiredMethods": [
+          "ssDiagnosticCounters()[J",
+          "ssLog(Ljava/lang/String;Ljava/lang/String;)V",
+          "ssPerfWorker(JJ)J",
+          "ssPerfWorkerEnd(JZ)V",
+          "ssSystemLog(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)Z",
+          "ssLogcatCountersBeforeDispatch()Ljava/lang/String;"
+        ]
+      }
+    ]
+  },
+  "receipts": [
+    {
+      "label": "compile-assembly-driver",
+      "pid": 17656,
+      "nativeExitCode": 0,
+      "started": "2026-12-13T10:50:56.506993+08:00",
+      "completed": "2026-12-13T10:50:57.279815+08:00"
+    },
+    {
+      "label": "assemble",
+      "pid": 18972,
+      "nativeExitCode": 0,
+      "started": "2026-12-13T10:50:57.341148+08:00",
+      "completed": "2026-12-13T10:50:57.958630+08:00"
+    },
+    {
+      "label": "readback",
+      "pid": 31188,
+      "nativeExitCode": 0,
+      "started": "2026-12-13T10:50:58.026235+08:00",
+      "completed": "2026-12-13T10:50:58.496321+08:00"
+    },
+    {
+      "label": "export-baseline",
+      "pid": 14216,
+      "nativeExitCode": 0,
+      "started": "2026-12-13T10:50:58.747219+08:00",
+      "completed": "2026-12-13T10:50:59.047613+08:00"
+    }
+  ],
+  "reusedReceipts": [
+    {
+      "label": "fast-preflight",
+      "nativeExitCode": 0,
+      "pid": 12968,
+      "started": "2026-12-13T10:40:58.265776+08:00",
+      "completed": "2026-12-13T10:40:58.820033+08:00"
+    },
+    {
+      "label": "compile",
+      "nativeExitCode": 0,
+      "pid": 31468,
+      "started": "2026-12-13T10:40:58.904685+08:00",
+      "completed": "2026-12-13T10:41:00.390669+08:00"
+    },
+    {
+      "label": "compile-driver",
+      "nativeExitCode": 0,
+      "pid": 31572,
+      "started": "2026-12-13T10:41:00.479132+08:00",
+      "completed": "2026-12-13T10:41:01.252736+08:00"
+    },
+    {
+      "label": "d8",
+      "nativeExitCode": 0,
+      "pid": 17656,
+      "started": "2026-12-13T10:41:01.519325+08:00",
+      "completed": "2026-12-13T10:41:03.407117+08:00"
+    },
+    {
+      "label": "disassemble",
+      "nativeExitCode": 0,
+      "pid": 26076,
+      "started": "2026-12-13T10:41:03.496187+08:00",
+      "completed": "2026-12-13T10:41:03.958820+08:00"
+    }
+  ],
+  "unresolvedClasses": [],
+  "compileOnlyHostInDex": false,
+  "sharedTargetInstalled": false,
+  "unitTests": false,
+  "productBuild": false,
+  "deviceVerified": false
+}

@@ -2451,6 +2451,21 @@
     goto :goto_3
 
     :cond_4
+    iget-object v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneEquationC0:[F
+    iget-object v1, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneEquationC1:[F
+    iget-object v2, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneEquationC2:[F
+    iget-object v3, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneEquationC3:[F
+    iget-object v4, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneState:[B
+    invoke-static {v0, v1, v2, v3, v4}, Lcom/hozonauto/multiwindow/fresh/RibbonDisplay;->sample([F[F[F[F[B)V
+
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/RibbonDisplay;->generate()Z
+    move-result v0
+    if-nez v0, :generate_band
+    const/4 v0, 0x0
+    iput v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->ribbonHold:I
+    return-void
+
+    :generate_band
     invoke-direct {p0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->makeRibbonPoints()V
 
     return-void
@@ -2648,6 +2663,12 @@
     add-int/lit8 v7, v7, 0x1
     goto :coefficient
     :summary
+    iget-wide v10, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->ribbonFrame:J
+    invoke-static {v10, v11}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->details(J)Z
+    move-result v10
+    if-nez v10, :lane_details
+    return-void
+    :lane_details
     const/16 v4, 0x9
     new-array v4, v4, [F
     const/4 v5, 0x0
@@ -2916,6 +2937,10 @@
     const/4 v3, 0x1
     iput-boolean v3, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->ribbonHit:Z
     :endpoint_summary
+    iget-wide v3, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->ribbonFrame:J
+    invoke-static {v3, v4}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->details(J)Z
+    move-result v3
+    if-eqz v3, :build_points
     const/16 v3, 0xb
     new-array v3, v3, [F
     const/4 v4, 0x0
@@ -2961,6 +2986,7 @@
     aput v6, v3, v4
     const/4 v4, 0x2
     invoke-direct {p0, v4, v3}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->ribbonDiag(I[F)V
+    :build_points
     const/16 v0, 0x40
     new-array v1, v0, [F
     new-array v2, v0, [F
@@ -3027,6 +3053,12 @@
 .method public ribbonSnapshot(I)V
     .locals 8
 
+    iget-wide v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->ribbonFrame:J
+    invoke-static {v0, v1}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->details(J)Z
+    move-result v0
+    if-nez v0, :snapshot_details
+    return-void
+    :snapshot_details
     const/16 v0, 0xa
     new-array v0, v0, [F
     iget-object v1, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->n_x:[F

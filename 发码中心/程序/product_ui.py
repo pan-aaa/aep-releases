@@ -24,6 +24,7 @@ class ToolWindow:
         self.vehicle='';self.tiles={};self.last_vin='';self.resetting=False
         self.history_dialog=None
         self.activity=Events();self.operation='';self.request_id=''
+        self.action_visibility=None
         self.required=tk.BooleanVar(value=alias_required())
         self.settings_snapshot=self.required.get()
         theme.install(window)
@@ -37,16 +38,16 @@ class ToolWindow:
         summary_label=ttk.Label(footer,textvariable=self.summary,style='Bar.TLabel',foreground=theme.CYAN)
         summary_label.pack(anchor='w',padx=4)
         actions=ttk.Frame(footer,style='Bar.TFrame');actions.pack(fill='x')
+        self.footer_actions=actions
         self.delivery_button=self.button(actions,'取包预览（不发码）',self.preview_delivery,'Accent.TButton')
         self.open_button=self.button(actions,'打开软件目录',self.open_delivery)
         self.auth_button=self.button(actions,'授权预览 / 发码',self.preview_auth,'Accent.TButton')
         self.confirm_button=self.button(actions,'确认签发',self.execute,'Warm.TButton')
         self.copy_button=self.button(actions,'复制授权结果',self.copy_result)
         self.open_authorization_button=self.button(actions,'打开授权目录',self.open_authorization_directory)
-        self.correct_footer_button=self.button(actions,'清除错发包',lambda:self.open_history('vehicle'),'Warm.TButton')
         self.clear_footer_button=self.button(actions,'下一辆 · 清空',self.clear_form)
         self.action_buttons=[self.delivery_button,self.open_button,self.auth_button,self.confirm_button,self.copy_button,
-                             self.open_authorization_button,self.correct_footer_button,self.clear_footer_button]
+                             self.open_authorization_button,self.clear_footer_button]
         self.action_columns=0
         actions.bind('<Configure>',self.layout_actions)
         self.status=tk.StringVar(value='就绪')
@@ -97,9 +98,9 @@ class ToolWindow:
         self.vin_lookup_button=self.button(lookup_row,'查询 VIN / 核验车型',self.lookup_vin,'Accent.TButton')
         self.correct_button=self.button(lookup_row,'清除错发包',lambda:self.open_history('vehicle'),'Warm.TButton')
         self.history_button=self.button(lookup_row,'补填 / 修改使用人',self.manage_alias)
-        self.read_only_button=self.button(lookup_row,'只读查看旧码',self.read_existing)
         self.again_button=self.button(lookup_row,'同车另选包型',self.same_vehicle)
         self.lookup_actions=[self.vin_lookup_button,self.correct_button,self.history_button,self.again_button]
+        self.all_lookup_actions=list(self.lookup_actions)
         self.lookup_row=lookup_row;self.lookup_layout=None
         lookup_row.bind('<Configure>',lambda event:self.layout_lookup())
         self.authorization_hint=tk.StringVar()
@@ -227,13 +228,18 @@ class ToolWindow:
 
     def manage_alias(self):
         from alias_editor import AliasEditor
-        if not self.busy and self.service:AliasEditor(self)
+        if (not self.busy and self.service and self.authorization_cache and
+                self.authorization_vin==self.vin.get().strip().upper() and self.authorization_cache.get('records')):
+            AliasEditor(self)
+        elif not self.busy:self.status.set('请先查询当前 VIN，并确认存在正式授权记录。')
 
     def open_history(self,mode):
         from history_dialog import HistoryDialog
         if self.busy or self.history_dialog or not self.service:return
-        if mode=='vehicle' and (not self.vehicle or not self.vin.get().strip()):
-            self.status.set('请先选择实际车型并填写 VIN。');return
+        if mode=='vehicle' and (not self.vehicle or len(self.vin.get().strip())!=17):
+            self.status.set('请先选择实际车型并填写完整 17 位 VIN。');return
+        if mode=='vehicle' and (not self.authorization_cache or self.authorization_vin!=self.vin.get().strip().upper()):
+            self.status.set('请先查询当前 VIN，再核对并处理车型记录。');return
         self.invalidate();self.authorization_cache=None;self.authorization_vin=''
         self.history_dialog=HistoryDialog(self,mode)
         self.history_dialog.load()
@@ -256,21 +262,27 @@ class ToolWindow:
 
     def layout_lookup(self):
         width=self.lookup_row.winfo_width()
-        sizes=[button.winfo_reqwidth()+10 for button in self.lookup_actions]
+        visible=[button for button in self.lookup_actions if button.winfo_manager()=='grid']
+        sizes=[button.winfo_reqwidth()+10 for button in visible]
+        if not sizes:return
         layout=(width,tuple(sizes))
         if self.lookup_layout==layout:return
         self.lookup_layout=layout
         columns=len(sizes) if sum(sizes)<=width else max(1,min(3,width//max(sizes)))
-        for index,button in enumerate(self.lookup_actions):
+        for index,button in enumerate(visible):
             button.grid(row=index//columns,column=index%columns,sticky='ew',padx=(0,7),pady=2)
 
     def layout_actions(self,event):
-        minimum=max(button.winfo_reqwidth() for button in self.action_buttons)+8
-        columns=8 if event.width>=minimum*8 else 4 if event.width>=minimum*4 else 2
+        visible=[button for button in self.action_buttons if button.winfo_manager()=='grid']
+        if not visible:
+            for column in range(8):event.widget.columnconfigure(column,weight=0,uniform='')
+            return
+        minimum=max(button.winfo_reqwidth() for button in visible)+8
+        columns=min(4,max(1,event.width//minimum))
         if columns==self.action_columns:return
         self.action_columns=columns
         for column in range(8):event.widget.columnconfigure(column,weight=1 if column<columns else 0,uniform='buttons' if column<columns else '')
-        for i,button in enumerate(self.action_buttons):
+        for i,button in enumerate(visible):
             button.grid(row=i//columns,column=i%columns,sticky='ew',padx=3,pady=3)
 
     def layout_choices(self,event):
@@ -460,31 +472,74 @@ class ToolWindow:
         summary=[model.get('label','尚未选择车型'),self.version.get(),self.catalog.products.get(self.product.get(),{}).get('label','')]
         if self.vin.get().strip():summary.extend(['VIN 尾号 '+self.vin.get().strip()[-6:],self.alias.get().strip()[:14] or '未填使用人'])
         self.summary.set('    /    '.join(part for part in summary if part))
-        self.history_button.configure(state='normal' if self.service and not self.busy else 'disabled')
+        vin=self.vin.get().strip()
+        full_vin=len(vin)==17
+        current_query=bool(self.service and self.authorization_cache and self.authorization_vin==vin.upper())
+        records=(self.authorization_cache or {}).get('records',[])
+        check,reason=self.vehicle_status()
+        other_vehicle_record=any(row.get('corrected') or
+            not row.get('corrected') and row.get('vehicle')!=self.vehicle for row in records)
+        show_clear=bool(current_query and self.vehicle and other_vehicle_record)
+        show_alias=bool(current_query and records)
+        show_same=bool(self.product.get() and full_vin)
+        show_lookup=bool(self.service and full_vin)
+        lookup_actions=[self.vin_lookup_button] if show_lookup else []
+        if show_clear:lookup_actions.append(self.correct_button)
+        if show_alias:lookup_actions.append(self.history_button)
+        if show_same:lookup_actions.append(self.again_button)
+        for button in self.all_lookup_actions:
+            if button in lookup_actions:
+                if button.winfo_manager()!='grid':button.grid(row=0,column=0,sticky='ew',padx=(0,7),pady=2)
+            else:button.grid_remove()
+        self.lookup_actions=lookup_actions
+        self.vin_lookup_button.configure(state='normal' if show_lookup and not self.busy else 'disabled')
+        self.correct_button.configure(state='normal' if show_clear and not self.busy else 'disabled')
+        self.history_button.configure(state='normal' if show_alias and not self.busy else 'disabled')
+        self.again_button.configure(state='normal' if show_same and not self.busy else 'disabled')
+        self.layout_lookup()
         self.links_button.configure(state='normal' if self.service and not self.busy else 'disabled')
-        self.correct_button.configure(state='normal' if self.service and self.vehicle and self.vin.get().strip() and not self.busy else 'disabled')
-        self.correct_footer_button.configure(state='normal' if self.service and self.vehicle and self.vin.get().strip() and not self.busy else 'disabled')
-        self.again_button.configure(state='normal' if self.product.get() and self.vin.get().strip() and not self.busy else 'disabled')
-        self.delivery_button.configure(state='normal' if not self.busy and item.get('available') else 'disabled')
-        self.open_button.configure(state='normal' if not self.busy and self.state.preview and not self.auth else 'disabled')
+        show_delivery=bool(item.get('available'))
+        show_open=bool(self.state.preview and not self.auth and not self.existing_authorization)
+        show_auth=bool(current_query and item.get('activationMode')=='vin' and full_vin)
+        show_confirm=bool(self.auth and self.state.preview and not self.existing_authorization)
+        show_copy=bool(self.results or self.existing_authorization)
+        show_authorization_directory=bool(self.latest_authorization_file or self.existing_authorization)
+        has_input=bool(self.vehicle or self.software.get() or self.version.get() or self.product.get() or self.build.get() or vin or self.alias.get() or self.note.get() or show_copy or show_authorization_directory)
+        visible_actions=[]
+        for button,visible in ((self.delivery_button,show_delivery),(self.open_button,show_open),(self.auth_button,show_auth),
+            (self.confirm_button,show_confirm),(self.copy_button,show_copy),(self.open_authorization_button,show_authorization_directory),
+            (self.clear_footer_button,has_input)):
+            if visible:
+                if button.winfo_manager()!='grid':button.grid(row=0,column=0,sticky='ew',padx=3,pady=3)
+                visible_actions.append(button)
+            else:button.grid_remove()
+        self.action_buttons=visible_actions
+        self.action_columns=0
+        self.layout_actions(type('Event',(),{'width':self.footer_actions.winfo_width(),'widget':self.footer_actions})())
+        visibility=(tuple(button.cget('text') for button in lookup_actions),
+            tuple(button.cget('text') for button in visible_actions),
+            'lookup_ready' if show_lookup and current_query else 'lookup_required' if show_lookup else 'lookup_hidden',
+            'vehicle_clear' if show_clear else 'vehicle_clear_hidden',
+            'alias_maintenance' if show_alias else 'alias_maintenance_hidden')
+        if visibility!=self.action_visibility:
+            self.action_visibility=visibility
+            if current_query or self.state.preview or self.auth or self.results:
+                self.activity.record('button_visibility','|'.join(visibility[0]+visibility[1]+visibility[2:]),
+                    self.request_id if current_query else '',package=self.builds.get(self.build.get()))
+        self.delivery_button.configure(state='normal' if show_delivery and not self.busy else 'disabled')
+        self.open_button.configure(state='normal' if show_open and not self.busy else 'disabled')
         plan=self.selected_authorization()
         action=plan['action'] if plan else None
         retrieve=bool(plan and plan.get('canRetrieve') and action!='blocked')
-        if action=='blocked' and plan.get('canRetrieve'):
-            if self.read_only_button not in self.lookup_actions:self.lookup_actions.append(self.read_only_button)
-        elif self.read_only_button in self.lookup_actions:
-            self.lookup_actions.remove(self.read_only_button);self.read_only_button.grid_forget()
-        self.layout_lookup()
-        vin=bool(self.vin.get().strip())
         auth_text='原授权 · 只读预览' if retrieve else (
             '测试签发预览' if action=='new' and item.get('testOnly') else
             {'reuse':'原码文件缺失','new':'首次授权预览','blocked':'先处理授权关联','recover':'恢复原事务'}.get(action,
                 '授权预览' if vin else '先填写VIN'))
-        self.auth_button.configure(text=auth_text,state='normal' if not self.busy and self.service and vin and (retrieve or (item.get('signable') and action not in ('blocked','reuse'))) else 'disabled')
+        auth_enabled=bool(show_auth and self.service and (retrieve or (item.get('signable') and action not in ('blocked','reuse'))))
+        self.auth_button.configure(text=auth_text,state='normal' if not self.busy and auth_enabled else 'disabled')
         hint={'reuse':'已授权，沿用原码','new':'此增强 ID 未登记，需首次授权','blocked':plan.get('reason','') if plan else ''}.get(action,'')
         if retrieve:hint='已授权，可只读取回原码，不新签、不改台账'
         elif plan and plan.get('retrievalReason'):hint=plan['retrievalReason']
-        check,reason=self.vehicle_status()
         if check=='matched' and action=='new':hint='同车型的其他包可保留。此增强 ID 未登记，可单独签发。'
         if item.get('testOnly') and item.get('signable'):
             hint='测试包允许签发VIN激活码，但该构建仍未正式验收'+(('；'+hint) if hint else '')
@@ -513,11 +568,10 @@ class ToolWindow:
         if readonly:confirm_text='请只读取回'
         if self.auth and self.auth.get('recovering'):confirm_text='恢复原事务'
         self.confirm_button.configure(text=confirm_text,
-            state='normal' if not self.busy and self.auth and self.state.preview and not blocked and not missing and not readonly else 'disabled')
-        if not self.service:self.vin_lookup_button.configure(state='disabled')
-        self.copy_button.configure(state='normal' if not self.busy and self.results else 'disabled')
-        self.open_authorization_button.configure(state='normal' if not self.busy and self.latest_authorization_file else 'disabled')
-        self.clear_footer_button.configure(state='disabled' if self.busy else 'normal')
+            state='normal' if not self.busy and show_confirm and not blocked and not missing and not readonly else 'disabled')
+        self.copy_button.configure(state='normal' if not self.busy and show_copy else 'disabled')
+        self.open_authorization_button.configure(state='normal' if not self.busy and show_authorization_directory and self.latest_authorization_file else 'disabled')
+        self.clear_footer_button.configure(state='disabled' if self.busy or not has_input else 'normal')
 
     def set_busy(self,busy):
         self.busy=busy
@@ -556,8 +610,10 @@ class ToolWindow:
 
     def lookup_vin(self):
         if not self.service:return
-        self.authorization_cache=None;self.authorization_vin=''
         self.invalidate();vin=self.vin.get()
+        if len(vin.strip())!=17:
+            self.status.set('请输入完整 17 位 VIN 后查询。');return
+        self.authorization_cache=None;self.authorization_vin=''
         self.start('lookup',lambda:self.service.lookup_vin(vin))
 
     def read_existing(self):
@@ -569,6 +625,15 @@ class ToolWindow:
 
     def preview_auth(self):
         if not self.service: return
+        if len(self.vin.get().strip())!=17:
+            self.status.set('请输入完整 17 位 VIN 后再预览授权。');return
+        if not self.vehicle:
+            self.status.set('请先选择 VIN 所属的实际车型。');return
+        if not self.authorization_cache or self.authorization_vin!=self.vin.get().strip().upper():
+            self.status.set('请先查询当前 VIN 并核对车型，再预览授权。');return
+        item=self.builds.get(self.build.get())
+        if not item or item.get('activationMode')!='vin':
+            self.status.set('当前软件包不需要 VIN 授权。');return
         if self.vehicle_status()[0]=='blocked':
             self.open_history('vehicle');return
         plan=self.selected_authorization()

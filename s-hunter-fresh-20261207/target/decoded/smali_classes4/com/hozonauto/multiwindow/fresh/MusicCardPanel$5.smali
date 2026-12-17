@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .locals 0
 
-    .line 228
+    .line 324
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,9 +32,12 @@
 .method public run()V
     .locals 17
 
-    .line 231
+    .line 327
     :try_start_0
-    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->access$400()Ljava/lang/ref/WeakReference;
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicFollow;->manualOem()V
+
+    .line 328
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->access$800()Ljava/lang/ref/WeakReference;
 
     move-result-object v0
 
@@ -44,7 +47,7 @@
 
     check-cast v0, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
 
-    .line 232
+    .line 329
     if-eqz v0, :cond_0
 
     invoke-virtual {v0}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->dispose()V
@@ -54,11 +57,11 @@
 
     goto :goto_0
 
-    .line 235
+    .line 332
     :catch_0
     move-exception v0
 
-    .line 236
+    .line 333
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->remote_result:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->failed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -75,11 +78,11 @@
 
     goto :goto_1
 
-    .line 233
+    .line 330
     :catch_1
     move-exception v0
 
-    .line 234
+    .line 331
     sget-object v9, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->remote_result:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v10, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->failed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -94,12 +97,12 @@
 
     invoke-static/range {v9 .. v16}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->music(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
 
-    .line 237
+    .line 334
     :cond_0
     :goto_0
     nop
 
-    .line 238
+    .line 335
     :goto_1
     return-void
 .end method

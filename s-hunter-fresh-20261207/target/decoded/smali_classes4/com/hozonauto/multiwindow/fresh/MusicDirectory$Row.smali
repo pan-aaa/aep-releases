@@ -24,7 +24,7 @@
 .method constructor <init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)V
     .locals 0
 
-    .line 66
+    .line 81
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->member:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;

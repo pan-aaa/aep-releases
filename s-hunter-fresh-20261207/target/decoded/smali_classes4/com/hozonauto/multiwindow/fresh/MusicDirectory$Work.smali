@@ -43,10 +43,10 @@
 .method constructor <init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Landroid/content/Context;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;J)V
     .locals 1
 
-    .line 201
+    .line 225
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 202
+    .line 226
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -57,14 +57,14 @@
 
     iput-object p3, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Work;->action:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
 
-    .line 203
+    .line 227
     iput-object p4, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Work;->choice:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
 
     iput-object p5, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Work;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
 
     iput-wide p6, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Work;->operation:J
 
-    .line 204
+    .line 228
     return-void
 .end method
 
@@ -73,10 +73,10 @@
 .method public run()V
     .locals 17
 
-    .line 206
+    .line 230
     move-object/from16 v1, p0
 
-    .line 207
+    .line 231
     iget-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Work;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
 
     iget-boolean v0, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;->valid:Z
@@ -96,22 +96,22 @@
 
     iget-wide v7, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Work;->operation:J
 
-    invoke-static/range {v3 .. v8}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$100(Landroid/content/Context;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;J)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
+    invoke-static/range {v3 .. v8}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$200(Landroid/content/Context;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;J)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
 
     move-result-object v2
     :try_end_0
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 211
+    .line 235
     move-object/from16 v16, v2
 
     goto :goto_0
 
-    .line 208
+    .line 232
     :catch_0
     move-exception v0
 
-    .line 209
+    .line 233
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
 
     invoke-direct {v0, v2}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$1;)V
@@ -124,7 +124,7 @@
 
     iput-object v2, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->message:Ljava/lang/String;
 
-    .line 210
+    .line 234
     sget-object v3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->discovery_end:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->failed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -145,13 +145,13 @@
 
     goto :goto_0
 
-    .line 207
+    .line 231
     :cond_0
     move-object/from16 v16, v2
 
-    .line 212
+    .line 236
     :goto_0
-    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$200()Landroid/os/Handler;
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$300()Landroid/os/Handler;
 
     move-result-object v0
 
@@ -171,7 +171,7 @@
 
     if-nez v0, :cond_1
 
-    .line 213
+    .line 237
     sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->operation_end:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->failed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -188,7 +188,7 @@
 
     invoke-static/range {v2 .. v9}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
 
-    .line 214
+    .line 238
     :cond_1
     return-void
 .end method

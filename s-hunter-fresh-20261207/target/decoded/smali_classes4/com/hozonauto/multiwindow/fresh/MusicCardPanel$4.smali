@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 140
+    .line 212
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel$4;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
 
     iput p2, p0, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel$4;->val$action:I
@@ -47,10 +47,10 @@
 .method public onClick(Landroid/view/View;)V
     .locals 3
 
-    .line 141
+    .line 213
     iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel$4;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
 
-    invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->access$300(Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;)Lcom/hozonauto/multiwindow/fresh/MusicPlayback;
+    invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->access$700(Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;)Lcom/hozonauto/multiwindow/fresh/MusicPlayback;
 
     move-result-object p1
 

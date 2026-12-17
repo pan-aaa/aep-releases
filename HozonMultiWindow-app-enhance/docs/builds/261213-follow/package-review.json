@@ -1,0 +1,57 @@
+{
+    "decision":  "accepted",
+    "builderId":  "music-follow-mainline-local",
+    "reviewerId":  "mcp:f9d695da-cbfa-472b-ad4d-1ea78bbacace",
+    "subjects":  [
+                     {
+                         "path":  "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\package.py",
+                         "bytes":  6910,
+                         "sha256":  "03019551f27992d8338ee9cb38a643c15459b64474a257108f654a43a93f3fa2"
+                     },
+                     {
+                         "path":  "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\verify-final.py",
+                         "bytes":  1127,
+                         "sha256":  "f38b343e7157468a488001d8ee4466a1d9ae703c662119f3e58a4987247acfa5"
+                     },
+                     {
+                         "path":  "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\run-final.py",
+                         "bytes":  581,
+                         "sha256":  "faf8c6d72edf2556385c4be5ef319a018075ed07935707382c97b65f4b81ffc0"
+                     },
+                     {
+                         "path":  "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\AssembleChanged.java",
+                         "bytes":  1524,
+                         "sha256":  "94fe3c210ef2c795dda90810309eb6573a127878fa287e93ac8246e4115ff7f7"
+                     },
+                     {
+                         "path":  "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\continuation-r4\\result.json",
+                         "bytes":  47052,
+                         "sha256":  "96d7a129847fa214f64194de66ddeb1a012075ee4903d165207d2f1c5cde2ea1"
+                     },
+                     {
+                         "path":  "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\attempt-r2\\manifest.json",
+                         "bytes":  97934,
+                         "sha256":  "bba8d839bddcc1a35f3009f1413b021b13eeda26e147685cbfae1b0d276acd1e"
+                     },
+                     {
+                         "path":  "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\121\\assembly.json",
+                         "bytes":  8334,
+                         "sha256":  "9810fcdf77aaf4bef4ac71be85bd82522e0efc6f98cdaf6b158d04b7c8976e04"
+                     },
+                     {
+                         "path":  "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\121\\prepared.json",
+                         "bytes":  500,
+                         "sha256":  "d944bc578e69f5dfadda41de9bb7f6b516f2a461bd661067c48014ac0540d2de"
+                     },
+                     {
+                         "path":  "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\121\\metadata.json",
+                         "bytes":  3714,
+                         "sha256":  "1dee2f3c3cf6fe6485dd9453bdec06216399da56d5dd7b3b9bf9c322ab86d788"
+                     },
+                     {
+                         "path":  "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\121\\expected-inputs.json",
+                         "bytes":  2273083,
+                         "sha256":  "7fee447e69c7ff006a57b32899d6f0beba3de8dc7db3e625e3b4da2f8b71ff44"
+                     }
+                 ]
+}

@@ -24,17 +24,17 @@
 .method constructor <init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Landroid/content/Context;)V
     .locals 0
 
-    .line 255
+    .line 428
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;
 
     invoke-direct {p0, p2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 254
+    .line 427
     const-wide/16 p1, -0x1
 
     iput-wide p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;->operation:J
 
-    .line 255
+    .line 428
     return-void
 .end method
 
@@ -43,10 +43,10 @@
 .method protected dispatchDraw(Landroid/graphics/Canvas;)V
     .locals 8
 
-    .line 257
+    .line 430
     invoke-super {p0, p1}, Landroid/widget/LinearLayout;->dispatchDraw(Landroid/graphics/Canvas;)V
 
-    .line 258
+    .line 431
     iget-wide v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;->operation:J
 
     const-wide/16 v2, 0x0
@@ -57,7 +57,7 @@
 
     iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;
 
-    invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$300(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+    invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$600(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
 
     move-result-object p1
 
@@ -65,7 +65,7 @@
 
     iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;
 
-    invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$300(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+    invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$600(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
 
     move-result-object p1
 
@@ -75,20 +75,20 @@
 
     iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;
 
-    invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$500(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Z
+    invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$800(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Z
 
     move-result p1
 
     if-eqz p1, :cond_0
 
-    .line 259
+    .line 432
     iget-wide v6, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;->operation:J
 
     const-wide/16 v0, -0x1
 
     iput-wide v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;->operation:J
 
-    .line 260
+    .line 433
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->ui_draw:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->observed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -101,7 +101,7 @@
 
     iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;
 
-    invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$300(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+    invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$600(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
 
     move-result-object p1
 
@@ -109,7 +109,7 @@
 
     invoke-static/range {v0 .. v7}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
 
-    .line 262
+    .line 435
     :cond_0
     return-void
 .end method

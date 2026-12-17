@@ -51,10 +51,10 @@
         }
     .end annotation
 
-    .line 221
+    .line 245
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 222
+    .line 246
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->owner:Ljava/lang/ref/WeakReference;
 
     iput-object p2, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
@@ -63,7 +63,7 @@
 
     iput-object p5, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->model:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
 
-    .line 223
+    .line 247
     return-void
 .end method
 
@@ -72,7 +72,7 @@
 .method public run()V
     .locals 23
 
-    .line 225
+    .line 249
     move-object/from16 v0, p0
 
     iget-object v1, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->owner:Ljava/lang/ref/WeakReference;
@@ -83,53 +83,148 @@
 
     check-cast v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;
 
-    .line 226
-    if-eqz v1, :cond_8
+    .line 250
+    if-eqz v1, :cond_0
 
     iget-object v2, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
 
     iget-boolean v2, v2, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;->valid:Z
 
-    if-eqz v2, :cond_8
+    if-eqz v2, :cond_0
 
-    invoke-static {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$300(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+    invoke-static {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$400(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
 
     move-result-object v2
 
     iget-object v3, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
 
-    if-ne v2, v3, :cond_8
+    if-ne v2, v3, :cond_0
 
-    invoke-static {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$400(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Landroid/app/AlertDialog;
-
-    move-result-object v2
-
-    if-eqz v2, :cond_8
-
-    invoke-static {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$500(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Z
+    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->isAttachedToWindow()Z
 
     move-result v2
 
-    if-nez v2, :cond_0
+    if-eqz v2, :cond_0
+
+    .line 251
+    const/4 v2, 0x0
+
+    invoke-static {v1, v2}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$402(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+
+    .line 252
+    iget-object v2, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->model:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
+
+    iget-wide v3, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->operation:J
+
+    invoke-static {v1, v2, v3, v4}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$500(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;J)V
+
+    .line 253
+    return-void
+
+    .line 255
+    :cond_0
+    if-eqz v1, :cond_a
+
+    iget-object v2, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+
+    iget-boolean v2, v2, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;->valid:Z
+
+    if-eqz v2, :cond_a
+
+    invoke-static {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$600(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+
+    move-result-object v2
+
+    iget-object v3, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+
+    if-ne v2, v3, :cond_a
+
+    invoke-static {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$700(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Landroid/app/AlertDialog;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_a
+
+    invoke-static {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$800(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_1
 
     goto/16 :goto_7
 
-    .line 230
-    :cond_0
+    .line 259
+    :cond_1
     const/4 v2, 0x0
 
-    invoke-static {v1, v2}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$602(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Z)Z
+    invoke-static {v1, v2}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$902(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Z)Z
+
+    .line 260
+    iget-object v3, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->model:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
+
+    iget-wide v4, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->operation:J
+
+    invoke-static {v1, v3, v4, v5}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$500(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;J)V
+
+    .line 261
+    iget-object v3, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->model:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
+
+    if-eqz v3, :cond_2
 
     iget-object v3, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->model:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
 
-    invoke-static {v1, v3}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$702(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
+    iget-boolean v3, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->added:Z
+
+    if-eqz v3, :cond_2
+
+    .line 262
+    sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->operation_end:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v5, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->saved:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
+
+    sget-object v6, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->none:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$1000()Ljava/util/LinkedHashMap;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/util/LinkedHashMap;->size()I
+
+    move-result v7
+
+    iget-object v2, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+
+    iget-wide v8, v2, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;->generation:J
+
+    iget-wide v10, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->operation:J
+
+    invoke-static/range {v4 .. v11}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
+
+    .line 263
+    invoke-static {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$1100(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
+
+    .line 264
+    new-instance v2, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery$1;
+
+    invoke-direct {v2, v0, v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery$1;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
+
+    invoke-virtual {v1, v2}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->post(Ljava/lang/Runnable;)Z
+
+    .line 267
+    return-void
+
+    .line 269
+    :cond_2
+    iget-object v3, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->model:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
+
+    invoke-static {v1, v3}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$1302(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
 
     iget-object v3, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->model:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
 
-    invoke-static {v1, v3}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$800(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;)V
+    invoke-static {v1, v3}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$1400(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;)V
 
-    .line 231
-    invoke-static {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$900(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;
+    .line 270
+    invoke-static {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$1500(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;
 
     move-result-object v3
 
@@ -137,13 +232,13 @@
 
     iput-wide v4, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;->operation:J
 
-    invoke-static {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$900(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;
+    invoke-static {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$1500(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;
 
     move-result-object v1
 
     invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;->invalidate()V
 
-    .line 232
+    .line 271
     sget-object v3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->ui_submit:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->observed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -152,13 +247,13 @@
 
     iget-object v1, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->model:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_3
 
     move v6, v2
 
     goto :goto_0
 
-    :cond_1
+    :cond_3
     iget-object v1, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->model:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
 
     iget-object v1, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->members:Ljava/util/List;
@@ -178,43 +273,43 @@
 
     invoke-static/range {v3 .. v10}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
 
-    .line 233
+    .line 272
     sget-object v11, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->operation_end:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     iget-object v1, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->model:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_5
 
     iget-object v1, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->model:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
 
     iget-boolean v1, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->writable:Z
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_5
 
     iget-object v1, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->model:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
 
     iget-boolean v1, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->uncertain:Z
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_4
 
     goto :goto_1
 
-    :cond_2
+    :cond_4
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->observed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
 
     goto :goto_2
 
-    :cond_3
+    :cond_5
     :goto_1
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->failed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
 
     :goto_2
     move-object v12, v1
 
-    .line 234
+    .line 273
     iget-object v1, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->model:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
 
-    if-nez v1, :cond_4
+    if-nez v1, :cond_6
 
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->component_unavailable:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
@@ -223,41 +318,41 @@
 
     goto :goto_5
 
-    :cond_4
+    :cond_6
     iget-object v1, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->model:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
 
     iget-boolean v1, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->writable:Z
 
-    if-eqz v1, :cond_6
+    if-eqz v1, :cond_8
 
     iget-object v1, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->model:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
 
     iget-boolean v1, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->uncertain:Z
 
-    if-eqz v1, :cond_5
+    if-eqz v1, :cond_7
 
     goto :goto_4
 
-    :cond_5
+    :cond_7
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->none:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
     goto :goto_3
 
-    :cond_6
+    :cond_8
     :goto_4
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->storage_failure:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
     goto :goto_3
 
-    .line 235
+    .line 274
     :goto_5
     iget-object v1, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->model:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
 
-    if-nez v1, :cond_7
+    if-nez v1, :cond_9
 
     goto :goto_6
 
-    :cond_7
+    :cond_9
     iget-object v1, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->model:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
 
     iget-object v1, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->members:Ljava/util/List;
@@ -275,18 +370,18 @@
 
     iget-wide v3, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Delivery;->operation:J
 
-    .line 233
+    .line 272
     move-wide v15, v1
 
     move-wide/from16 v17, v3
 
     invoke-static/range {v11 .. v18}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
 
-    .line 236
+    .line 275
     return-void
 
-    .line 227
-    :cond_8
+    .line 256
+    :cond_a
     :goto_7
     sget-object v15, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->stale_result:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
@@ -308,7 +403,7 @@
 
     invoke-static/range {v15 .. v22}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
 
-    .line 228
+    .line 257
     sget-object v5, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->operation_end:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v6, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->skipped:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;

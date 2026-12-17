@@ -22,7 +22,7 @@
 .method constructor <init>(Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;)V
     .locals 0
 
-    .line 72
+    .line 82
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession$5;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;
 
     invoke-direct {p0}, Landroid/media/browse/MediaBrowser$ConnectionCallback;-><init>()V
@@ -35,7 +35,7 @@
 .method public onConnected()V
     .locals 4
 
-    .line 74
+    .line 84
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession$5;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;
 
     invoke-static {v0}, Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;->access$000(Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;)Z
@@ -62,7 +62,7 @@
 
     goto :goto_1
 
-    .line 76
+    .line 86
     :cond_0
     :try_start_0
     new-instance v0, Landroid/content/ComponentName;
@@ -101,7 +101,7 @@
 
     if-nez v0, :cond_1
 
-    .line 77
+    .line 87
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession$5;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;
 
     const-string v1, "\u5a92\u4f53\u670d\u52a1\u8eab\u4efd\u4e0d\u7b26"
@@ -112,7 +112,7 @@
 
     return-void
 
-    .line 79
+    .line 89
     :cond_1
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession$5;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;
 
@@ -140,7 +140,7 @@
     :try_end_0
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 80
+    .line 90
     goto :goto_0
 
     :catch_0
@@ -150,11 +150,11 @@
 
     invoke-static {v0}, Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;->access$200(Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;)V
 
-    .line 81
+    .line 91
     :goto_0
     return-void
 
-    .line 74
+    .line 84
     :cond_2
     :goto_1
     return-void
@@ -163,7 +163,7 @@
 .method public onConnectionFailed()V
     .locals 1
 
-    .line 82
+    .line 92
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession$5;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;
 
     invoke-static {v0}, Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;->access$000(Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;)Z
@@ -191,7 +191,7 @@
 .method public onConnectionSuspended()V
     .locals 3
 
-    .line 84
+    .line 94
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession$5;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;
 
     invoke-static {v0}, Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;->access$000(Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;)Z
@@ -216,7 +216,7 @@
 
     invoke-static {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;->access$700(Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;)V
 
-    .line 85
+    .line 95
     :cond_0
     return-void
 .end method

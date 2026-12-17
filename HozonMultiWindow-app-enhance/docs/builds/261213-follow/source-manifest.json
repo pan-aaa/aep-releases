@@ -1,0 +1,1699 @@
+{
+  "schemaVersion": 1,
+  "kind": "enhancement-incremental-manifest",
+  "buildId": "music-follow-261213-r1",
+  "profile": "full",
+  "projectRoot": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+  "inputs": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\music\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics.java",
+      "bytes": 16546,
+      "sha256": "92b7e8af1afbab353c0b39f1af68f8650a8f13942e938abab6bec25e540ff9dd"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\music\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower.java",
+      "bytes": 28492,
+      "sha256": "bbc7b4145789c6b5c45d42d6de77d1bef60328eeb797124787358bc969fb2c7c"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\music\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner.java",
+      "bytes": 36342,
+      "sha256": "f1c976a71476a1461be60ac2db2738b1347335ac1a41fc8f889e7845da9ff05b"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\export_music_arbitration.py",
+      "bytes": 4683,
+      "sha256": "6c211f9403651b91e65862c36c81c1ca86ff414b36bbc83e351e2bd55801d2d5"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\offline_music_export.py",
+      "bytes": 33582,
+      "sha256": "bc47e7884298a1f476a7659b5bdd766cf73abeaae4e0314b6ddedd3eb6f44208"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\f10_contract.py",
+      "bytes": 8738,
+      "sha256": "1cd1700e5df08b8fb40c7de94c0960882deb0fe2235ba0a82a9ab96cea4eb5bb"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\collection\\NavCollectionButton.class",
+      "bytes": 7239,
+      "sha256": "09eeb21e09e850ac86a0aef0b7b5fa0e315d5213eef71ffd079d988e363482f6",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\collection\\NavCollector$1.class",
+      "bytes": 680,
+      "sha256": "3e9e78b494dd61965e3e7108317d654b78ebaff889d7777f04fa82f5ed24351f",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\collection\\NavCollector$2.class",
+      "bytes": 618,
+      "sha256": "2aa0670daa0fc25e22caee99dbc80f8f24fa37c8269788dc855817faa42e2f60",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\collection\\NavCollector$3.class",
+      "bytes": 4598,
+      "sha256": "64f6ed267539fe727711202bb5a1fca3539a1203ad304c8cb9e2c50a98f00479",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\collection\\NavCollector$Pending.class",
+      "bytes": 931,
+      "sha256": "7866a9524bb89d93476028a3056fe5ed3931f656b2701254975a92a044933e67",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\collection\\NavCollector.class",
+      "bytes": 27208,
+      "sha256": "3f2076b6b2c6a6391120181bca466c75bbeeb0d786ae2640d47276911ce5eb9c",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\collection\\NavLogStore.class",
+      "bytes": 1751,
+      "sha256": "440d3d06cd5ebb4b83a4ac4c2788c29002f9c2910867d9a80ca29fa5383c994e",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\collection\\NavSnapshot.class",
+      "bytes": 11162,
+      "sha256": "166963828f9883de32312ea646ff15e3c2e3013b8de7e9e760922f1cd26677a2",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\collection\\SteeringProbe$1.class",
+      "bytes": 451,
+      "sha256": "a89d5e5b3bd9c27b512709ec5eec7f03c7deb47c4f04634ff4471822c2d378a8",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\collection\\SteeringProbe$2.class",
+      "bytes": 633,
+      "sha256": "f04ffdae547682d946ee1780761b55eaeda4001d8a38744368434595e1e50a69",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\collection\\SteeringProbe$3.class",
+      "bytes": 1480,
+      "sha256": "6a48c205d42d0654c6a10f470bcd084109e4ae1440bb8fc1ec8d92fc396c28fc",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\collection\\SteeringProbe$4.class",
+      "bytes": 1119,
+      "sha256": "10fe4239e24eaa5c8722142b548b4830cc2d70b4d9ba8e505b3d2381f5635584",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\collection\\SteeringProbe$Attempt$1.class",
+      "bytes": 706,
+      "sha256": "1810f183f7a3be0efa761e436bfcb299333d80f30247e14a34fa773810ae28cf",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\collection\\SteeringProbe$Attempt$2.class",
+      "bytes": 813,
+      "sha256": "da16f46a99bf06722f0d393bc2f4b1a7f021db65d7fc0f3b203b18f0b658e5f2",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\collection\\SteeringProbe$Attempt.class",
+      "bytes": 2629,
+      "sha256": "cd37c5f09d6c7b02eeea83eca0984225b2d0f79870731228a18988e6df63af29",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\collection\\SteeringProbe$Emission.class",
+      "bytes": 591,
+      "sha256": "cebe3a977c691f030d5205f35d013b08911aa789d9c55eea47b4d2870b24dadb",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\collection\\SteeringProbe$Event.class",
+      "bytes": 1478,
+      "sha256": "13b5ddf7ac1237450ccf9cde7fd93ef7f9afb6cd379299afa490da71c2e5072e",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\collection\\SteeringProbe$Property.class",
+      "bytes": 950,
+      "sha256": "7c9cbb901dbdd44082f2a8b11112e5d549b01a9ed8ea90e01e61f2a091ef7806",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\collection\\SteeringProbe.class",
+      "bytes": 20858,
+      "sha256": "ebe72db4b4957c5d9988c8c56da7854f9c722d646ed27b930e94ef7650cf9398",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$1.class",
+      "bytes": 263,
+      "sha256": "8f6bf59a9360aed0c30b955fd511a12adb1274b6dab513b3e497bb312be8dc32",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$Entry.class",
+      "bytes": 3870,
+      "sha256": "03cb964f39dc8f1cf67873dd11eec8d77e95d460b87dbf010ce26603d416d0a5",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrEntry.class",
+      "bytes": 3279,
+      "sha256": "34cdda60e61812840744b0148c389a98a141770fb88e6e84a1239ecb499533fd",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrObservationEntry.class",
+      "bytes": 3486,
+      "sha256": "a1055e9b49939554ab2f2db83f63726bf2b5d7821d8a382c6cf2ee791943a8f3",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrPositionEntry.class",
+      "bytes": 3246,
+      "sha256": "6a49a33df457d95276f74ffb0bec13da1f7bcf4ecbc70293beff23f148b33d78",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrSlot.class",
+      "bytes": 1000,
+      "sha256": "71ac3cea68bc6ff261ddb0ace3b61ecf0c48d73197d1b953165ba1d6df6e85a3",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrStore.class",
+      "bytes": 2547,
+      "sha256": "a3ccadf6984353a52712252c468ec0ac1b388e96cc05efb4eaad84f2c5fe2d42",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$State$1.class",
+      "bytes": 876,
+      "sha256": "fca5194977fc47b098439314ad98f32690b70319cda9b21d853d0bbb90ffcee5",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$State.class",
+      "bytes": 4448,
+      "sha256": "11776192d1830e0379ad7e39d2a13e45585598e587b02dbd898549b819da47c0",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics.class",
+      "bytes": 15759,
+      "sha256": "428bc6cdf161c1010911026cf2d13dc387137015c4ddb7c8d61b6c3c0961981e",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\multiwindow\\ui\\ShortcutButtonIcons.class",
+      "bytes": 2192,
+      "sha256": "366c180e2232ff9dec515771798bba97bac530d61c2b693dad106afc93258f2c",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\AlbumTieDiagnostics.class",
+      "bytes": 1235,
+      "sha256": "37f0e4291cc3a20f40cbaae101b3622e9d63e5025f323322c793f78c0294c046",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\AnonymousOemDiagnostics.class",
+      "bytes": 3322,
+      "sha256": "c0d48cc9860ed78bd26a88a40e28cced491c0aa8b0c54444e8710efabdd52ae5",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$1.class",
+      "bytes": 645,
+      "sha256": "b0c81565a5c19fd2b43f31db3f09a4c241e596298b747b2e32c8c5532fec24b4",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$Binding.class",
+      "bytes": 16379,
+      "sha256": "4186d6e5240fd1c0d57a7a1ad46e140640c17d5b9c342190e7544de57cf07607",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$Request$1$1.class",
+      "bytes": 5655,
+      "sha256": "9b000185b76c48402e068041129c6e23e46fa819cb07ed45e8f384535a6096ec",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$Request$1.class",
+      "bytes": 3379,
+      "sha256": "78124a9c333de6473412b0764ae1d65332106265a2ac711f597dbe81af43638b",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$Request.class",
+      "bytes": 7146,
+      "sha256": "3dde2b6fd35cfbeb5ab09b610c7f814cbec8c30473cdd212a829098e86714977",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$Song.class",
+      "bytes": 1487,
+      "sha256": "0a197450f111decbdc2ec982a2820ff89ac67719cfac0d0260e3fd4634488874",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics.class",
+      "bytes": 15402,
+      "sha256": "ae983615faba001f7850355eba12189d60547db38c84571087e721375a2fd224",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricProvider$1.class",
+      "bytes": 833,
+      "sha256": "7029b64ebf1fe352c4206e7b0bb0326c2fa45bd27c6eaf130514a2f4af0bd5b3",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricProvider$Cached.class",
+      "bytes": 484,
+      "sha256": "8737927eef4ee4b76868258e0e03a3385646f7b1da8d2018ae0d3552015096eb",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricProvider$PlaybackReader.class",
+      "bytes": 671,
+      "sha256": "ba2c48040320f7196ce161892326c2d9822d2d3d4b7aed863fac7326cf380ba2",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricProvider$Run$1.class",
+      "bytes": 1536,
+      "sha256": "47a5f9c02306efd5b3035785206aa18223a2c61126af2d0db2bfb2a88e552183",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricProvider$Run$2$1.class",
+      "bytes": 4297,
+      "sha256": "db2af5bc9838e85a09cecb5c09aa0a7141686b01811ce0285cb1ccb5a30f172b",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricProvider$Run$2.class",
+      "bytes": 3734,
+      "sha256": "a76c9dd62472344f1607582a13b6ace8cb537cb9a13f0046c8cfcffab148a75a",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricProvider$Run.class",
+      "bytes": 9766,
+      "sha256": "542dbe91de5fb9ecdda733ea231274025419e8c6e5ade18bc949f0370f54eb1b",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricProvider$Sample.class",
+      "bytes": 833,
+      "sha256": "765c92ccd25af8fad7679c2106e532bc6805849acba5c8e9bc441760dd98de63",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricProvider.class",
+      "bytes": 10795,
+      "sha256": "7f8e5172fc76182e3b0c630928d7c83fca7e5f01ef42c4022e52a16ab51bae86",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient$Cancel.class",
+      "bytes": 2511,
+      "sha256": "3270bccaee81eee34d7764e019472655525d4203dbe5ede709c689f28e33ad02",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient$Candidate.class",
+      "bytes": 720,
+      "sha256": "b41e217aae76d5ea811589c7a3ecad1796b89f5fc1f02b4c1f0a692ebeed7a76",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient$Document.class",
+      "bytes": 570,
+      "sha256": "5774f0f6cff8dde2a36dabe36413977a076ac5fb83ded4984c0ac89fffaabdf9",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient$FetchFailure.class",
+      "bytes": 1267,
+      "sha256": "b39cebf34e41d4237b60de2426778a28bfc265ef1e7efebf0d23f0f61e86feb8",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient$MatchFailure.class",
+      "bytes": 474,
+      "sha256": "0777f73bf17ebdec6c8baf57cd224530acda7c0044e7884ed8c1a8312bbb980e",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient$Variant.class",
+      "bytes": 482,
+      "sha256": "58bfdbd2e52683b9670ce45ae3dfee10d3d1fd25d9b776d6d10ee262a76802c5",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient.class",
+      "bytes": 49019,
+      "sha256": "7e39cfca5f53e334e605f73fb082b569981b4a0f8436a1296b56ddf3ab00e7fa",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDiagnostics.class",
+      "bytes": 2893,
+      "sha256": "80772be1880b3df5dfc3c1eb679b6ede07074be7989efb99b85ca68ed2a44718",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDiagnosticStore$Budget.class",
+      "bytes": 799,
+      "sha256": "ad92c280a7b131e3ca3e2e8a41c3875e2288968eee745e0730449e7335ddc141",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDiagnosticStore.class",
+      "bytes": 6914,
+      "sha256": "a31eddf8c59774747cb3eab710c268981b742e70044bdcd8c60e5ec9aa7bc6e4",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDocument$1.class",
+      "bytes": 1010,
+      "sha256": "2d770950a1e43e15e54191dd003e9a619b17d07525b74268dcfc46eeebacf9bc",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDocument$Row.class",
+      "bytes": 444,
+      "sha256": "31fbeb631cde35d852b509053eef89b382075a5c5569ec2d2912e4a206d17b73",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDocument.class",
+      "bytes": 8162,
+      "sha256": "9183f6fd007c4d46590901e5a8c734dda1d3a24a032610e7e43472b4e9372f46",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricFrame$Budget.class",
+      "bytes": 419,
+      "sha256": "7e5204d9498be522ea4e5ecb2a06154614392e15d70a8fb97f178b62bf3074ef",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricFrame.class",
+      "bytes": 8584,
+      "sha256": "7d459d6ac6e4ab0e931cf76f565d38a4d44591aba829fcaa9f887b9d08d9609f",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHealth$State.class",
+      "bytes": 977,
+      "sha256": "8ac944983bb7fecfdcb43bf288034d5010a9607fbd84401e47f2706aa5974150",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHealth.class",
+      "bytes": 7809,
+      "sha256": "e7f8381a66f619970da104707361760cfea70b31c45549820f4c9dbe2f6ccf2d",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHost$Rebind.class",
+      "bytes": 1108,
+      "sha256": "abe862c0ea4fd7a1f670fa61a7ee5ab7ef2ce9dcb3fb64e66918744a4f48673f",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHost.class",
+      "bytes": 18458,
+      "sha256": "7beb4ec6dddde31e7e363f4060e6c2cdf63586670dfedf7d6a247275f8b32013",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricProtocol$Session.class",
+      "bytes": 1955,
+      "sha256": "3675d1bffa5fa1d228c01ddc69fc865abdf11a0b5141645d272f4626a53b607d",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricProtocol$Track.class",
+      "bytes": 1001,
+      "sha256": "49460b17f608d4b8ffc571ad8e84141039debd725436555b9fd2ec3ffc5a477d",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricProtocol.class",
+      "bytes": 1779,
+      "sha256": "9ed884bfe5c400d50078f549eecace4d82eb55ce5f38ded1ea0c0b75bc4c3de4",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$1.class",
+      "bytes": 1602,
+      "sha256": "21e42146dbfe127f60754ffad5ee7abe518042e16c794d36a87383588ffe41ed",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$2.class",
+      "bytes": 915,
+      "sha256": "2e6950c19d7f31e3bfbf398e86127221363b50b94c08f0c77f3f7a3df9c29704",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$3.class",
+      "bytes": 3537,
+      "sha256": "55fd1457a01947e7504300d460d1997f26a3767c796475ad1b31c8a81677e17c",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$4.class",
+      "bytes": 449,
+      "sha256": "7bf9b4dc12b2bf7a4a7d13225d742cb4991cf6277a24816a0f171b5e5050eb8f",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$5.class",
+      "bytes": 3774,
+      "sha256": "d9ea7d215c779bf5a9f76a6d69f7f4d91ebab4c678002c5876091775805e4071",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$6.class",
+      "bytes": 1806,
+      "sha256": "b54285b1961bb9e4b30ff130f5c15c38427410b2b0e04631e1d29c8ec4e88521",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$NativeMetadataPause.class",
+      "bytes": 3285,
+      "sha256": "42f6f1d2856f0bf15ddca1e69fa9b2f858a12f30a661aec1b868079082ddfe55",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$PausedDisplay.class",
+      "bytes": 2521,
+      "sha256": "0b1b2746fd10dee74c5145681238d66c5d0821194fa8d216953a20d912ead996",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$PendingNative.class",
+      "bytes": 1785,
+      "sha256": "a93b2ab5e8185eb7e1c45c038391a122ed027e315659acade78a0ca14f844c90",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$PendingState.class",
+      "bytes": 1429,
+      "sha256": "65dcf8e90d5176c4044850f489ea74da5cbde9aeeb7572112b2d65970a8c81f0",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine.class",
+      "bytes": 29424,
+      "sha256": "73961db6565daa7a60062be73177f55de5f0adcc96358499adddc4c595c42d61",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NativeLyricAdapter.class",
+      "bytes": 441,
+      "sha256": "ff24f01c714e8ce80adca1cf9de4518b5c48b1937495d1cf47dfb1e5545a2040",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NetaSessionLyrics$Input.class",
+      "bytes": 1578,
+      "sha256": "02ca034e6d00d8611dd05591ad95eb44b9ce691b6124db788f7fff8430942e88",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NetaSessionLyrics.class",
+      "bytes": 7524,
+      "sha256": "19f57f18a4c4d9be10ea94b57529e836ddc6def6a9e75e9bb8d4bbdb02af480b",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseLyricCodec.class",
+      "bytes": 5632,
+      "sha256": "75c2dc6012e4551be0e8eba61c58f7a4c34a6497d56fea9d1e13ac86253369f3",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OemCoverGuard$1.class",
+      "bytes": 427,
+      "sha256": "1f1fc7de22994c9937a48e5b5e48ac4fd80a04b9160f141933669c06531f7d98",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OemCoverGuard$Ticket.class",
+      "bytes": 1529,
+      "sha256": "e7c422a0adb2bf2610adc7a1b278d988806ec574c6321f160cd47cd63f1fb081",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OemCoverGuard$TrackIdentity.class",
+      "bytes": 963,
+      "sha256": "b22a9b0f1d5f61f5d7f1f0e89dc40a59f15d37024e6305b8195af692b3d47caf",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OemCoverGuard$Work$1.class",
+      "bytes": 696,
+      "sha256": "5e221128ab8077976f0d7de0751e66499c98aab4b6880a11c9e47e9d8d07aaa7",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OemCoverGuard$Work.class",
+      "bytes": 3873,
+      "sha256": "99b72c80f921767b221704913be81b28302d51db288e402b1921f8af4376fdd7",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OemCoverGuard.class",
+      "bytes": 6192,
+      "sha256": "066fac1a2d2be277aee971d4bc944cb3d823d1e4a2f135833cfc6710fb80cc64",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$1.class",
+      "bytes": 2228,
+      "sha256": "7e8535b04a49effeac11790e83f7a2a3c5050359f6f3473fdd09173926e6fee8",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$2.class",
+      "bytes": 4359,
+      "sha256": "4c315f2f37bf70418c61cb48a4377f7ec7146df78dcd8e6961177fd23561b56d",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$3.class",
+      "bytes": 3261,
+      "sha256": "08adf392a43adfdbabf01b937f04d1d8ce70206ce859d0bc4b3a89d9b8f4776b",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$4.class",
+      "bytes": 3317,
+      "sha256": "1663d6e10ab7f62b80021b7bc9f002a97fb5c83cb86052962d068b7cba77c44e",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$5.class",
+      "bytes": 6369,
+      "sha256": "1401c26dd6b84d40f02d63b2b28f6862e56b7efcea8bab67e8db5dc9fe632ed5",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$AlbumState.class",
+      "bytes": 651,
+      "sha256": "1631278129eed0a3da679a1e00a90b2abd2d7c6d1f54b88e35465266058b0f32",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$CandidateState.class",
+      "bytes": 666,
+      "sha256": "046c17051d045742df8c3692d95c23f2c49a8189a29ac6795290d9e6100c5475",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$FailureObservation.class",
+      "bytes": 857,
+      "sha256": "d26577884c480419315d309146c0900ff9a60c7138d48e418d86aee8c48ef556",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$FrameState.class",
+      "bytes": 642,
+      "sha256": "4dc1281237e4888d16643d2983d37405df17de7fa6bf46cefdade01f77efa016",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$LyricSink.class",
+      "bytes": 2921,
+      "sha256": "837f8ba47a6999fe57d50bffe6889cac51cace1055b137846c2733079cacd8b3",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$NeteaseState.class",
+      "bytes": 1708,
+      "sha256": "cfba4cb16390ca8ff685cbb8b791f32371208a30f3e4d53dbf2827330d7edaf6",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$OwnerState.class",
+      "bytes": 1368,
+      "sha256": "18f10286aa02bddfdda1e552e775c8252d07c709e890fa6f56dba03d084f766d",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$PauseState.class",
+      "bytes": 639,
+      "sha256": "ee8c476cce2941f03838eccdc382e1ee573e47553f3e868c50ddd04f447aca66",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$SearchState.class",
+      "bytes": 900,
+      "sha256": "c092477d4c7fbcc3d6ebac60aff2a73a2b7f112e1fa489aea362c5a0124474ef",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$Trace.class",
+      "bytes": 1233,
+      "sha256": "7678823c0ecef2d54b1bc1db59e738a3c1e0abfbd1c59bf55d15ad385b88bee0",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$Writer$1.class",
+      "bytes": 764,
+      "sha256": "7fc573a8dbbba4c6f6917451fac69d64668008c132b5850f2e4e88819b2883b5",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$Writer.class",
+      "bytes": 1134,
+      "sha256": "c64d7536f50dfe67856ea0ccf9e6708496f64b36b7bceaf540891b74db420bb5",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics.class",
+      "bytes": 32270,
+      "sha256": "ca8f889fd4e6b06ec3c4dee794ec8854d50af702d1ea8500a724d5b1e50656f5",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\PauseBoundaryDiagnostics.class",
+      "bytes": 721,
+      "sha256": "b98b1c7cfee5daf797f90cb97b96d3073e7cfdff41688f3d72e2c4e9bbdbad93",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\PlaybackFollowDiagnostics$Lane.class",
+      "bytes": 740,
+      "sha256": "e7a18e1a8399bad313a00b50cae631c2e0897b878819a64e44169a0ccd5e1bc4",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\PlaybackFollowDiagnostics$Link.class",
+      "bytes": 621,
+      "sha256": "73e6a727f16a5112f64bcfb31c925af2a6d1a4ee90532da9d876d00da8190841",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\PlaybackFollowDiagnostics$Sample.class",
+      "bytes": 2806,
+      "sha256": "ef74b132c862ee4998b6221aa97c25cb109ea74607b7dd7cc32fc193709d2cbb",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\PlaybackFollowDiagnostics.class",
+      "bytes": 6190,
+      "sha256": "fabbecae002480fbc2357ad5fbf7fc136a9fee4f6b44b6e225f9e7a3be730caa",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqSelectionGuard$1.class",
+      "bytes": 879,
+      "sha256": "2f412dd6beca129a50b53e003c8e51d7ba89e9871890feb0e7ab10d44a72a9ad",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqSelectionGuard$InvalidationListener.class",
+      "bytes": 314,
+      "sha256": "2f7db0653718b555c315d474755aba7d392a0c053aa8378e3f472571c28f9b15",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqSelectionGuard$Owner.class",
+      "bytes": 670,
+      "sha256": "92e08a80e36177fa3e75721b19ae8bbcce1456760056604be853029c54f715e4",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqSelectionGuard$Selection.class",
+      "bytes": 1625,
+      "sha256": "7fc79009e827d15bb8220a2fda5a8a4adb26ba8269a9df6af231d637e159b6b4",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqSelectionGuard.class",
+      "bytes": 4435,
+      "sha256": "073cb5e84a5d178a7d4f593a1f60d10ef512b59fc94f64ab4be224468bf93e53",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqServiceBinding$1.class",
+      "bytes": 658,
+      "sha256": "22ed8cf23824d84bf3a68b3c3449e9d917248bb5d316029b95f3c82f85615e83",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqServiceBinding$2.class",
+      "bytes": 683,
+      "sha256": "cb09b3ce1f37e7f38a50e331fd0b5daafd9290445e1ad3b42d3ea5d2069effdd",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqServiceBinding$3.class",
+      "bytes": 684,
+      "sha256": "c155c9d51be53b5afec310038147b5582eaaa60f871d3bbcad88c3929c084114",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqServiceBinding$4.class",
+      "bytes": 684,
+      "sha256": "8827df75a3d623d2a1a0b7de0f2c32e2c0ada3598bfe29510c1c6003c9b7d9c8",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqServiceBinding$5.class",
+      "bytes": 765,
+      "sha256": "0a7e17bcaf2857309c23291d96313c46dc34c16b54e0c954bdde7924f1b1c88b",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqServiceBinding$6$1.class",
+      "bytes": 986,
+      "sha256": "a206b33d3923887594ca1d045d41e09c3c288c64bf94b792de37d8afce0cb1f5",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqServiceBinding$6.class",
+      "bytes": 1430,
+      "sha256": "02d28df092358b07ed3b508d941aaa3d118037ef79508795b30355e381fa18c6",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqServiceBinding$DiagnosticListener.class",
+      "bytes": 401,
+      "sha256": "71143097b94c823ee6474b6461dd94440f51e2535085c0424fb4cea931cd04ba",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqServiceBinding$Endpoint.class",
+      "bytes": 2388,
+      "sha256": "43c5c70813214e074188335a9cba0175a82f3e54c196a0626009878abd7d70d9",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqServiceBinding$Listener.class",
+      "bytes": 464,
+      "sha256": "edf34b5d5229c3600f9f6f2db8f78ef8acb400efbd951eecb036087851fdcf5f",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqServiceBinding$Rejected.class",
+      "bytes": 859,
+      "sha256": "b60a59dc0c7d0158cf34a1185accc934d296670d7c1d46ca3f9a450b1ad5331a",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqServiceBinding$SelectionGuard.class",
+      "bytes": 446,
+      "sha256": "c9babb57dcd495184964e42152d99a8eb37309193f35dda1ab484ec349e7d11b",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqServiceBinding.class",
+      "bytes": 13838,
+      "sha256": "724d8e161a6775b281cfed55d15cdb178be7fef4deaca1e53a69ef5d79ef63b4",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\SearchCandidateDiagnostics.class",
+      "bytes": 6272,
+      "sha256": "fa3af80b6ff6db241bbccd201ed3a370b19727de5b80d05ec58fd48ace766614",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\SmallLyricView.class",
+      "bytes": 14268,
+      "sha256": "5265f6d91c62c65c94e9d573cac0326662585e9d7783a34dbee65d976ee64c0b",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession$1.class",
+      "bytes": 1567,
+      "sha256": "03964f94cca0ffe226fc9a603d89a1e94cc582bcde926bef2cad5cfdb9fb8201",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession$2.class",
+      "bytes": 3163,
+      "sha256": "0f64fcf83e9ae84ca45436fd625aea4b5d36b9fb872fa07a7ca163b778045336",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession$3.class",
+      "bytes": 2539,
+      "sha256": "b6cadc2a3a03f5319f228327e53b21bc26f2df36d5dd63f70cf38cb85148af98",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession$4.class",
+      "bytes": 2834,
+      "sha256": "66b3af5aff4321951a6c17e85c4ac4ce9d5383d319e296ebd87cebada53704ae",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession$RestoredTrack.class",
+      "bytes": 1426,
+      "sha256": "646531d33c69c548ee36398f4e2d3b95c94ae98ba5c540c2b1cc57ee7dce7365",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession$Sink.class",
+      "bytes": 822,
+      "sha256": "f65ae3cd64a25790e1c9f36f458da4a7d4b82c8945dcc74a8a83441b5028c72d",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession.class",
+      "bytes": 37215,
+      "sha256": "07656c79ade62bc3bd9484da561ed3b53f50b7ea146d33660afec551ad210979",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics$1.class",
+      "bytes": 676,
+      "sha256": "a0e143a3793dd12646660b417d94ed5426802dcff37a8c5d5f103235d8fabb35",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics$2.class",
+      "bytes": 1033,
+      "sha256": "991b1ee552a491bf5552ca9216cf5adb9d44069116717276246fa212c82ba0c9",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics$3.class",
+      "bytes": 926,
+      "sha256": "569340bc8ffac7ad53a213c6195313432697f3fa9d63ee0a5a51740794dcd964",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics.class",
+      "bytes": 11337,
+      "sha256": "cd9ff37c53a89b8e91e1e91aaa515d37af7b145d5a2a5c4dc91f376d2b7bdc79",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControlDiagnostics$1.class",
+      "bytes": 685,
+      "sha256": "95b0472da36c59b7deba8bac93325457bd360167d389b869bdc4782a08ca9804",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControlDiagnostics$2.class",
+      "bytes": 1242,
+      "sha256": "06246ca33757592f1616b46aec42fa23f29c138b719b547d28b893cc38958a5c",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControlDiagnostics.class",
+      "bytes": 4481,
+      "sha256": "e7803b21cec9ff3de1be0fc00e1f01a7e80335ef6c08bd3def4886db88863490",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControls$1.class",
+      "bytes": 1436,
+      "sha256": "992f7d991b1fab49d1a05db0875facac67c8d45a3a36e1104f3b574332e6590c",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControls$2.class",
+      "bytes": 774,
+      "sha256": "61ea614ef8a97bdda3de5511009e9d5d9b7b1c33f09c733660972aef56d9f3e8",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControls$3.class",
+      "bytes": 1145,
+      "sha256": "35f8f7f8e1f5db4f08a5f3b6aef77ecd2bfcd1d1594d5ed8c240b1994ae0da47",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControls$4.class",
+      "bytes": 1166,
+      "sha256": "bc4a54315103cc2b963e79a36275268605ac796ce4c0dda497a4b57f69271d8d",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControls$5.class",
+      "bytes": 1239,
+      "sha256": "c5b6839a2bb337d1aaa76f94e86583b6594918e544df7f0820e4c6c47cb27f1c",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControls$Pending.class",
+      "bytes": 974,
+      "sha256": "07514e593a263ed5a7ef7db797759394b3566373bed52de5f92f73d522c6b056",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControls.class",
+      "bytes": 17735,
+      "sha256": "57266e7a6be32b6b6e2ada19430c96ff6d8645e6c72beddf8f7b3d28244a9b24",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControlState.class",
+      "bytes": 4290,
+      "sha256": "0fd4779ab413fdc76c49ec85d100cc8e6dfeb2c41ff6398b6bf0bb6a7316b391",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemConnectionRecovery$1.class",
+      "bytes": 303,
+      "sha256": "13a64ef4ecf1c59f1a384a4554bb6e81d4cdcb216cb8592607cbedfe1250ca15",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemConnectionRecovery$Connected.class",
+      "bytes": 797,
+      "sha256": "dc19d894af798e6a442b5c88c1ffc3026fe7cb9f364d660555063cea10ca0aeb",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemConnectionRecovery$Connection.class",
+      "bytes": 906,
+      "sha256": "161dd963f236e12887b71abe4ea2b79c1630b6dfc57f1fb2878cd64c309dfa19",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemConnectionRecovery$Delivery.class",
+      "bytes": 1571,
+      "sha256": "73e57de77d079ea31399a734df2c8359b7787040d11ebcdb8c0a31c41432d3e6",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemConnectionRecovery$GlobalPlan.class",
+      "bytes": 2138,
+      "sha256": "fc871364f32b06fa3f8bd802721dcc08022bb6184270ff278d255687cb16495d",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemConnectionRecovery$GlobalState.class",
+      "bytes": 2752,
+      "sha256": "0c204422a98e348ff6690f237f864cbbd84ae82bd152653c9c97f8d0dd3f3b20",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemConnectionRecovery$Origin.class",
+      "bytes": 1009,
+      "sha256": "636699711d6026db60d724730b5ddf2578976e5951de8872bb2c6252c2f95b0d",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemConnectionRecovery$Plan.class",
+      "bytes": 3966,
+      "sha256": "ec21b29ced95c7decb4f0b9016f08cf147e3e14dd58dead19f578b295ec27c42",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemConnectionRecovery$Refresh.class",
+      "bytes": 689,
+      "sha256": "d95f77ade434a7068a0f936d82727ddfc9c16f4aad9ecc1407135008ed6e66c4",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemConnectionRecovery.class",
+      "bytes": 11888,
+      "sha256": "0ddf2f6ec8029a739dac44f24853126b6ee9a30b086d2c8d9c38941170c3db44",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemMetadataSnapshot$1.class",
+      "bytes": 676,
+      "sha256": "649b70964e45891bf4a0d9751527753f9a69cb7789e6c9388bb2c696fa2b7600",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemMetadataSnapshot$2.class",
+      "bytes": 1365,
+      "sha256": "ae0b3ca8b9299bb449b7019e937b5ca62c18c345b1f1d13f4fe1955537d33185",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemMetadataSnapshot$3.class",
+      "bytes": 1682,
+      "sha256": "4d8b91de137ee2d857df6cefb01d0b8840d66adefe142a880b54bb00c87493fe",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemMetadataSnapshot$4.class",
+      "bytes": 1241,
+      "sha256": "cbd76ca61cc1f351eda0fa1c12bee8948f923afa08b8744363590df5bbc9d3af",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemMetadataSnapshot$Packet.class",
+      "bytes": 2463,
+      "sha256": "301967d896ed2c1eee923d2553e9deaa47e6150136b217d110101d269bb7c933",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemMetadataSnapshot$Request$1.class",
+      "bytes": 2339,
+      "sha256": "f2722ef95f5322eafb974097ea6b6e05e8011bfb831fbc651e82276282a4753c",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemMetadataSnapshot$Request.class",
+      "bytes": 7369,
+      "sha256": "ea889a9f3a4ed9c20e228bb7410246ab100f81ef8544b1bdef85df91ec08349c",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemMetadataSnapshot$Result.class",
+      "bytes": 772,
+      "sha256": "812e6815d794538cc064ade6298b5467cc0b1e876bb0350fa472792420bfb432",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemMetadataSnapshot.class",
+      "bytes": 19575,
+      "sha256": "9ececea2aaa1fbebaa4286ba7cc1f22afe1dd6b8b00d687d7fc657f8cf1673be",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemNeteaseMembership.class",
+      "bytes": 374,
+      "sha256": "745e43c83fc85e6f82a07114f6844d6377aff120f73d0b4a449a9c637f7b3e94",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemPackageDiagnostics$1.class",
+      "bytes": 680,
+      "sha256": "6cc4a7d3ffb16fcdc24de171266a82e1ada2346b6babf6557f54e4e48f446b59",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemPackageDiagnostics$2.class",
+      "bytes": 1026,
+      "sha256": "e377456f46c94779c5c7b91dff98578a06c89c3e7a78f4fbe7f041200e69a99c",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemPackageDiagnostics$3.class",
+      "bytes": 1308,
+      "sha256": "1f6aa6bc236f98b25bed4e3ae58bc0546fdb9bc2b5f12fc1a14fdc54864bbd31",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemPackageDiagnostics$4.class",
+      "bytes": 1417,
+      "sha256": "cc49759fa923a6368d17085e1c23e464813b4a7a7a80653005627ba95a476a2e",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemPackageDiagnostics$Access.class",
+      "bytes": 2160,
+      "sha256": "7747c9bab4cdfe1e5ef69648a138452a00759e47d9077a11e65e3d6d5462eb56",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemPackageDiagnostics$Candidate.class",
+      "bytes": 1139,
+      "sha256": "a6e4376c199ecdf0c63b2eeacc6e0eafd147ebbed803f13e8a4b4ba724ed37fd",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemPackageDiagnostics$Event.class",
+      "bytes": 1129,
+      "sha256": "d6db43fa8f153628656ef37c88caa7a616d81c89d412479bf6150da27a6db469",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemPackageDiagnostics.class",
+      "bytes": 18631,
+      "sha256": "6606f63d5d7855f890a2e2154de50e52e95831dd38aa73ceb65651e3e00b6de7",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$1.class",
+      "bytes": 1039,
+      "sha256": "2e713dae7d2c0b37083055f2abe4fe6208fbc624a492a273260d2ce021ee149c",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$Sample.class",
+      "bytes": 4402,
+      "sha256": "f0d2380b435c28273fbe0dcc4437d33b5be6244e8b6fc32ad2aacadda5af1be2",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$Watch$1.class",
+      "bytes": 2243,
+      "sha256": "52130e2d149e44656c62a6db910ba581d93bdbe81e0f85b64fdad3664c2265b4",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$Watch.class",
+      "bytes": 3046,
+      "sha256": "84e64680d119b8f3edd92aa5303f9a206619ca042123ab5f9f738302e3a4bef0",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower.class",
+      "bytes": 19833,
+      "sha256": "0ffb1f97917663b1da96c87c90d9e32ad0faa25aef9732f2e5d630d2132cc864",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\RouteChainDiagnostics$1.class",
+      "bytes": 3344,
+      "sha256": "539aa4867801fb6fe150ba82200e91f67a219fdcaf6c2f3038aa25500851b028",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\RouteChainDiagnostics$2.class",
+      "bytes": 1335,
+      "sha256": "e6d49f8b120a12856e23111d73028ad6efdbedae7919463ddfc514e3b37fb8fa",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\RouteChainDiagnostics$3.class",
+      "bytes": 1986,
+      "sha256": "b87ebaa2e2f6ca3ed878bb42f43d553c7cb20e2907d6b809d83771cd9670edee",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\RouteChainDiagnostics$4.class",
+      "bytes": 1442,
+      "sha256": "90b9245507941bf3bb8105a81a8addc01b6e703aa55b76833381d7fd790c7976",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\RouteChainDiagnostics$5.class",
+      "bytes": 2359,
+      "sha256": "a0dfe166e82fac58b80d1e651ca8eb6acee535353a9534ba563d827e9956669b",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\RouteChainDiagnostics$Chain.class",
+      "bytes": 1654,
+      "sha256": "e3b3ed468bd2770a7077d99d897fdf7326769c64313b3c5c72f23d7a4a41a31b",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\RouteChainDiagnostics$Registration.class",
+      "bytes": 712,
+      "sha256": "be2445152cfd549829d5bce6a82b30058815dfd6a5413c48da55956e47ea2259",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\RouteChainDiagnostics.class",
+      "bytes": 9901,
+      "sha256": "156a0d45860afbc9432487f872c46846ca89f089ddf302525add9e6e1d945d94",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$1.class",
+      "bytes": 1051,
+      "sha256": "1393ffc0382e80eabf6454add326f3ca17a1013a57e2b03d690c1ee85d2f6ff3",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Descriptor.class",
+      "bytes": 1575,
+      "sha256": "c668c1ec0dfaa06133e6a23ada4d951ef091366e2a99499a2122baed44362ff5",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Identity.class",
+      "bytes": 2424,
+      "sha256": "38ae099c9ce3123ee812de1ac7447ab16ec16ec9fe6b77524cdfe25f92926e7e",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Proof.class",
+      "bytes": 3545,
+      "sha256": "89d46e7709ce48e7cd5264b72c7cd7c03f4ceaa66ccaef316757ea0eabe0f89b",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Scan.class",
+      "bytes": 547,
+      "sha256": "f0e78f1aa83ed67c3a3285099a8e0822b9c0bcb7b54b6dda968daeff2129f7c7",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Seed.class",
+      "bytes": 998,
+      "sha256": "363c275da68eb340d91af8c3a27d0fe2cc85edf1432e9c5e625dc58677da9ae7",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Subscription$1.class",
+      "bytes": 2002,
+      "sha256": "493f8e09c2af2d7eb956c5e6664940e72f289a4268d72058d691f93919a86066",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Subscription.class",
+      "bytes": 2001,
+      "sha256": "d3f7d9fa776a6b74bf1c9e5c531e470f7fefa74670c4ed7f3fa805f5f04f9d80",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner.class",
+      "bytes": 26235,
+      "sha256": "a00df61397dbe8ad25d7946094752416e03f91c472478242bc560083ad61edd8",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectionGuard$1.class",
+      "bytes": 1202,
+      "sha256": "6867c34e9cb4d2e876cc781f8e1a402f76e90df2f53da84fba322cf827f48758",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectionGuard$2.class",
+      "bytes": 1075,
+      "sha256": "61c5e5fc48463725eb35283c7a4850a9e7e8a064c7f2b61fac7ae5662c4f0246",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectionGuard$Invalidator.class",
+      "bytes": 342,
+      "sha256": "d922d0eeae8f221b414cd01d0ad0695995b7e1c50f6171b2bffccc522a004070",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectionGuard$Stamp.class",
+      "bytes": 977,
+      "sha256": "353de7b79ac1476a7a9c5521755dc9ff223cb936298e7af4f8293fa177757028",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectionGuard.class",
+      "bytes": 3418,
+      "sha256": "ca5d9f9cd8b05ab47fadf74d4e2963be00f0fd400d1fa7145b7279e6818498d2",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceAvailability.class",
+      "bytes": 6427,
+      "sha256": "78e5ccce76f2ecd3133bd4efe6495abc38cdcddd5b4bf271ba18053777bd4fc6",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceBar$1.class",
+      "bytes": 1490,
+      "sha256": "7a8e0f0ddcff1a03d318b45561d7399003ac71d29a2639543157ce67da7c3d94",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceBar.class",
+      "bytes": 10631,
+      "sha256": "3649fe445d066afd06dcd6cd25e39ca9771ee41c68ed99453d55e033014ca893",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCapabilities$Facts.class",
+      "bytes": 1196,
+      "sha256": "48ca1571ca7337096671c185023d51f2e4f6a19e8c06b9d349cd77000e7ad3f8",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCapabilities.class",
+      "bytes": 6786,
+      "sha256": "f66daecaec2647a82e53ae7ec228dd291d3ce01a6e6e31e46cac37f52ac90f0f",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCard.class",
+      "bytes": 14650,
+      "sha256": "01f468dd67e8052a7951b25611ab36a03fb4928a8124adb672830e5fbf3c6fe2",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCatalog$Entry.class",
+      "bytes": 1020,
+      "sha256": "9a7ce81c9eec67902059d8838f2104eed46c18a4c33bfe98b74e8f3a1c75fe6a",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCatalog.class",
+      "bytes": 4248,
+      "sha256": "53eadd02dd94719af9fe11b43e1e9aa6022a89dfd8a767e139948505e159ed0f",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceDirectory.class",
+      "bytes": 18750,
+      "sha256": "28a99c0e65c8b54958120955593333a4a7231c0ed3f1ace6b82a516fa94f99b5",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceDiscovery$1.class",
+      "bytes": 1352,
+      "sha256": "4a6462c95d03c4b3f18c9e304428946a3346495d7d7b881899d6b350775e3844",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceDiscovery$Found.class",
+      "bytes": 1435,
+      "sha256": "9011cc3a0ae1f3e27b74749e8a549a1b1fcb3f54d448a6c810825aee0991ec5a",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceDiscovery$Result.class",
+      "bytes": 825,
+      "sha256": "77805e7b88bb8c5c29149d1b830d106ee31c057ed653cda4731c69ee35daed84",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceDiscovery.class",
+      "bytes": 8164,
+      "sha256": "ff4af998aaf1a3c611aa0290126cb0f1a1f250c08c29bf71c9ac1f1c14074063",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker$1.class",
+      "bytes": 820,
+      "sha256": "a9e947118b1fe00c092abd4d09759857711473e53e160ea6e1431ffc36c22f1f",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker$2$1.class",
+      "bytes": 2439,
+      "sha256": "33cb29e1f2864452ecce216157aaef2a53b192140863466aa0681d89138d449b",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker$2.class",
+      "bytes": 1855,
+      "sha256": "0ebe163849da99f744f2d97a3973bba1dfdce9a441c2ec877821c2c638007206",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker$Rows$1.class",
+      "bytes": 2397,
+      "sha256": "19411dcdac9ceaa2f94b72351adf1b19d789144c6567a71ee5fdcc5c8799ff35",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker$Rows.class",
+      "bytes": 5713,
+      "sha256": "359401faf85fb1d14ca22f485befb41b23ca2d3cbc6d6b8f70e264aad17b2c9b",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker.class",
+      "bytes": 9414,
+      "sha256": "ce2e15f3f78bb083db3e6734ae70f488b1db21fefc5f96925e106fc48d9422dc",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$1.class",
+      "bytes": 979,
+      "sha256": "33ef06def6f218afd37363892c0e3c57f07fcd6b0464bb725bee05c76587eda4",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$2.class",
+      "bytes": 470,
+      "sha256": "dd1cb8f7c35c147a84bc7ef0086d9e6c48ed3844be784ed75b3e4e25d4101aed",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$3.class",
+      "bytes": 2208,
+      "sha256": "ffb1f2900d6ae629dfcb63411ecca9c9c3bdf76cee0c87c23ad06a3957264b34",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$4.class",
+      "bytes": 3351,
+      "sha256": "21866de5b3b6cca758dc9f8ee01ab339c2e616288bbc8c4c3fc446d48129297e",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$5.class",
+      "bytes": 1051,
+      "sha256": "f227b467a02cfaccac75fa1b07c775d95edc912f46b9ab71765950a115cb45f1",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$6.class",
+      "bytes": 3154,
+      "sha256": "f09d6972cd2f4217df583f99b4025caeab1750a227d8dc51c2bcb8b91deabefc",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$7.class",
+      "bytes": 2879,
+      "sha256": "992f6a2d665ffc6ec4336daf424fdbcde53cddba60020cfc98893f6b3b2d9e2b",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$8.class",
+      "bytes": 1350,
+      "sha256": "20b358f58a87b77b0efffd0e8f1e784315e22c1962b6fb6d4b1f0bc92dd3a0d1",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$CardLease.class",
+      "bytes": 1532,
+      "sha256": "8f4e5b01f2dafc26077f7410900af85f315807021225f847bba28f8c1622188b",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$ObserverLease.class",
+      "bytes": 712,
+      "sha256": "1b692de05e67334eb4392d9f728aa067158480e786205e14254c0b07bb70eb87",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$ObserverRegistration.class",
+      "bytes": 846,
+      "sha256": "82e0ec9a5523861ac8300eb9010ab9f629b3bc13c5a6feeb73391f38ebcf2860",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$OemDisplayCommit.class",
+      "bytes": 1145,
+      "sha256": "30ca2d5dc3b034ef4a6d4c3b900bbd058776dd9a57779c55055d3d7efd8ed14a",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$OemDisplayEvent.class",
+      "bytes": 921,
+      "sha256": "4583ef5e57c567f07b5da767a0f92a8d40c586bf69568756f3c0081794537f68",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$OemIngress.class",
+      "bytes": 1763,
+      "sha256": "db868d7b5bfa4e773d1963acd044c7577e2f1bb0b95e42885ae7af396669b430",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$OemNotice.class",
+      "bytes": 2483,
+      "sha256": "42eb2292101abcce9835663e689b3fc1d3ceac2365b958435b0712c84fa4a608",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$OemQueued.class",
+      "bytes": 742,
+      "sha256": "06ae95ee55bc1190b792bb809a58d6e5d445fc6b1aef3d34bc749a73a2e3cca7",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$PackageReceiver.class",
+      "bytes": 2817,
+      "sha256": "f9277919628309f60dffb63bb5b9dfe85b6aafd41cb49bae075b7b57e948f23f",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$RecoverySink.class",
+      "bytes": 3136,
+      "sha256": "0d1554cde0fb8753704ddfb1c020c2b3dc8f6dde8182c30b35196ada2c2b16a5",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$RestoredFence.class",
+      "bytes": 1823,
+      "sha256": "d858028dcaea28b9d034930744b6d2b4c20a4ee7e1df5dadcaf5bf782ea2e863",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$SeekGesture.class",
+      "bytes": 3046,
+      "sha256": "20b7d2170b0af09db0ac2bbadda581332e2ecf5a4081c155914b9ba346d992c5",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$SourceItemBinding.class",
+      "bytes": 678,
+      "sha256": "f995e833bbb404fca1a2651b1e05aecca689bb9afc389db1fffdaa2ed3893554",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$UiControlProof.class",
+      "bytes": 3649,
+      "sha256": "75ab68362e6e00437d1e745b8c18ebd3752e9ce8d655f75adf843ae32ccce7fe",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime.class",
+      "bytes": 75460,
+      "sha256": "c2299d6031a97d3d02d43a88cef5731ddf01d03cca0ea5b553154a279eeef668",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\StrictAppSelectionOwner$1.class",
+      "bytes": 309,
+      "sha256": "d2ec6234532d9fb85905ef73fc13ec6e46a9409985158e98ded3a1a6aaa4a745",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\StrictAppSelectionOwner$Record.class",
+      "bytes": 3114,
+      "sha256": "12a4f0cd0e5d9d7a7f15f99cbe042de2c74982fa5dc0cb7902011c7202d1e2fa",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\StrictAppSelectionOwner$Registration.class",
+      "bytes": 813,
+      "sha256": "4c20af60e306a89e5aeacfd89d0e62e12a11635ad6b45c809d0d55a3ec9ee6e7",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\StrictAppSelectionOwner.class",
+      "bytes": 15100,
+      "sha256": "c986744b149bb995a59cddd4d1a80948edf0bb6a67f49d718596b3934ce127cd",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\sr\\util\\SrRoutingDiagnostics$1.class",
+      "bytes": 252,
+      "sha256": "fbcbb736e1dec0c57d0408c8a116fff9118a0a9896fe4c3359c380f7b8548073",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\sr\\util\\SrRoutingDiagnostics$Envelope.class",
+      "bytes": 2169,
+      "sha256": "b6e84676a0ea4c66e67b7876a78375bd2e3c2f136a4eb5d2ce65377fd61b16ba",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\sr\\util\\SrRoutingDiagnostics$Request.class",
+      "bytes": 618,
+      "sha256": "f12ab407d0375e89eebc83d762bfe85ae17b2496af7a3a23bb004074b4b95d77",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\sr\\util\\SrRoutingDiagnostics$Scope.class",
+      "bytes": 823,
+      "sha256": "01d56bfe05e07ceeb3cf629a21fe455e8efe3b79140280721ab9be6a691f5a29",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\sr\\util\\SrRoutingDiagnostics$Search.class",
+      "bytes": 414,
+      "sha256": "5612c172145da4d9b831283c2612e90b3183ed615a781f724643f17486e07ae5",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\sr\\util\\SrRoutingDiagnostics$State.class",
+      "bytes": 1465,
+      "sha256": "fd1bf9ab492e81ce34cf408b3913ff410fcd8f334e4e172a0eb08fd586007c89",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\sr\\util\\SrRoutingDiagnostics.class",
+      "bytes": 12341,
+      "sha256": "052d66925746d6ab595ae8fd29eaa065531265e007efd9ea0f9ab2e8c3aa91c7",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\sr\\util\\SrSurfacePositionDiagnostics$1.class",
+      "bytes": 276,
+      "sha256": "705b08589eec6f66ec49ba08584da2539606b0b386cbe12431a5cfb6126c30af",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\sr\\util\\SrSurfacePositionDiagnostics$Data.class",
+      "bytes": 1713,
+      "sha256": "8bcc7873b225568b03fd810d0ed95049a854f275397d00e23c6b40b45058a371",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\sr\\util\\SrSurfacePositionDiagnostics$Window.class",
+      "bytes": 2611,
+      "sha256": "8fe1b74b2edd5ea146093d34e4fbfed011d75608e59d217d5420688e976a506c",
+      "role": "external-input"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\classes\\com\\hozonauto\\sr\\util\\SrSurfacePositionDiagnostics.class",
+      "bytes": 11209,
+      "sha256": "30f7b55597a7fdb831157b699577262897ca749f89ba830d2ffbcdc341698cc2",
+      "role": "external-input"
+    }
+  ],
+  "tools": [
+    {
+      "path": "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+      "bytes": 91648,
+      "sha256": "ec8139feb5012b12a531196f257fddf53668f0109918d5d44ffa195cf352fdd6",
+      "role": "tool"
+    },
+    {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+      "bytes": 50208,
+      "sha256": "6c249239de543fa6bf52f2236b776cc6b978234c743ad179318a7e7bf7fb635f",
+      "role": "tool"
+    },
+    {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+      "bytes": 24136,
+      "sha256": "7ce946e4d52b12bcbe952e1e16622254b6df19ecbe80dd23cf13282e90dddcdb",
+      "role": "tool"
+    },
+    {
+      "path": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platforms\\android-36.1\\android.jar",
+      "bytes": 27906008,
+      "sha256": "2981111371989ae7141868d6162070c89f0f1d505f66ac9dc7fdfd4d8c744264",
+      "role": "tool"
+    },
+    {
+      "path": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\lib\\d8.jar",
+      "bytes": 18288458,
+      "sha256": "e0c2803fbf9a1258051c3202daad46a2e00f33a0eb91258ac9fd373df0a832ce",
+      "role": "tool"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+      "bytes": 25926183,
+      "sha256": "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa",
+      "role": "tool"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\RuntimeDex.java",
+      "bytes": 1503,
+      "sha256": "24f62540de6dd3e46938dfa20ed7bc2fb6c13c1efc21f3e0972c9df93c315c48",
+      "role": "tool"
+    },
+    {
+      "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\verify.py",
+      "bytes": 14088,
+      "sha256": "d4baeb837e50f9450b3c0983a054006ba429dd0b28d8ee58fe7ba9f2c340fa83",
+      "role": "tool"
+    }
+  ],
+  "receipts": {},
+  "inputSetSha256": "f22a74d47000aeb808d1cda829fc8714b704df030157ae53206c1b31631d31b2"
+}

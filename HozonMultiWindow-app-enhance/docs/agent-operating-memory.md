@@ -1,5 +1,26 @@
 # 项目操作记忆
 
+## 蓝牙滚动标题不可当作曲目切换（2026-12-13）
+
+车 1 蓝牙媒体会话在播放时，桌面收到 `source=oem:bluetooth`、`package=none`。主机回调中的 title 持续变化，而 artist/album 保持同一组媒体信息；同一时段 `track_epoch` 从 1133 增至 1139，桌面重复创建歌词请求。14:46:58 截图中蓝牙卡显示媒体文字但没有可见歌词行；该截图与较早的请求 epoch 不原子对应，不能据此称该具体请求已成功或失败。
+
+根因链已由当前维护源码确认：`LyricHost.track()` 将 OEM `getTitle()` 原样放进 `LyricProtocol.Track.title`；`Track.sameSong()` 将 title、artist、album、duration 和 id 全部作精确身份比较；`McLyricEngine.refreshTrack()` 一旦 title 改变便走 `clearTrack(7)`，清除当前文档与视图、停止历史请求并按新元数据启动查询。`SourceCard` 也直接显示媒体 title/artist。因此蓝牙助手把滚动歌词写进 title 时，桌面会把每句当成新曲目并重搜，卡片呈现标题/副标题而不是歌词视图。
+
+后续修复应对蓝牙输入分开保存稳定曲目身份和滚动歌词文本：滚动 title 更新可刷新歌词显示行，但不得仅凭 title 改变清除文档或重开搜索；真正切歌需结合媒体会话/id、播放位置重置、稳定元数据等证据。曲目身份仍未知时不猜 artist 字符串或扩大歌词匹配；歌词搜索只使用经确认的稳定曲目信息。必须新增限频诊断区分 metadata 更新、稳定身份变化、文档提交、绘制和清除，驻车后用同一曲目现场验证。不要把媒体文字出现或请求已发出当作歌词文档/时轴同步成功。
+
+本次只读现场和源码证据见 `E:/muwindown/日志/车1/261213-bt-current-r1/结论.md` 与 `screen.png`。截图显示 D 挡及 64 km/h，和此前驻车确认不符；发现后停止进一步 ADB。筛选后的 logcat 只在工具输出中观察，未保存完整原始流；当前现场复验待安全驻车后进行。
+
+## 音源自动跟随：无关会话的未知状态不能全局否决（2026-12-13）
+
+车1吒友爱听正在播放时，喜马拉雅存在 active=true、PlaybackState=null 的会话；卡片仍停在蓝牙。根因是 PlaybackSourceFollower 扫描遇任意空状态就返回 STATE_MISSING，绑定前 permits 和 SelectedObservationOwner 全局复核同受影响。11月20日已有另一应用空状态阻断的记录，因此不能按包名修补，也不能只修第一次发现候选的入口。原始现场见 `E:/muwindown/日志/桌面/261213-source-switch-r1/结论.md`。
+
+- 未知状态保持未知，不等于暂停，也不等于已证实的第二个正在播放会话。完整扫描后，唯一明确 PLAYING 的候选仍须通过原成员、唯一 token、包/UID/签名/版本、150ms稳定复核和手动选择保护。两个真实 PLAYING 继续拒绝仲裁；选中会话本身状态未知仍拒绝恢复。
+- 发现候选、绑定许可、选中源观察恢复、OEM通知四处必须一致。无真实 PLAYING 时，只允许状态已知且 token 相同的现有绑定延续；不凭未知会话创建新绑定。无权威OEM通知可被拒绝，但不能仅因无关会话未知就撤回已成立的第三方绑定。
+- `music_arbitration` 只记录扫描阶段的 sessions/playing/unknown/candidate，按 origin 区分发现、许可复读与选中源复读。候选出现不等于绑定成功，PUBLIC_BOUND 不等于卡片像素正确；结合既有 music_follow、路由/卡片提交日志和同曲截图确认。日志有界、限频，导出入口为 `scripts/offline_music_export.py` 的 `music_arbitration.json`。
+- 后续同类改动至少覆盖：无关会话null、选中会话null、多PLAYING、暂停后的同token延续、恢复/自然切歌、手动选择抑制及包身份变更。未运行的场景必须明确待验，不能继承旧批“已修复”替代当前包验收。
+
+本批源级修复、18类局部编译/D8、受影响smali汇编回读及双版接口保持已通过；新L121完整构建/最终验包0，2026-12-13 11:30车1广播增强成功、挂载SHA匹配。a1虽读到选源从蓝牙变吒友且源名已显示，但播放器会话已消失、卡片等待连接，不能签原null阻断场景功能通过；发现新截图D挡后停止后续设备操作，待驻车复测。完整证据沿 `docs/builds/261213-follow/README.md`。L131仅做接口核验，不能据此称已发布新包。
+
 ## 当前调度接续（2026-12-01，本节覆盖下方较早窗口快照）
 
 12月2日状态栏方向P2补修已完成并获主线最终静态接收：保留两新槽合法真值，非横屏GONE／停动画，回横按缓存恢复，箭头另存requestedVisible，配置先投影再布局／Clock刷新。仅变化Views/Speed/Verify；orientation-source-check.log与readback均exit0，13类DEX 78,760B（76fc6229de0c5bb8c06a684eb84d98a1406adf99a6e79661abf14d852f2391e9），10类／62个非目标方法不变，64资源及8patch不重做。主线已独立核三维护SHA与DEX、读取显示投影和配置顺序；writer暂停源／生成，等桌面三项接收后统一完整原入口，签名包及实车仍未验，字体／CC边界保留。命名接收曾误拿旧r1qgei报告核音乐摘要，已纠正只用实际已接收bffsgkzs；主线独立核该报告client六类与当前target全同，不为旧报告差异重生成。命名还被明确禁止为保JSON格式从HEAD重建，须保本轮开始即有的合法工作树改动。

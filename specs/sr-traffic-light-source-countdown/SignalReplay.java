@@ -22,9 +22,13 @@ public final class SignalReplay {
     }
 
     private void expect(long now, int mode, boolean seconds, int... expected) {
+        expectSources(now, mode, seconds, expected, expected);
+    }
+
+    private void expectSources(long now, int mode, boolean seconds, int[] legacy, int... expected) {
         int[] left = sedan.display(mode, seconds, now);
         int[] right = wagon.read(now, mode, seconds);
-        if (!Arrays.equals(left, expected) || !Arrays.equals(right, expected))
+        if (!Arrays.equals(left, expected) || !Arrays.equals(right, legacy))
             throw new AssertionError("time=" + now + " mode=" + mode + " expected=" + Arrays.toString(expected)
                     + " L=" + Arrays.toString(left) + " S=" + Arrays.toString(right));
         checks++;
@@ -37,8 +41,8 @@ public final class SignalReplay {
         map("[", 1, false, false, 110, 3, 3, false);
         expect(3, 1, true, 0, 0, -1, 0);
         map(FRAME, 3, false, false, 110, 4, 4, true);
-        expect(4, 0, true, 1018, 3012, 0, 1025);
-        expect(4, 1, true, 1018, 3012, 0, 1025);
+        expectSources(4, 0, true, new int[]{1018, 3012, 0, 1025}, 1018, 3012, -1, 1025);
+        expectSources(4, 1, true, new int[]{1018, 3012, 0, 1025}, 1018, 3012, -1, 1025);
         expect(4, 3, true, 0, 0, -1, 0);
         car(1, 3, 5);
         expect(5, 0, true, 1018, 3012, -3, 1025);
@@ -46,6 +50,7 @@ public final class SignalReplay {
     }
 
     private void play() {
+        checks += new SignalReplay().malformedFrames();
         checks += new SignalReplay().initialClear(true);
         checks += new SignalReplay().initialClear(false);
         car(1, 1, 10);
@@ -64,22 +69,23 @@ public final class SignalReplay {
         expect(40, 0, true, 0, 0, 0, -1);
         map(FRAME, 3, false, false, 110, 35, 41, false);
         map(FRAME, 3, false, true, 111, 50, 50, true);
-        expect(50, 1, true, 1018, 3012, 0, 1025);
+        expectSources(50, 1, true, new int[]{1018, 3012, 0, 1025}, 1018, 3012, 0, -1);
         expect(50, 3, true, 0, 0, 0, -1);
         car(2, 2, 55);
         map("[{\"dir\":0,\"status\":3,\"countdown\":-1,\"curEndTime\":0}]", 1, false, true, 111, 60, 60, true);
-        expect(60, 0, true, 2000, -2, 0, 0);
+        expectSources(60, 0, true, new int[]{2000, -2, 0, 0}, 2000, -2, 0, -1);
         map("broken", 5, true, true, 111, 65, 65, true);
-        expect(65, 0, true, 0, -2, 0, 0);
+        expectSources(65, 0, true, new int[]{0, -2, 0, 0}, 0, -2, 0, -1);
         map("[{\"dir\":2,\"status\":0,\"countdown\":2,\"curEndTime\":1765680002070}]", 1, false, true, 112, 70, 70, true);
-        expect(70, 0, true, 0, 0, 1002, 0);
-        expect(1070, 0, true, 0, 0, 1001, 0);
-        expect(2070, 0, true, 0, 0, 0, 0);
+        expectSources(70, 0, true, new int[]{0, 0, 1002, 0}, 0, -2, 1002, -1);
+        expectSources(1070, 0, true, new int[]{0, 0, 1001, 0}, 0, -2, 1001, -1);
+        expectSources(2070, 0, true, new int[]{0, 0, 0, 0}, 0, -2, 0, -1);
         long tick = 3000;
         for (int value : new int[]{1, 9, 10, 99, 100, 999, 0, -1, 1000}) {
             tick++;
             map("[{\"dir\":0,\"status\":0,\"countdown\":" + value + "}]", 1, false, true, 112, tick, tick, true);
-            expect(tick, 0, true, 1000 + (value > 0 && value < 1000 ? value : 0), 0, 0, 0);
+            int light = 1000 + (value > 0 && value < 1000 ? value : 0);
+            expectSources(tick, 0, true, new int[]{light, 0, 0, 0}, light, -2, 0, -1);
         }
         map("[{\"dir\":1,\"status\":1}]", 1, false, true, 112, 4000, 4000, true);
         map("[", 1, false, true, 112, 4010, 4010, false);
@@ -87,54 +93,54 @@ public final class SignalReplay {
         map("[{\"dir\":0,\"status\":2}]", 1, false, true, 112, 4200, 4200, false);
         map("[{\"dir\":9,\"status\":1}]", 1, false, true, 112, 4300, 4300, false);
         map(FRAME, 3, false, true, 112, 100, 8000, false);
-        expect(8999, 0, true, 0, 3000, 0, 0);
-        expect(9000, 0, true, 0, 0, 0, 0);
+        expectSources(8999, 0, true, new int[]{0, 3000, 0, 0}, 0, 3000, 0, -1);
+        expectSources(9000, 0, true, new int[]{0, 0, 0, 0}, 0, -2, 0, -1);
         car(1, 2, 9010);
         map("[]", 0, true, true, 112, 9011, 9011, true);
-        expect(9011, 0, true, 0, 0, -2, 0);
+        expectSources(9011, 0, true, new int[]{0, 0, -2, 0}, 0, -2, -2, -1);
         map(FRAME, 3, false, true, 112, 9012, 9012, true);
-        expect(9012, 0, true, 1018, 3012, 0, 1025);
+        expectSources(9012, 0, true, new int[]{1018, 3012, 0, 1025}, 1018, 3012, -2, 1025);
         car(1, 1, 9013);
         car(3, 3, 9014);
         expect(9014, 0, true, 1018, 3012, -1, 1025);
-        expect(9014, 1, true, 1018, 3012, -1, -3);
+        expectSources(9014, 1, true, new int[]{1018, 3012, -1, -3}, 1018, -2, -1, -3);
         map("[{\"dir\":0,\"status\":1},{\"dir\":0,\"status\":3}]", 2, false, true, 112, 9015, 9015, false);
         map("[{\"dir\":2,\"status\":\"0\"}]", 1, false, true, 112, 9016, 9016, false);
         map("[{\"dir\":2,\"status\":0}]garbage", 1, false, true, 112, 9017, 9017, false);
-        expect(14012, 0, true, 0, 0, -1, -3);
-        expect(14014, 0, true, 0, 0, 0, 0);
+        expectSources(14012, 0, true, new int[]{0, 0, -1, -3}, 0, -2, -1, -3);
+        expectSources(14014, 0, true, new int[]{0, 0, 0, 0}, 0, -2, -1, -3);
         String staggered = "[{\"dir\":1,\"status\":1,\"countdown\":2,\"curEndTime\":1765680016200},"
                 + "{\"dir\":2,\"status\":0,\"countdown\":10,\"curEndTime\":1765680024900},"
                 + "{\"dir\":3,\"status\":3,\"countdown\":-1,\"curEndTime\":1765680015600}]";
         map(staggered, 3, false, true, 112, 15000, 15075, true);
         expect(15199, 0, true, 0, 3002, 1010, 2000);
         expect(15200, 0, true, 0, 3001, 1010, 2000);
-        expect(15600, 0, true, 0, 3001, 1010, 0);
-        expect(15900, 0, true, 0, 3001, 1009, 0);
-        expect(16200, 0, true, 0, 0, 1009, 0);
-        expect(19999, 0, true, 0, 0, 1005, 0);
-        expect(20000, 0, true, 0, 0, 0, 0);
+        expectSources(15600, 0, true, new int[]{0, 3001, 1010, 0}, 0, 3001, 1010, -3);
+        expectSources(15900, 0, true, new int[]{0, 3001, 1009, 0}, 0, 3001, 1009, -3);
+        expectSources(16200, 0, true, new int[]{0, 0, 1009, 0}, 0, -2, 1009, -3);
+        expectSources(19999, 0, true, new int[]{0, 0, 1005, 0}, 0, -2, 1005, -3);
+        expectSources(20000, 0, true, new int[]{0, 0, 0, 0}, 0, -2, -1, -3);
         map("[{\"dir\":1,\"status\":0,\"countdown\":18,\"curEndTime\":1765680021600}]", 1, false, true, 112, 21000, 21000, true);
-        expect(21000, 0, true, 0, 1000, 0, 0);
-        expect(21600, 0, true, 0, 0, 0, 0);
+        expectSources(21000, 0, true, new int[]{0, 1000, 0, 0}, 0, 1000, -1, -3);
+        expectSources(21600, 0, true, new int[]{0, 0, 0, 0}, 0, -2, -1, -3);
         map("[{\"dir\":3,\"status\":1,\"countdown\":3,\"curEndTime\":1765680024500}]", 1, false, true, 112, 22000, 23550, true);
-        expect(23550, 0, true, 0, 0, 0, 3001);
-        expect(23550, 0, false, 0, 0, 0, 3000);
-        expect(24500, 0, true, 0, 0, 0, 0);
+        expectSources(23550, 0, true, new int[]{0, 0, 0, 3001}, 0, -2, -1, 3001);
+        expectSources(23550, 0, false, new int[]{0, 0, 0, 3000}, 0, -2, -1, 3000);
+        expectSources(24500, 0, true, new int[]{0, 0, 0, 0}, 0, -2, -1, -3);
         map(FRAME, 3, false, true, 112, 25000, 25000, true);
         car(1, 3, 25000);
         map(null, -1, true, true, 112, 25000, 25001, true);
-        expect(25001, 0, true, 0, 0, -3, 0);
+        expectSources(25001, 0, true, new int[]{0, 0, -3, 0}, 0, -2, -3, -3);
         map(FRAME, 3, false, true, 112, 25000, 25002, false);
         map(FRAME, 3, false, true, 112, 25003, 25003, true);
         map("[]", 0, false, true, 112, 25003, 25004, true);
-        expect(25004, 0, true, 0, 0, 0, 0);
+        expectSources(25004, 0, true, new int[]{0, 0, 0, 0}, 0, -2, -3, -3);
         map(FRAME, 3, false, true, 112, 25100, 25100, true);
         car(1, 1, 28000);
-        expect(30100, 0, true, 0, 0, -1, 0);
+        expectSources(30100, 0, true, new int[]{0, 0, -1, 0}, 0, -2, -1, -3);
         map(FRAME, 3, false, true, 112, 30300, 30300, true);
-        expect(30300, 0, true, 1018, 3012, 0, 1025);
-        expect(30300, 3, true, 0, 0, -1, 0);
+        expectSources(30300, 0, true, new int[]{1018, 3012, 0, 1025}, 1018, 3012, -1, 1025);
+        expectSources(30300, 3, true, new int[]{0, 0, -1, 0}, 0, -2, -1, -3);
         car(1, 3, 30301);
         expect(30301, 0, true, 1018, 3012, -3, 1025);
         System.out.println("L shared + S independent: " + checks + " frame/display checks passed per implementation");
@@ -161,6 +167,31 @@ public final class SignalReplay {
             }
         }
         System.out.println(dimensions + " measured-width scenarios passed per implementation");
+    }
+
+    private int malformedFrames() {
+        map("[ { \"dir\" : 2, \"status\" : 0, \"countdown\" : 9 } ]", 1, false, false, 110, 10, 10, true);
+        String[] malformed = {
+            "[{dir:2,status:1,countdown:50}]",
+            "[{'dir':2,'status':1}]",
+            "[{\"dir\":2,\"status\":1,}]",
+            "[{\"dir\":2,\"status\":1},]",
+            "[{\"dir\":2,\"status\":1,\"status\":0}]",
+            "[{\"dir\":2,\"status\":1,\"countdown\":\"50\"}]",
+            "[{\"dir\":2,\"status\":1,\"countdown\":5.5}]",
+            "[{\"dir\":2,\"status\":1,\"countdown\":01}]",
+            "[{\"dir\":2,\"status\":1}]\u0000extra"
+        };
+        long now = 4900;
+        for (String payload : malformed) {
+            now++;
+            map(payload, 1, false, false, 110, now, now, false);
+            expect(now, 0, true, 0, 0, 1005, 0);
+        }
+        expect(5010, 0, true, 0, 0, 0, 0);
+        map(FRAME, 3, false, false, 110, 5011, 5011, true);
+        expect(5011, 0, true, 1018, 3012, 0, 1025);
+        return checks;
     }
 
     public static void main(String[] args) { new SignalReplay().play(); }

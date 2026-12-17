@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "status": "delivered-local-offline-verified",
+  "at": "2026-12-13T11:24:42.843916+08:00",
+  "version": "1.2.1",
+  "buildId": "multiwindow-full-stock30814-20261213-music-follow-121-r1",
+  "buildTime": "2026-12-13 11:06:04",
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261213-music-follow-121-r1.apk",
+      "bytes": 188925434,
+      "sha256": "e7f6c3333e4531955615bc5044477d66f49737fb193ae55a3c0fe6b7a97b7c3c",
+      "producerPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261213-music-follow-121-r1.apk",
+      "sameFileCompatibilityLink": true
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261213-music-follow-121-r1.json",
+      "bytes": 2382281,
+      "sha256": "20e7ed0b60462c59e53cb748ad369758267e16d687e633604ff1cbb68c72ff20",
+      "producerPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261213-music-follow-121-r1.json",
+      "sameFileCompatibilityLink": true
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\多窗口桌面-哪吒 L（EP32）-V1.2.1-一-2026-1213-1106.aep",
+      "bytes": 188932586,
+      "sha256": "5aa103f40f78feff5e0441d1eb5286a94832febb24ff14b708e8c219a2186911",
+      "producerPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.2.1-一-2026-1213-1106.aep",
+      "sameFileCompatibilityLink": true
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261213-music-follow-121-r1.aep.json",
+      "bytes": 1249,
+      "sha256": "f3f08cb04f4e864fdfaf1a40910d2d1626dccd7f7a9ef78e5ffb6180f604ffb0",
+      "producerPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261213-music-follow-121-r1.aep.json",
+      "sameFileCompatibilityLink": true
+    }
+  ],
+  "records": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261213-follow\\121-recipe.json",
+      "bytes": 12133,
+      "sha256": "d589cd367acc0aac2f11f3bd15bdc616f936328c7b9be0dd933afdbdf83fd7d7"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261213-follow\\121-final.json",
+      "bytes": 6183,
+      "sha256": "ab9e2248111d53a573dd60ece66867ec4cbcd6b30f7bd7be19c239136780a470"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261213-follow\\121-assembly.json",
+      "bytes": 8622,
+      "sha256": "a33d9f6d48853de3ea55341e87f2e13e580953800808049a1d6d172b421862ba"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261213-follow\\121-expected-inputs.json",
+      "bytes": 2273083,
+      "sha256": "dbbf7d929e1d6386b877b9c6dda7299c4f9794e6673cba172a22bb3676aa1782"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261213-follow\\121-build-exit.json",
+      "bytes": 151,
+      "sha256": "49999b0530af7eadedbe81cd5ce63ec233b049c1c995e4c332d0b85f8bae5d54"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261213-follow\\121-verify-exit.json",
+      "bytes": 150,
+      "sha256": "2a69810781afb81e169f941c1a56d707480579c486a635fd0f1c2503c7f0e970"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261213-follow\\generation.json",
+      "bytes": 47052,
+      "sha256": "96d7a129847fa214f64194de66ddeb1a012075ee4903d165207d2f1c5cde2ea1"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261213-follow\\source-manifest.json",
+      "bytes": 97934,
+      "sha256": "bba8d839bddcc1a35f3009f1413b021b13eeda26e147685cbfae1b0d276acd1e"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261213-follow\\package-review.json",
+      "bytes": 3261,
+      "sha256": "4c0863ce0ca5c40983d72843ed51337046a3f4b81add2749dc5e23008bac6318"
+    }
+  ],
+  "actualProducerNativeExitCode": 0,
+  "actualVerifierNativeExitCode": 0,
+  "powerShellWrapperExitCode": 0,
+  "finalClassCount": 11855,
+  "changedClassCount": 14,
+  "allOwnersAndPartitionsMatch": true,
+  "byteLockAcquireRelease": true,
+  "installed": false,
+  "deviceTested": false,
+  "currentLedgerCommitted": false,
+  "published": false,
+  "vehicleEvidence": "E:/muwindown/日志/桌面/261213-source-follow-fix-r1",
+  "boundary": "Offline same-artifact verification; vehicle outcome recorded separately"
+}

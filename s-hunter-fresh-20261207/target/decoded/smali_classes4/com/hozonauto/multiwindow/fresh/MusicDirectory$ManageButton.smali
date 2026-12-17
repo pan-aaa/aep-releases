@@ -1,9 +1,6 @@
 .class public final Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;
-.super Landroid/widget/Button;
+.super Landroid/view/View;
 .source "MusicDirectory.java"
-
-# interfaces
-.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -32,9 +29,11 @@
 
 .field private dialog:Landroid/app/AlertDialog;
 
-.field private drawRecorded:Z
+.field private final follow:Lcom/hozonauto/multiwindow/fresh/MusicFollow;
 
 .field private generation:J
+
+.field private gridOpen:Z
 
 .field private lastModel:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
 
@@ -43,6 +42,8 @@
 .field private listenedRoot:Landroid/view/View;
 
 .field private panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+
+.field private restore:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
 
 .field private final rootLayout:Landroid/view/View$OnLayoutChangeListener;
 
@@ -55,17 +56,24 @@
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
     .locals 10
 
-    .line 271
-    invoke-direct {p0, p1, p2}, Landroid/widget/Button;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    .line 445
+    invoke-direct {p0, p1, p2}, Landroid/view/View;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
 
-    .line 264
+    .line 384
+    new-instance p2, Lcom/hozonauto/multiwindow/fresh/MusicFollow;
+
+    invoke-direct {p2, p0}, Lcom/hozonauto/multiwindow/fresh/MusicFollow;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
+
+    iput-object p2, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->follow:Lcom/hozonauto/multiwindow/fresh/MusicFollow;
+
+    .line 437
     new-instance p2, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$1;
 
     invoke-direct {p2, p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$1;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
 
     iput-object p2, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->rootLayout:Landroid/view/View$OnLayoutChangeListener;
 
-    .line 272
+    .line 446
     invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getId()I
 
     move-result p2
@@ -78,11 +86,11 @@
 
     invoke-virtual {p0, v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->setId(I)V
 
-    .line 273
+    .line 447
     :cond_0
     invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->initialize(Landroid/content/Context;)V
 
-    .line 274
+    .line 448
     sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->button_create:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getId()I
@@ -101,7 +109,7 @@
     :goto_0
     move-object v3, p1
 
-    .line 275
+    .line 449
     invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getId()I
 
     move-result p1
@@ -118,7 +126,7 @@
     :goto_1
     move-object v4, p1
 
-    .line 274
+    .line 448
     const/4 v5, 0x1
 
     const-wide/16 v6, 0x0
@@ -127,98 +135,185 @@
 
     invoke-static/range {v2 .. v9}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
 
-    .line 276
-    const-string p1, "\uff0b \u7ba1\u7406"
-
-    invoke-virtual {p0, p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->setText(Ljava/lang/CharSequence;)V
-
-    .line 277
-    const-string p1, "\u7ba1\u7406\u539f\u5382\u4e0e\u7b2c\u4e09\u65b9\u97f3\u4e50\u97f3\u6e90"
-
-    invoke-virtual {p0, p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->setContentDescription(Ljava/lang/CharSequence;)V
-
-    invoke-virtual {p0, p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 278
-    return-void
-.end method
-
-.method static synthetic access$1000(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
-    .locals 0
-
-    .line 240
-    invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->close()V
-
+    .line 450
     return-void
 .end method
 
 .method static synthetic access$1100(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
     .locals 0
 
-    .line 240
-    invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->fitPanel()V
+    .line 370
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->close()V
 
     return-void
 .end method
 
-.method static synthetic access$1400(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;Landroid/content/DialogInterface;)V
+.method static synthetic access$1200(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
     .locals 0
 
-    .line 240
-    invoke-direct {p0, p1, p2}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->invalidateLease(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;Landroid/content/DialogInterface;)V
+    .line 370
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->showSources()V
 
     return-void
 .end method
 
-.method static synthetic access$1500(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)V
+.method static synthetic access$1302(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
     .locals 0
 
-    .line 240
-    invoke-direct {p0, p1, p2}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->submit(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)V
+    .line 370
+    iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->lastModel:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
+
+    return-object p1
+.end method
+
+.method static synthetic access$1400(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;)V
+    .locals 0
+
+    .line 370
+    invoke-direct {p0, p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->render(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;)V
 
     return-void
 .end method
 
-.method static synthetic access$1900(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)V
+.method static synthetic access$1500(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;
     .locals 0
 
-    .line 240
-    invoke-direct {p0, p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->select(Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)V
+    .line 370
+    iget-object p0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->rows:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;
 
-    return-void
+    return-object p0
 .end method
 
-.method static synthetic access$2000(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+.method static synthetic access$1602(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Z)Z
     .locals 0
 
-    .line 240
+    .line 370
+    iput-boolean p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->gridOpen:Z
+
+    return p1
+.end method
+
+.method static synthetic access$1700(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+    .locals 0
+
+    .line 370
     iget-object p0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
 
     return-object p0
 .end method
 
-.method static synthetic access$300(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+.method static synthetic access$1800(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
     .locals 0
 
-    .line 240
+    .line 370
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->reload()V
+
+    return-void
+.end method
+
+.method static synthetic access$1900(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Lcom/hozonauto/multiwindow/fresh/MusicFollow;
+    .locals 0
+
+    .line 370
+    iget-object p0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->follow:Lcom/hozonauto/multiwindow/fresh/MusicFollow;
+
+    return-object p0
+.end method
+
+.method static synthetic access$2000(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
+    .locals 0
+
+    .line 370
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->open()V
+
+    return-void
+.end method
+
+.method static synthetic access$2300(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
+    .locals 0
+
+    .line 370
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->fitPanel()V
+
+    return-void
+.end method
+
+.method static synthetic access$2400(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
+    .locals 0
+
+    .line 370
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->syncFollow()V
+
+    return-void
+.end method
+
+.method static synthetic access$2700(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;Landroid/content/DialogInterface;)V
+    .locals 0
+
+    .line 370
+    invoke-direct {p0, p1, p2}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->invalidateLease(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;Landroid/content/DialogInterface;)V
+
+    return-void
+.end method
+
+.method static synthetic access$2800(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)V
+    .locals 0
+
+    .line 370
+    invoke-direct {p0, p1, p2}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->submit(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)V
+
+    return-void
+.end method
+
+.method static synthetic access$400(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+    .locals 0
+
+    .line 370
+    iget-object p0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->restore:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+
+    return-object p0
+.end method
+
+.method static synthetic access$402(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+    .locals 0
+
+    .line 370
+    iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->restore:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+
+    return-object p1
+.end method
+
+.method static synthetic access$500(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;J)V
+    .locals 0
+
+    .line 370
+    invoke-direct {p0, p1, p2, p3}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->publishGrid(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;J)V
+
+    return-void
+.end method
+
+.method static synthetic access$600(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+    .locals 0
+
+    .line 370
     iget-object p0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
 
     return-object p0
 .end method
 
-.method static synthetic access$400(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Landroid/app/AlertDialog;
+.method static synthetic access$700(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Landroid/app/AlertDialog;
     .locals 0
 
-    .line 240
+    .line 370
     iget-object p0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
 
     return-object p0
 .end method
 
-.method static synthetic access$500(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Z
+.method static synthetic access$800(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Z
     .locals 0
 
-    .line 240
+    .line 370
     invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->visible()Z
 
     move-result p0
@@ -226,46 +321,19 @@
     return p0
 .end method
 
-.method static synthetic access$602(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Z)Z
+.method static synthetic access$902(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Z)Z
     .locals 0
 
-    .line 240
+    .line 370
     iput-boolean p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->busy:Z
 
     return p1
 .end method
 
-.method static synthetic access$702(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
-    .locals 0
-
-    .line 240
-    iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->lastModel:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
-
-    return-object p1
-.end method
-
-.method static synthetic access$800(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;)V
-    .locals 0
-
-    .line 240
-    invoke-direct {p0, p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->render(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;)V
-
-    return-void
-.end method
-
-.method static synthetic access$900(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;
-    .locals 0
-
-    .line 240
-    iget-object p0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->rows:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;
-
-    return-object p0
-.end method
-
 .method private button(Ljava/lang/String;Z)Landroid/widget/Button;
     .locals 3
 
-    .line 422
+    .line 596
     new-instance v0, Landroid/widget/Button;
 
     invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;
@@ -278,7 +346,7 @@
 
     invoke-virtual {v0, p2}, Landroid/widget/Button;->setEnabled(Z)V
 
-    .line 423
+    .line 597
     iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->rows:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;
 
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
@@ -297,24 +365,24 @@
 .method private close()V
     .locals 3
 
-    .line 435
+    .line 611
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
 
-    .line 436
+    .line 612
     if-nez v0, :cond_0
 
     return-void
 
-    .line 437
+    .line 613
     :cond_0
     const/4 v1, 0x0
 
     iput-boolean v1, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;->valid:Z
 
-    .line 438
+    .line 614
     iget-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
 
-    .line 439
+    .line 615
     if-eqz v1, :cond_1
 
     :try_start_0
@@ -324,7 +392,7 @@
 
     goto :goto_0
 
-    .line 440
+    .line 616
     :catchall_0
     move-exception v2
 
@@ -336,14 +404,14 @@
     :goto_0
     invoke-direct {p0, v0, v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->invalidateLease(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;Landroid/content/DialogInterface;)V
 
-    .line 441
+    .line 617
     return-void
 .end method
 
 .method private dp(I)I
     .locals 1
 
-    .line 280
+    .line 455
     int-to-float p1, p1
 
     invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getResources()Landroid/content/res/Resources;
@@ -368,7 +436,7 @@
 .method private fitPanel()V
     .locals 3
 
-    .line 407
+    .line 581
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
 
     if-eqz v0, :cond_3
@@ -391,7 +459,7 @@
 
     goto :goto_0
 
-    .line 408
+    .line 582
     :cond_0
     invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getParent()Landroid/view/ViewParent;
 
@@ -399,21 +467,21 @@
 
     check-cast v0, Landroid/view/ViewGroup;
 
-    .line 409
+    .line 583
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getHeight()I
 
     move-result v1
 
     if-gtz v1, :cond_1
 
-    .line 410
+    .line 584
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
 
     invoke-virtual {v0}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->dispose()V
 
     return-void
 
-    .line 412
+    .line 586
     :cond_1
     iget-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
 
@@ -421,12 +489,12 @@
 
     move-result-object v1
 
-    .line 413
+    .line 587
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getHeight()I
 
     move-result v0
 
-    .line 414
+    .line 588
     iget v2, v1, Landroid/view/ViewGroup$LayoutParams;->height:I
 
     if-eq v2, v0, :cond_2
@@ -437,7 +505,7 @@
 
     invoke-virtual {v0, v1}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 415
+    .line 589
     :cond_2
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
 
@@ -445,10 +513,10 @@
 
     invoke-virtual {v0, v1}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->setTranslationY(F)V
 
-    .line 416
+    .line 590
     return-void
 
-    .line 407
+    .line 581
     :cond_3
     :goto_0
     return-void
@@ -457,7 +525,7 @@
 .method private invalidateLease(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;Landroid/content/DialogInterface;)V
     .locals 10
 
-    .line 426
+    .line 600
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
 
     if-eqz v0, :cond_4
@@ -470,11 +538,11 @@
 
     if-eq v0, p2, :cond_0
 
-    goto :goto_1
+    goto/16 :goto_1
 
-    .line 427
+    .line 601
     :cond_0
-    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$1700()Ljava/util/concurrent/ThreadPoolExecutor;
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$2200()Ljava/util/concurrent/ThreadPoolExecutor;
 
     move-result-object p2
 
@@ -499,7 +567,7 @@
 
     check-cast v0, Ljava/lang/Runnable;
 
-    .line 428
+    .line 602
     instance-of v1, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Work;
 
     if-eqz v1, :cond_1
@@ -512,7 +580,7 @@
 
     if-ne v2, p1, :cond_1
 
-    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$1700()Ljava/util/concurrent/ThreadPoolExecutor;
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$2200()Ljava/util/concurrent/ThreadPoolExecutor;
 
     move-result-object v2
 
@@ -522,7 +590,7 @@
 
     if-eqz v0, :cond_1
 
-    .line 429
+    .line 603
     sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->operation_end:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->skipped:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -537,11 +605,11 @@
 
     invoke-static/range {v2 .. v9}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
 
-    .line 428
+    .line 602
     :cond_1
     goto :goto_0
 
-    .line 430
+    .line 604
     :cond_2
     iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
 
@@ -565,14 +633,14 @@
 
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->lastModel:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
 
-    .line 431
+    .line 605
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
 
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->rows:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;
 
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->status:Landroid/widget/TextView;
 
-    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$1300()Ljava/lang/ref/WeakReference;
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$2600()Ljava/lang/ref/WeakReference;
 
     move-result-object p1
 
@@ -582,14 +650,22 @@
 
     if-ne p1, p0, :cond_3
 
-    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$1300()Ljava/lang/ref/WeakReference;
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$2600()Ljava/lang/ref/WeakReference;
 
     move-result-object p1
 
     invoke-virtual {p1}, Ljava/lang/ref/WeakReference;->clear()V
 
-    .line 432
+    .line 606
     :cond_3
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->reload()V
+
+    .line 607
+    iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->follow:Lcom/hozonauto/multiwindow/fresh/MusicFollow;
+
+    invoke-virtual {p1}, Lcom/hozonauto/multiwindow/fresh/MusicFollow;->resume()V
+
+    .line 608
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->manager_close:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->observed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -604,19 +680,868 @@
 
     invoke-static/range {v0 .. v7}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
 
-    .line 433
+    .line 609
     return-void
 
-    .line 426
+    .line 600
     :cond_4
     :goto_1
     return-void
 .end method
 
-.method private render(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;)V
-    .locals 9
+.method private open()V
+    .locals 20
 
-    .line 350
+    .line 457
+    move-object/from16 v1, p0
+
+    sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->click:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->requested:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
+
+    sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->none:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    iget-wide v6, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->generation:J
+
+    const-wide/16 v8, 0x0
+
+    const/4 v5, 0x0
+
+    invoke-static/range {v2 .. v9}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
+
+    .line 458
+    invoke-direct {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->visible()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->manager_open:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->skipped:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
+
+    sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->stale_card:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    iget-wide v6, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->generation:J
+
+    const-wide/16 v8, 0x0
+
+    const/4 v5, 0x0
+
+    invoke-static/range {v2 .. v9}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
+
+    return-void
+
+    .line 459
+    :cond_0
+    iget-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
+
+    if-eqz v0, :cond_1
+
+    sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->manager_open:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->skipped:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
+
+    sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->unchanged:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    iget-wide v6, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->generation:J
+
+    const-wide/16 v8, 0x0
+
+    const/4 v5, 0x0
+
+    invoke-static/range {v2 .. v9}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
+
+    return-void
+
+    .line 460
+    :cond_1
+    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$2500(Landroid/content/Context;)Landroid/app/Activity;
+
+    move-result-object v0
+
+    .line 461
+    if-eqz v0, :cond_5
+
+    invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
+
+    move-result v2
+
+    if-nez v2, :cond_5
+
+    invoke-virtual {v0}, Landroid/app/Activity;->isDestroyed()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2
+
+    goto/16 :goto_1
+
+    .line 464
+    :cond_2
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$2600()Ljava/lang/ref/WeakReference;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;
+
+    .line 465
+    if-eqz v2, :cond_3
+
+    if-eq v2, v1, :cond_3
+
+    invoke-direct {v2}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->close()V
+
+    .line 466
+    :cond_3
+    new-instance v2, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {v2, v1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    invoke-static {v2}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$2602(Ljava/lang/ref/WeakReference;)Ljava/lang/ref/WeakReference;
+
+    new-instance v2, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+
+    iget-wide v3, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->generation:J
+
+    const-wide/16 v5, 0x1
+
+    add-long/2addr v3, v5
+
+    iput-wide v3, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->generation:J
+
+    invoke-direct {v2, v3, v4}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;-><init>(J)V
+
+    iput-object v2, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+
+    .line 467
+    new-instance v2, Landroid/widget/LinearLayout;
+
+    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;
+
+    move-result-object v3
+
+    invoke-direct {v2, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 468
+    const/16 v4, 0x10
+
+    invoke-direct {v1, v4}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dp(I)I
+
+    move-result v5
+
+    const/16 v6, 0x8
+
+    invoke-direct {v1, v6}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dp(I)I
+
+    move-result v7
+
+    invoke-direct {v1, v4}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dp(I)I
+
+    move-result v4
+
+    invoke-direct {v1, v6}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dp(I)I
+
+    move-result v6
+
+    invoke-virtual {v2, v5, v7, v4, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 469
+    new-instance v4, Landroid/widget/TextView;
+
+    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;
+
+    move-result-object v5
+
+    invoke-direct {v4, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    iput-object v4, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->status:Landroid/widget/TextView;
+
+    iget-object v4, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->status:Landroid/widget/TextView;
+
+    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 470
+    new-instance v4, Landroid/widget/TextView;
+
+    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;
+
+    move-result-object v5
+
+    invoke-direct {v4, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 471
+    const-string v5, "\u6dfb\u52a0\u540e\uff0c\u70b9\u97f3\u6e90\u5217\u8868\u4e2d\u7684\u5e94\u7528\u56fe\u6807\u5373\u53ef\u5207\u6362\u3002\u627e\u4e0d\u5230\u5e94\u7528\u65f6\uff0c\u8bf7\u5148\u5728\u5e94\u7528\u91cc\u64ad\u653e\u4e00\u9996\u6b4c\uff0c\u518d\u70b9\u5237\u65b0\u3002"
+
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 472
+    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 473
+    new-instance v4, Landroid/widget/Button;
+
+    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;
+
+    move-result-object v5
+
+    invoke-direct {v4, v5}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+
+    const-string v5, "\u5bfc\u51fa\u8bca\u65ad"
+
+    invoke-virtual {v4, v5}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+
+    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 474
+    new-instance v5, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$2;
+
+    invoke-direct {v5, v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$2;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
+
+    invoke-virtual {v4, v5}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 477
+    new-instance v4, Landroid/widget/ScrollView;
+
+    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;
+
+    move-result-object v5
+
+    invoke-direct {v4, v5}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+
+    .line 478
+    new-instance v5, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;
+
+    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;
+
+    move-result-object v6
+
+    invoke-direct {v5, v1, v6}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Landroid/content/Context;)V
+
+    iput-object v5, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->rows:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;
+
+    iget-object v5, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->rows:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;
+
+    invoke-virtual {v5, v3}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;->setOrientation(I)V
+
+    iget-object v3, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->rows:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;
+
+    invoke-virtual {v4, v3}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
+
+    .line 479
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v5, 0x0
+
+    const/high16 v6, 0x3f800000    # 1.0f
+
+    const/4 v7, -0x1
+
+    invoke-direct {v3, v7, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v2, v4, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 480
+    new-instance v3, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v3, v0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string v0, "\u6dfb\u52a0\u548c\u7ba1\u7406\u97f3\u6e90"
+
+    invoke-virtual {v3, v0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v2}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    .line 481
+    const-string v2, "\u5173\u95ed"
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v0, v2, v3}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    const-string v2, "\u5237\u65b0"
+
+    invoke-virtual {v0, v2, v3}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
+
+    move-result-object v0
+
+    iput-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
+
+    .line 482
+    iget-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+
+    .line 483
+    iget-object v2, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
+
+    new-instance v4, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$3;
+
+    invoke-direct {v4, v1, v0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$3;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;)V
+
+    invoke-virtual {v2, v4}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
+
+    .line 487
+    :try_start_0
+    iget-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->show()V
+
+    iget-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    .line 488
+    if-eqz v0, :cond_4
+
+    .line 489
+    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getRootView()Landroid/view/View;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/view/View;->getWidth()I
+
+    move-result v2
+
+    mul-int/lit8 v2, v2, 0x9
+
+    div-int/lit8 v2, v2, 0xa
+
+    const/16 v4, 0x2d0
+
+    invoke-direct {v1, v4}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dp(I)I
+
+    move-result v4
+
+    invoke-static {v2, v4}, Ljava/lang/Math;->min(II)I
+
+    move-result v2
+
+    .line 490
+    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getRootView()Landroid/view/View;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/view/View;->getHeight()I
+
+    move-result v4
+
+    mul-int/lit8 v4, v4, 0x4
+
+    div-int/lit8 v4, v4, 0x5
+
+    const/16 v5, 0x384
+
+    invoke-direct {v1, v5}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dp(I)I
+
+    move-result v5
+
+    invoke-static {v4, v5}, Ljava/lang/Math;->min(II)I
+
+    move-result v4
+
+    .line 491
+    if-lez v2, :cond_4
+
+    if-lez v4, :cond_4
+
+    invoke-virtual {v0, v2, v4}, Landroid/view/Window;->setLayout(II)V
+
+    .line 493
+    :cond_4
+    iget-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
+
+    const/4 v2, -0x3
+
+    invoke-virtual {v0, v2}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
+
+    move-result-object v0
+
+    new-instance v2, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$4;
+
+    invoke-direct {v2, v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$4;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
+
+    invoke-virtual {v0, v2}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 496
+    sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->manager_open:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v5, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->observed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
+
+    sget-object v6, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->none:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    iget-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+
+    iget-wide v8, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;->generation:J
+
+    const-wide/16 v10, 0x0
+
+    const/4 v7, 0x0
+
+    invoke-static/range {v4 .. v11}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
+
+    .line 497
+    sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;->scan:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
+
+    invoke-direct {v1, v0, v3}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->submit(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)V
+    :try_end_0
+    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
+
+    .line 500
+    goto :goto_0
+
+    .line 498
+    :catch_0
+    move-exception v0
+
+    .line 499
+    sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->manager_open:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v5, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->failed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
+
+    sget-object v6, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->component_unavailable:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    iget-wide v8, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->generation:J
+
+    const-wide/16 v10, 0x0
+
+    const/4 v7, 0x0
+
+    invoke-static/range {v4 .. v11}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
+
+    invoke-direct {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->close()V
+
+    .line 501
+    :goto_0
+    return-void
+
+    .line 462
+    :cond_5
+    :goto_1
+    sget-object v12, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->manager_open:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v13, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->failed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
+
+    sget-object v14, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->no_activity:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    iget-wide v2, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->generation:J
+
+    const-wide/16 v18, 0x0
+
+    const/4 v15, 0x0
+
+    move-wide/from16 v16, v2
+
+    invoke-static/range {v12 .. v19}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
+
+    return-void
+.end method
+
+.method private publishGrid(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;J)V
+    .locals 16
+
+    .line 398
+    move-object/from16 v0, p0
+
+    move-object/from16 v1, p1
+
+    if-eqz v1, :cond_9
+
+    iget-boolean v2, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->writable:Z
+
+    if-eqz v2, :cond_9
+
+    iget-boolean v2, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->uncertain:Z
+
+    if-eqz v2, :cond_0
+
+    goto/16 :goto_2
+
+    .line 402
+    :cond_0
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$1000()Ljava/util/LinkedHashMap;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/util/LinkedHashMap;->clear()V
+
+    .line 403
+    iget-object v1, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->members:Ljava/util/List;
+
+    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :cond_1
+    :goto_0
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_5
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;
+
+    .line 404
+    iget-object v3, v2, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->current:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
+
+    .line 405
+    iget-object v4, v2, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->member:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;
+
+    iget-object v4, v4, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;->origin:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+
+    sget-object v5, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->oem:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+
+    if-eq v4, v5, :cond_1
+
+    iget-object v4, v3, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->packageName:Ljava/lang/String;
+
+    invoke-static {v4}, Lcom/hozonauto/multiwindow/fresh/MusicFollow;->external(Ljava/lang/String;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_1
+
+    iget-boolean v4, v3, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->exported:Z
+
+    if-eqz v4, :cond_1
+
+    iget-object v4, v3, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->availability:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
+
+    sget-object v5, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->visible:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
+
+    if-ne v4, v5, :cond_1
+
+    iget-object v4, v3, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->signers:Ljava/lang/String;
+
+    iget-object v2, v2, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->member:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;
+
+    iget-object v2, v2, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;->signers:Ljava/lang/String;
+
+    .line 407
+    invoke-virtual {v4, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_2
+
+    goto :goto_0
+
+    .line 408
+    :cond_2
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$1000()Ljava/util/LinkedHashMap;
+
+    move-result-object v2
+
+    iget-object v4, v3, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->packageName:Ljava/lang/String;
+
+    invoke-virtual {v2, v4}, Ljava/util/LinkedHashMap;->containsKey(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_3
+
+    iget-object v2, v3, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->origin:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+
+    sget-object v4, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->legacy:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+
+    if-ne v2, v4, :cond_4
+
+    .line 409
+    :cond_3
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$1000()Ljava/util/LinkedHashMap;
+
+    move-result-object v2
+
+    iget-object v4, v3, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->packageName:Ljava/lang/String;
+
+    invoke-virtual {v2, v4, v3}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 410
+    :cond_4
+    goto :goto_0
+
+    .line 411
+    :cond_5
+    iget-object v1, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+
+    if-eqz v1, :cond_8
+
+    iget-object v1, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+
+    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->disposed()Z
+
+    move-result v1
+
+    if-nez v1, :cond_8
+
+    .line 412
+    nop
+
+    .line 413
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$1000()Ljava/util/LinkedHashMap;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/util/LinkedHashMap;->values()Ljava/util/Collection;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    :cond_6
+    :goto_1
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_7
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
+
+    iget-object v4, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+
+    invoke-virtual {v3}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->key()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v4, v3}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->selected(Ljava/lang/String;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_6
+
+    const/4 v2, 0x1
+
+    goto :goto_1
+
+    .line 414
+    :cond_7
+    if-nez v2, :cond_8
+
+    iget-object v1, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+
+    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->dispose()V
+
+    .line 416
+    :cond_8
+    sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->grid_refresh:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->observed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
+
+    sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->none:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$1000()Ljava/util/LinkedHashMap;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/util/LinkedHashMap;->size()I
+
+    move-result v5
+
+    iget-wide v6, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->generation:J
+
+    move-wide/from16 v8, p2
+
+    invoke-static/range {v2 .. v9}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
+
+    .line 417
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->refreshGrid()V
+
+    .line 418
+    invoke-direct {v0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->syncFollow()V
+
+    .line 419
+    return-void
+
+    .line 399
+    :cond_9
+    :goto_2
+    sget-object v8, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->grid_refresh:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v9, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->failed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
+
+    sget-object v10, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->storage_failure:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    const/4 v11, 0x0
+
+    iget-wide v12, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->generation:J
+
+    move-wide/from16 v14, p2
+
+    invoke-static/range {v8 .. v15}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
+
+    .line 400
+    return-void
+.end method
+
+.method private reload()V
+    .locals 10
+
+    .line 387
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->restore:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+
+    if-nez v0, :cond_1
+
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->isAttachedToWindow()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
+
+    if-eqz v0, :cond_0
+
+    move-object v9, p0
+
+    goto :goto_2
+
+    .line 388
+    :cond_0
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$2100()Ljava/util/concurrent/atomic/AtomicLong;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
+
+    move-result-wide v7
+
+    .line 389
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+
+    invoke-direct {v0, v7, v8}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;-><init>(J)V
+
+    iput-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->restore:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+
+    .line 391
+    :try_start_0
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$2200()Ljava/util/concurrent/ThreadPoolExecutor;
+
+    move-result-object v0
+
+    new-instance v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Work;
+
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v3
+
+    sget-object v4, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;->restore:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
+
+    iget-object v6, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->restore:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+    :try_end_0
+    .catch Ljava/util/concurrent/RejectedExecutionException; {:try_start_0 .. :try_end_0} :catch_2
+
+    const/4 v5, 0x0
+
+    move-object v2, p0
+
+    :try_start_1
+    invoke-direct/range {v1 .. v8}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Work;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Landroid/content/Context;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;J)V
+    :try_end_1
+    .catch Ljava/util/concurrent/RejectedExecutionException; {:try_start_1 .. :try_end_1} :catch_1
+
+    move-object v9, v2
+
+    :try_start_2
+    invoke-virtual {v0, v1}, Ljava/util/concurrent/ThreadPoolExecutor;->execute(Ljava/lang/Runnable;)V
+    :try_end_2
+    .catch Ljava/util/concurrent/RejectedExecutionException; {:try_start_2 .. :try_end_2} :catch_0
+
+    .line 395
+    goto :goto_1
+
+    .line 392
+    :catch_0
+    move-exception v0
+
+    goto :goto_0
+
+    :catch_1
+    move-exception v0
+
+    move-object v9, v2
+
+    goto :goto_0
+
+    :catch_2
+    move-exception v0
+
+    move-object v9, p0
+
+    .line 393
+    :goto_0
+    const/4 v0, 0x0
+
+    iput-object v0, v9, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->restore:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+
+    .line 394
+    sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->grid_refresh:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->skipped:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
+
+    sget-object v3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->worker_busy:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    const/4 v4, 0x0
+
+    iget-wide v5, v9, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->generation:J
+
+    invoke-static/range {v1 .. v8}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
+
+    .line 396
+    :goto_1
+    return-void
+
+    .line 387
+    :cond_1
+    move-object v9, p0
+
+    :goto_2
+    return-void
+.end method
+
+.method private render(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;)V
+    .locals 7
+
+    .line 525
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->rows:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;
 
     invoke-virtual {v0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;->removeAllViews()V
@@ -633,7 +1558,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setEnabled(Z)V
 
-    .line 351
+    .line 526
     if-nez p1, :cond_0
 
     iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->status:Landroid/widget/TextView;
@@ -644,14 +1569,20 @@
 
     return-void
 
-    .line 352
+    .line 527
     :cond_0
     iget-object v0, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->message:Ljava/lang/String;
 
-    .line 353
+    .line 528
     iget-object v2, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->scan:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_1
+
+    iget-object v2, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->scan:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
+
+    iget v2, v2, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;->channelsDenied:I
+
+    if-eqz v2, :cond_1
 
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -661,101 +1592,7 @@
 
     move-result-object v0
 
-    const-string v2, " \u53ef\u89c1\u5019\u9009 "
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    iget-object v2, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->scan:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
-
-    iget-object v2, v2, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;->candidates:Ljava/util/List;
-
-    invoke-interface {v2}, Ljava/util/List;->size()I
-
-    move-result v2
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v2, "\uff1b\u6210\u5458 "
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    iget-object v2, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->members:Ljava/util/List;
-
-    .line 354
-    invoke-interface {v2}, Ljava/util/List;->size()I
-
-    move-result v2
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v2, "\uff1b\u6e20\u9053\u6210\u529f/\u62d2\u7edd/\u5931\u8d25 "
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    iget-object v2, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->scan:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
-
-    iget v2, v2, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;->channelsSucceeded:I
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v2, "/"
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    iget-object v3, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->scan:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
-
-    iget v3, v3, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;->channelsDenied:I
-
-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    iget-object v2, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->scan:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
-
-    iget v2, v2, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;->channelsFailed:I
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    .line 356
-    iget-object v2, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->scan:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
-
-    iget-boolean v2, v2, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;->truncated:Z
-
-    if-eqz v2, :cond_1
-
-    const-string v2, "\uff08\u8fbe\u5230\u626b\u63cf\u4e0a\u9650\uff0c\u7ed3\u679c\u4e0d\u5b8c\u6574\uff09"
-
-    goto :goto_0
-
-    :cond_1
-    const-string v2, ""
-
-    :goto_0
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v2, "\u3002\u672a\u53d1\u73b0\u4e0d\u4ee3\u8868\u672a\u5b89\u88c5\u3002"
+    const-string v2, " \u90e8\u5206\u97f3\u6e90\u6682\u65f6\u65e0\u6cd5\u8bfb\u53d6\u3002"
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -765,11 +1602,11 @@
 
     move-result-object v0
 
-    .line 357
-    :cond_2
+    .line 529
+    :cond_1
     iget-boolean v2, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->uncertain:Z
 
-    if-eqz v2, :cond_3
+    if-eqz v2, :cond_2
 
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -789,16 +1626,16 @@
 
     move-result-object v0
 
-    .line 358
-    :cond_3
+    .line 530
+    :cond_2
     iget-object v2, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->status:Landroid/widget/TextView;
 
     invoke-virtual {v2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 359
+    .line 531
     iget-boolean v0, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->uncertain:Z
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_3
 
     const-string v0, "\u91cd\u8bd5\u4fdd\u5b58\u5f53\u524d\u76ee\u5f55"
 
@@ -814,48 +1651,44 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 362
-    :cond_4
-    const-string v0, "\u5df2\u4fdd\u5b58\u6210\u5458\uff08\u4fdd\u5b58\u4e0d\u4ee3\u8868\u8fde\u63a5\u53ef\u7528\uff09"
+    .line 534
+    :cond_3
+    const-string v0, "\u5df2\u6dfb\u52a0"
 
     invoke-direct {p0, v0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->text(Ljava/lang/String;)V
 
-    .line 363
+    .line 535
     iget-object v0, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->members:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result v0
 
-    if-eqz v0, :cond_5
+    if-eqz v0, :cond_4
 
-    const-string v0, "\u6682\u65e0\u53ef\u663e\u793a\u7684\u6210\u5458\u8bb0\u5f55\u3002"
+    const-string v0, "\u6682\u65e0\u5df2\u6dfb\u52a0\u7684\u97f3\u6e90"
 
     invoke-direct {p0, v0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->text(Ljava/lang/String;)V
 
-    .line 364
-    :cond_5
+    .line 536
+    :cond_4
     new-instance v0, Ljava/util/LinkedHashMap;
 
     invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
 
-    .line 365
+    .line 537
     iget-object v2, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->members:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
 
-    :goto_1
+    :goto_0
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v3
 
-    const/4 v4, 0x0
-
-    const-string v5, "\n"
-
-    if-eqz v3, :cond_a
+    if-eqz v3, :cond_8
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -863,197 +1696,118 @@
 
     check-cast v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;
 
-    .line 366
-    iget-object v6, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->member:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;
+    .line 538
+    iget-object v4, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->member:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;
 
-    invoke-virtual {v6}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;->key()Ljava/lang/String;
+    iget-object v4, v4, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;->packageName:Ljava/lang/String;
 
-    move-result-object v6
+    iget-object v5, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->member:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;
 
-    iget-object v7, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->member:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;
+    invoke-virtual {v0, v4, v5}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {v0, v6, v7}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .line 539
+    iget-object v4, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->member:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;
 
-    .line 367
-    iget-object v6, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->current:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
+    iget-object v4, v4, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;->origin:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
-    iget-object v6, v6, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->signers:Ljava/lang/String;
+    sget-object v5, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->oem:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
-    invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
+    if-ne v4, v5, :cond_5
 
-    move-result v6
+    const-string v4, "\uff08\u5df2\u5728\u539f\u5382\u5217\u8868\u4e2d\uff09"
 
-    if-eqz v6, :cond_6
+    goto :goto_1
 
-    const-string v6, "\u8eab\u4efd\u6682\u65e0\u6cd5\u6838\u5bf9\uff0c\u4fdd\u7559\u610f\u56fe"
+    .line 540
+    :cond_5
+    iget-object v4, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->current:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
 
-    goto :goto_2
+    iget-object v4, v4, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->availability:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
 
-    .line 368
+    sget-object v5, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->visible:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
+
+    if-eq v4, v5, :cond_6
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v5, "\uff08"
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    iget-object v5, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->current:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
+
+    invoke-static {v5}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$2900(Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v5, "\uff09"
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    goto :goto_1
+
+    .line 541
     :cond_6
+    iget-object v4, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->current:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
+
+    iget-object v4, v4, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->signers:Ljava/lang/String;
+
+    iget-object v5, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->member:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;
+
+    iget-object v5, v5, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;->signers:Ljava/lang/String;
+
+    invoke-virtual {v4, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_7
+
+    const-string v4, ""
+
+    goto :goto_1
+
+    :cond_7
+    const-string v4, "\uff08\u8eab\u4efd\u5df2\u53d8\u5316\uff0c\u8bf7\u79fb\u9664\u540e\u518d\u6dfb\u52a0\uff09"
+
+    .line 542
+    :goto_1
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
     iget-object v6, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->current:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
 
-    iget-object v6, v6, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->signers:Ljava/lang/String;
-
-    iget-object v7, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->member:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;
-
-    iget-object v7, v7, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;->signers:Ljava/lang/String;
-
-    invoke-virtual {v6, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_7
-
-    const-string v6, "\u672c\u673a\u8bc1\u4e66\u5feb\u7167\u4e00\u81f4\uff0c\u672a\u8ba4\u8bc1\u53d1\u5e03\u8005"
-
-    goto :goto_2
-
-    .line 369
-    :cond_7
-    const-string v6, "\u8eab\u4efd\u5df2\u53d8\u5316\uff0c\u7981\u6b62\u6cbf\u7528\uff1b\u9700\u79fb\u9664\u540e\u660e\u786e\u91cd\u52a0"
-
-    .line 370
-    :goto_2
-    new-instance v7, Ljava/lang/StringBuilder;
-
-    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
-
-    iget-object v8, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->current:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
-
-    iget-object v8, v8, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->label:Ljava/lang/String;
-
-    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v7
-
-    invoke-virtual {v7, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v7
-
-    iget-object v8, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->member:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;
-
-    iget-object v8, v8, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;->packageName:Ljava/lang/String;
-
-    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v7
-
-    invoke-virtual {v7, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    iget-object v7, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->current:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
-
-    invoke-static {v7}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$1800(Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)Ljava/lang/String;
-
-    move-result-object v7
-
-    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    const-string v7, "\uff1b"
-
-    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
+    iget-object v6, v6, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->label:Ljava/lang/String;
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v5
 
-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-direct {p0, v5}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->text(Ljava/lang/String;)V
-
-    .line 371
-    iget-object v5, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
-
-    if-eqz v5, :cond_8
-
-    iget-object v5, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
-
-    iget-object v6, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->member:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;
-
-    invoke-virtual {v6}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;->key()Ljava/lang/String;
-
-    move-result-object v6
-
-    invoke-virtual {v5, v6}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->selected(Ljava/lang/String;)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_8
-
-    const-string v5, "\u91cd\u65b0\u8fde\u63a5\u6b64\u97f3\u6e90"
-
-    goto :goto_3
-
-    :cond_8
-    const-string v5, "\u8fde\u63a5\u5e76\u4f7f\u7528"
-
-    :goto_3
-    iget-boolean v6, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->writable:Z
-
-    if-eqz v6, :cond_9
-
-    iget-boolean v6, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->uncertain:Z
-
-    if-nez v6, :cond_9
-
-    iget-object v6, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->current:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
-
-    iget-object v6, v6, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->availability:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
-
-    sget-object v7, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->visible:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
-
-    if-ne v6, v7, :cond_9
-
-    iget-object v6, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->current:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
-
-    iget-boolean v6, v6, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->exported:Z
-
-    if-eqz v6, :cond_9
-
-    iget-object v6, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->current:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
-
-    iget-object v6, v6, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->signers:Ljava/lang/String;
-
-    iget-object v7, v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;->member:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;
-
-    iget-object v7, v7, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;->signers:Ljava/lang/String;
-
-    .line 373
-    invoke-virtual {v6, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_9
-
-    move v4, v1
-
-    goto :goto_4
-
-    :cond_9
-    nop
-
-    .line 371
-    :goto_4
-    invoke-direct {p0, v5, v4}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->button(Ljava/lang/String;Z)Landroid/widget/Button;
+    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
 
-    new-instance v5, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$6;
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-direct {v5, p0, v3}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$6;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;)V
+    move-result-object v4
 
-    .line 373
-    invoke-virtual {v4, v5}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-direct {p0, v4}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->text(Ljava/lang/String;)V
 
-    .line 376
+    .line 543
     const-string v4, "\u79fb\u9664"
 
     iget-boolean v5, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->writable:Z
@@ -1062,265 +1816,270 @@
 
     move-result-object v4
 
-    new-instance v5, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$7;
+    new-instance v5, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$6;
 
-    invoke-direct {v5, p0, v3}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$7;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;)V
+    invoke-direct {v5, p0, v3}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$6;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Row;)V
 
     invoke-virtual {v4, v5}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 382
-    goto/16 :goto_1
+    .line 546
+    goto/16 :goto_0
 
-    .line 383
-    :cond_a
-    const-string v2, "\u53d1\u73b0\u7684\u5019\u9009"
+    .line 547
+    :cond_8
+    const-string v2, "\u53ef\u6dfb\u52a0\u7684\u97f3\u6e90"
 
     invoke-direct {p0, v2}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->text(Ljava/lang/String;)V
 
-    .line 384
-    iget-object v2, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->scan:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
+    .line 548
+    new-instance v2, Ljava/util/LinkedHashMap;
 
-    if-eqz v2, :cond_d
+    invoke-direct {v2}, Ljava/util/LinkedHashMap;-><init>()V
 
-    iget-object v2, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->scan:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
+    .line 549
+    iget-object v3, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->scan:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
 
-    iget-object v2, v2, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;->candidates:Ljava/util/List;
+    if-eqz v3, :cond_c
 
-    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    iget-object v3, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->scan:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
 
-    move-result-object v2
+    iget-object v3, v3, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;->candidates:Ljava/util/List;
 
-    :goto_5
-    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v3
-
-    if-eqz v3, :cond_d
-
-    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v3
 
-    check-cast v3, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
+    :cond_9
+    :goto_2
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
-    .line 385
-    new-instance v6, Ljava/lang/StringBuilder;
+    move-result v4
 
-    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+    if-eqz v4, :cond_c
 
-    iget-object v7, v3, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->label:Ljava/lang/String;
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v4
 
-    move-result-object v6
+    check-cast v4, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
 
-    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    .line 550
+    iget-object v5, v4, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->origin:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
-    move-result-object v6
+    sget-object v6, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->oem:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
-    iget-object v7, v3, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->packageName:Ljava/lang/String;
+    if-eq v5, v6, :cond_9
 
-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget-object v5, v4, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->packageName:Ljava/lang/String;
 
-    move-result-object v6
+    invoke-virtual {v0, v5}, Ljava/util/LinkedHashMap;->containsKey(Ljava/lang/Object;)Z
 
-    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result v5
 
-    move-result-object v6
+    if-nez v5, :cond_9
 
-    invoke-static {v3}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$1800(Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)Ljava/lang/String;
+    iget-object v5, v4, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->packageName:Ljava/lang/String;
 
-    move-result-object v7
+    .line 551
+    invoke-static {v5}, Lcom/hozonauto/multiwindow/fresh/MusicFollow;->external(Ljava/lang/String;)Z
 
-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result v5
 
-    move-result-object v6
+    if-eqz v5, :cond_9
 
-    const-string v7, "\uff1b\u6765\u6e90 "
+    iget-object v5, v4, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->signers:Ljava/lang/String;
 
-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {v5}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery;->validSigners(Ljava/lang/String;)Z
 
-    move-result-object v6
+    move-result v5
 
-    iget-object v7, v3, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->origin:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+    if-eqz v5, :cond_9
 
-    .line 386
-    invoke-virtual {v7}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->name()Ljava/lang/String;
+    iget-object v5, v4, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->availability:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
 
-    move-result-object v7
+    sget-object v6, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->visible:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
 
-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    if-ne v5, v6, :cond_9
 
-    move-result-object v6
+    iget-boolean v5, v4, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->exported:Z
 
-    const-string v7, "\uff1b\u672a\u8fde\u63a5/\u672a\u9a8c\u8bc1\u63a7\u5236\u80fd\u529b"
+    if-nez v5, :cond_a
 
-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    .line 552
+    goto :goto_2
 
-    move-result-object v6
+    .line 553
+    :cond_a
+    iget-object v5, v4, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->packageName:Ljava/lang/String;
 
-    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v2, v5}, Ljava/util/LinkedHashMap;->containsKey(Ljava/lang/Object;)Z
 
-    move-result-object v6
+    move-result v5
 
-    .line 385
-    invoke-direct {p0, v6}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->text(Ljava/lang/String;)V
+    if-nez v5, :cond_b
 
-    .line 387
-    invoke-virtual {v3}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->key()Ljava/lang/String;
+    iget-object v5, v4, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->packageName:Ljava/lang/String;
 
-    move-result-object v6
+    invoke-virtual {v2, v5, v4}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {v0, v6}, Ljava/util/LinkedHashMap;->containsKey(Ljava/lang/Object;)Z
-
-    move-result v6
-
-    .line 388
-    if-eqz v6, :cond_b
-
-    const-string v7, "\u5df2\u4fdd\u5b58\uff0c\u5f85\u8fde\u63a5"
-
-    goto :goto_6
-
+    .line 554
     :cond_b
-    const-string v7, "\u4fdd\u5b58\u6210\u5458"
+    goto :goto_2
 
-    :goto_6
-    if-nez v6, :cond_c
-
-    iget-boolean v6, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->writable:Z
-
-    if-eqz v6, :cond_c
-
-    iget-object v6, v3, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->signers:Ljava/lang/String;
-
-    invoke-static {v6}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery;->validSigners(Ljava/lang/String;)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_c
-
-    iget-object v6, v3, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->availability:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
-
-    sget-object v8, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->unavailable:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
-
-    if-eq v6, v8, :cond_c
-
-    move v6, v1
-
-    goto :goto_7
-
+    .line 555
     :cond_c
-    move v6, v4
+    invoke-virtual {v2}, Ljava/util/LinkedHashMap;->isEmpty()Z
 
-    :goto_7
-    invoke-direct {p0, v7, v6}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->button(Ljava/lang/String;Z)Landroid/widget/Button;
+    move-result v0
 
-    move-result-object v6
+    if-eqz v0, :cond_d
 
-    new-instance v7, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$8;
+    const-string v0, "\u6682\u65e0\u5176\u4ed6\u53ef\u6dfb\u52a0\u7684\u5e94\u7528"
 
-    invoke-direct {v7, p0, v3}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$8;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)V
+    invoke-direct {p0, v0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->text(Ljava/lang/String;)V
 
-    .line 389
-    invoke-virtual {v6, v7}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 392
-    goto :goto_5
-
-    .line 393
+    .line 556
     :cond_d
-    return-void
-.end method
-
-.method private select(Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)V
-    .locals 4
-
-    .line 395
-    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getParent()Landroid/view/ViewParent;
+    invoke-virtual {v2}, Ljava/util/LinkedHashMap;->values()Ljava/util/Collection;
 
     move-result-object v0
 
-    instance-of v0, v0, Landroid/view/ViewGroup;
+    invoke-interface {v0}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
 
-    if-eqz v0, :cond_3
+    move-result-object v0
 
+    :goto_3
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_f
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
+
+    .line 557
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "\u6dfb\u52a0  "
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    iget-object v4, v2, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->label:Ljava/lang/String;
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    iget-boolean v4, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->writable:Z
+
+    if-eqz v4, :cond_e
+
+    iget-boolean v4, p1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->uncertain:Z
+
+    if-nez v4, :cond_e
+
+    move v4, v1
+
+    goto :goto_4
+
+    :cond_e
+    const/4 v4, 0x0
+
+    :goto_4
+    invoke-direct {p0, v3, v4}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->button(Ljava/lang/String;Z)Landroid/widget/Button;
+
+    move-result-object v3
+
+    new-instance v4, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$7;
+
+    invoke-direct {v4, p0, v2}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$7;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)V
+
+    invoke-virtual {v3, v4}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 560
+    goto :goto_3
+
+    .line 561
+    :cond_f
+    return-void
+.end method
+
+.method private showSources()V
+    .locals 4
+
+    .line 421
     invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->visible()Z
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-eqz v0, :cond_2
+
+    iget-boolean v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->gridOpen:Z
+
+    if-nez v0, :cond_2
+
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
+
+    if-eqz v0, :cond_0
 
     goto :goto_0
 
-    .line 396
+    .line 422
     :cond_0
-    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getParent()Landroid/view/ViewParent;
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
 
-    check-cast v0, Landroid/view/ViewGroup;
-
-    .line 397
-    invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->close()V
-
-    .line 398
-    iget-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
-
-    if-eqz v1, :cond_1
-
-    iget-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
-
-    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->disposed()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_2
-
-    .line 399
-    :cond_1
-    new-instance v1, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
-
     invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;
 
-    move-result-object v2
+    move-result-object v1
 
-    new-instance v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$9;
+    invoke-virtual {v1}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
-    invoke-direct {v3, p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$9;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
+    move-result-object v1
 
-    invoke-direct {v1, v2, v3}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;-><init>(Landroid/content/Context;Ljava/lang/Runnable;)V
+    const-string v2, "dock_card_media_type_expand"
 
-    iput-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+    const-string v3, "id"
 
-    .line 402
-    iget-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+    invoke-virtual {v0, v2, v3, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
-    new-instance v2, Landroid/view/ViewGroup$LayoutParams;
+    move-result v0
 
-    const/4 v3, -0x1
+    .line 423
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getParent()Landroid/view/ViewParent;
 
-    invoke-direct {v2, v3, v3}, Landroid/view/ViewGroup$LayoutParams;-><init>(II)V
+    move-result-object v1
 
-    invoke-virtual {v0, v1, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    check-cast v1, Landroid/view/View;
 
-    .line 404
-    :cond_2
-    invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->fitPanel()V
+    invoke-virtual {v1, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
-    iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+    move-result-object v0
 
-    invoke-virtual {v0}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->bringToFront()V
+    .line 424
+    if-eqz v0, :cond_1
 
-    iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+    invoke-virtual {v0}, Landroid/view/View;->performClick()Z
 
-    invoke-virtual {v0, p1}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->select(Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)V
-
-    .line 405
+    .line 425
+    :cond_1
     return-void
 
-    .line 395
-    :cond_3
+    .line 421
+    :cond_2
     :goto_0
     return-void
 .end method
@@ -1328,7 +2087,7 @@
 .method private submit(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)V
     .locals 22
 
-    .line 328
+    .line 503
     move-object/from16 v1, p0
 
     move-object/from16 v3, p1
@@ -1359,11 +2118,11 @@
 
     goto/16 :goto_7
 
-    .line 332
+    .line 507
     :cond_0
     iget-object v5, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
 
-    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$1600()Ljava/util/concurrent/atomic/AtomicLong;
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$2100()Ljava/util/concurrent/atomic/AtomicLong;
 
     move-result-object v0
 
@@ -1371,7 +2130,7 @@
 
     move-result-wide v12
 
-    .line 333
+    .line 508
     invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -1384,24 +2143,24 @@
 
     iput-boolean v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->busy:Z
 
-    .line 334
+    .line 509
     iget-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->status:Landroid/widget/TextView;
 
     sget-object v4, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;->scan:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
 
     if-ne v3, v4, :cond_1
 
-    const-string v4, "\u6b63\u5728\u8bfb\u53d6\u53ef\u89c1\u5019\u9009\u4e0e\u5df2\u4fdd\u5b58\u6210\u5458\u2026"
+    const-string v4, "\u6b63\u5728\u67e5\u627e\u97f3\u6e90\u2026"
 
     goto :goto_0
 
     :cond_1
-    const-string v4, "\u6b63\u5728\u6838\u5bf9\u5e76\u4fdd\u5b58\u6210\u5458\u610f\u56fe\u2026"
+    const-string v4, "\u6b63\u5728\u4fdd\u5b58\u2026"
 
     :goto_0
     invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 335
+    .line 510
     const/4 v14, 0x0
 
     move v0, v14
@@ -1415,7 +2174,7 @@
 
     if-ge v0, v4, :cond_3
 
-    .line 336
+    .line 511
     iget-object v4, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->rows:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;
 
     invoke-virtual {v4, v0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;->getChildAt(I)Landroid/view/View;
@@ -1434,13 +2193,13 @@
 
     invoke-virtual {v4, v14}, Landroid/view/View;->setEnabled(Z)V
 
-    .line 335
+    .line 510
     :cond_2
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1
 
-    .line 337
+    .line 512
     :cond_3
     iget-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
 
@@ -1452,7 +2211,7 @@
 
     invoke-virtual {v0, v14}, Landroid/widget/Button;->setEnabled(Z)V
 
-    .line 338
+    .line 513
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;->scan:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
 
     if-ne v3, v0, :cond_4
@@ -1473,7 +2232,7 @@
 
     goto :goto_2
 
-    .line 339
+    .line 514
     :cond_5
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;->remove:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
 
@@ -1496,14 +2255,14 @@
 
     iget-wide v10, v5, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;->generation:J
 
-    .line 338
+    .line 513
     const/4 v9, 0x0
 
     invoke-static/range {v6 .. v13}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
 
-    .line 342
+    .line 517
     :try_start_0
-    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$1700()Ljava/util/concurrent/ThreadPoolExecutor;
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$2200()Ljava/util/concurrent/ThreadPoolExecutor;
 
     move-result-object v8
 
@@ -1525,10 +2284,10 @@
     :try_end_2
     .catch Ljava/util/concurrent/RejectedExecutionException; {:try_start_2 .. :try_end_2} :catch_1
 
-    .line 347
+    .line 522
     goto :goto_6
 
-    .line 343
+    .line 518
     :catch_0
     move-exception v0
 
@@ -1539,7 +2298,7 @@
     :catch_1
     move-exception v0
 
-    .line 344
+    .line 519
     :goto_5
     iput-boolean v14, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->busy:Z
 
@@ -1553,7 +2312,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 345
+    .line 520
     sget-object v6, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->discovery_end:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v7, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->skipped:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -1566,7 +2325,7 @@
 
     invoke-static/range {v6 .. v13}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
 
-    .line 346
+    .line 521
     sget-object v6, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->operation_end:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v7, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->skipped:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -1577,11 +2336,11 @@
 
     invoke-static/range {v6 .. v13}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
 
-    .line 348
+    .line 523
     :goto_6
     return-void
 
-    .line 329
+    .line 504
     :cond_7
     :goto_7
     sget-object v14, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->operation_end:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
@@ -1612,14 +2371,51 @@
 
     invoke-static/range {v14 .. v21}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
 
-    .line 330
+    .line 505
+    return-void
+.end method
+
+.method private syncFollow()V
+    .locals 1
+
+    .line 566
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->visible()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$1000()Ljava/util/LinkedHashMap;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/util/LinkedHashMap;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->follow:Lcom/hozonauto/multiwindow/fresh/MusicFollow;
+
+    invoke-virtual {v0}, Lcom/hozonauto/multiwindow/fresh/MusicFollow;->start()V
+
+    goto :goto_0
+
+    .line 567
+    :cond_0
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->follow:Lcom/hozonauto/multiwindow/fresh/MusicFollow;
+
+    invoke-virtual {v0}, Lcom/hozonauto/multiwindow/fresh/MusicFollow;->stop()V
+
+    .line 568
+    :goto_0
     return-void
 .end method
 
 .method private text(Ljava/lang/String;)V
     .locals 3
 
-    .line 418
+    .line 592
     new-instance v0, Landroid/widget/TextView;
 
     invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;
@@ -1630,7 +2426,7 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 419
+    .line 593
     const/16 p1, 0x8
 
     invoke-direct {p0, p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dp(I)I
@@ -1651,26 +2447,41 @@
 
     invoke-virtual {p1, v0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;->addView(Landroid/view/View;)V
 
-    .line 420
+    .line 594
     return-void
 .end method
 
 .method private visible()Z
     .locals 1
 
-    .line 279
+    .line 452
     invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->isAttachedToWindow()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->isShown()Z
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    instance-of v0, v0, Landroid/view/View;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/View;
+
+    invoke-virtual {v0}, Landroid/view/View;->isShown()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
+    .line 453
     invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getWindowVisibility()I
 
     move-result v0
@@ -1684,6 +2495,7 @@
     :cond_0
     const/4 v0, 0x0
 
+    .line 452
     :goto_0
     return v0
 .end method
@@ -1693,10 +2505,10 @@
 .method protected onAttachedToWindow()V
     .locals 22
 
-    .line 443
+    .line 619
     move-object/from16 v1, p0
 
-    invoke-super {v1}, Landroid/widget/Button;->onAttachedToWindow()V
+    invoke-super {v1}, Landroid/view/View;->onAttachedToWindow()V
 
     invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getRootView()Landroid/view/View;
 
@@ -1710,50 +2522,47 @@
 
     invoke-virtual {v0, v2}, Landroid/view/View;->addOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    .line 444
-    const/4 v0, 0x0
-
-    iput-boolean v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->drawRecorded:Z
-
-    .line 447
+    .line 622
     nop
 
-    .line 448
+    .line 623
     :try_start_0
-    new-instance v2, Ljava/util/HashSet;
+    new-instance v0, Ljava/util/HashSet;
 
-    invoke-direct {v2}, Ljava/util/HashSet;-><init>()V
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
 
-    .line 449
+    .line 624
     invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getParent()Landroid/view/ViewParent;
 
-    move-result-object v3
+    move-result-object v2
 
-    instance-of v3, v3, Landroid/view/ViewGroup;
+    instance-of v2, v2, Landroid/view/ViewGroup;
 
-    if-eqz v3, :cond_6
+    if-eqz v2, :cond_6
 
-    .line 450
+    .line 625
     invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getParent()Landroid/view/ViewParent;
 
-    move-result-object v3
+    move-result-object v2
 
-    check-cast v3, Landroid/view/ViewGroup;
+    check-cast v2, Landroid/view/ViewGroup;
 
-    .line 451
-    move v4, v0
+    .line 626
+    const/4 v3, 0x0
+
+    move v4, v3
 
     move v5, v4
 
     :goto_0
-    invoke-virtual {v3}, Landroid/view/ViewGroup;->getChildCount()I
+    invoke-virtual {v2}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v6
 
-    if-ge v0, v6, :cond_2
+    if-ge v3, v6, :cond_2
 
-    .line 452
-    invoke-virtual {v3, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+    .line 627
+    invoke-virtual {v2, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v6
 
@@ -1761,7 +2570,7 @@
 
     move-result v6
 
-    .line 453
+    .line 628
     const/4 v7, -0x1
 
     if-ne v6, v7, :cond_0
@@ -1770,13 +2579,13 @@
 
     goto :goto_1
 
-    .line 454
+    .line 629
     :cond_0
     invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v6
 
-    invoke-virtual {v2, v6}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v0, v6}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
     move-result v6
 
@@ -1784,14 +2593,14 @@
 
     add-int/lit8 v5, v5, 0x1
 
-    .line 451
+    .line 626
     :cond_1
     :goto_1
-    add-int/lit8 v0, v0, 0x1
+    add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
-    .line 456
+    .line 631
     :cond_2
     sget-object v6, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->identity_check:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
@@ -1809,7 +2618,7 @@
     :goto_2
     move-object v7, v0
 
-    .line 457
+    .line 632
     if-eqz v4, :cond_4
 
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->missing_id:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
@@ -1829,14 +2638,14 @@
     :goto_3
     move-object v8, v0
 
-    .line 458
-    invoke-virtual {v3}, Landroid/view/ViewGroup;->getChildCount()I
+    .line 633
+    invoke-virtual {v2}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v9
 
     iget-wide v10, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->generation:J
 
-    .line 456
+    .line 631
     const-wide/16 v12, 0x0
 
     invoke-static/range {v6 .. v13}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
@@ -1845,7 +2654,7 @@
 
     goto :goto_4
 
-    .line 460
+    .line 635
     :catchall_0
     move-exception v0
 
@@ -1853,7 +2662,7 @@
     :goto_4
     nop
 
-    .line 461
+    .line 636
     sget-object v14, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->card_attach:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v15, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->observed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -1870,514 +2679,69 @@
 
     invoke-static/range {v14 .. v21}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
 
-    .line 462
-    return-void
-.end method
+    .line 637
+    invoke-direct {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->reload()V
 
-.method public onClick(Landroid/view/View;)V
-    .locals 20
-
-    .line 282
-    move-object/from16 v1, p0
-
-    sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->click:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
-
-    sget-object v3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->requested:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
-
-    sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->none:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
-
-    iget-wide v6, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->generation:J
-
-    const-wide/16 v8, 0x0
-
-    const/4 v5, 0x0
-
-    invoke-static/range {v2 .. v9}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
-
-    .line 283
-    invoke-direct {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->visible()Z
-
-    move-result v0
-
-    if-nez v0, :cond_0
-
-    sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->manager_open:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
-
-    sget-object v3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->skipped:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
-
-    sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->stale_card:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
-
-    iget-wide v6, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->generation:J
-
-    const-wide/16 v8, 0x0
-
-    const/4 v5, 0x0
-
-    invoke-static/range {v2 .. v9}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
-
-    return-void
-
-    .line 284
-    :cond_0
-    iget-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
-
-    if-eqz v0, :cond_1
-
-    sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->manager_open:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
-
-    sget-object v3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->skipped:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
-
-    sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->unchanged:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
-
-    iget-wide v6, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->generation:J
-
-    const-wide/16 v8, 0x0
-
-    const/4 v5, 0x0
-
-    invoke-static/range {v2 .. v9}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
-
-    return-void
-
-    .line 285
-    :cond_1
-    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;
-
-    move-result-object v0
-
-    invoke-static {v0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$1200(Landroid/content/Context;)Landroid/app/Activity;
-
-    move-result-object v0
-
-    .line 286
-    if-eqz v0, :cond_5
-
-    invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
-
-    move-result v2
-
-    if-nez v2, :cond_5
-
-    invoke-virtual {v0}, Landroid/app/Activity;->isDestroyed()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_2
-
-    goto/16 :goto_1
-
-    .line 289
-    :cond_2
-    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$1300()Ljava/lang/ref/WeakReference;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;
-
-    .line 290
-    if-eqz v2, :cond_3
-
-    if-eq v2, v1, :cond_3
-
-    invoke-direct {v2}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->close()V
-
-    .line 291
-    :cond_3
-    new-instance v2, Ljava/lang/ref/WeakReference;
-
-    invoke-direct {v2, v1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
-
-    invoke-static {v2}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$1302(Ljava/lang/ref/WeakReference;)Ljava/lang/ref/WeakReference;
-
-    new-instance v2, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
-
-    iget-wide v3, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->generation:J
-
-    const-wide/16 v5, 0x1
-
-    add-long/2addr v3, v5
-
-    iput-wide v3, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->generation:J
-
-    invoke-direct {v2, v3, v4}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;-><init>(J)V
-
-    iput-object v2, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
-
-    .line 292
-    new-instance v2, Landroid/widget/LinearLayout;
-
-    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;
-
-    move-result-object v3
-
-    invoke-direct {v2, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    const/4 v3, 0x1
-
-    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 293
-    const/16 v4, 0x10
-
-    invoke-direct {v1, v4}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dp(I)I
-
-    move-result v5
-
-    const/16 v6, 0x8
-
-    invoke-direct {v1, v6}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dp(I)I
-
-    move-result v7
-
-    invoke-direct {v1, v4}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dp(I)I
-
-    move-result v4
-
-    invoke-direct {v1, v6}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dp(I)I
-
-    move-result v6
-
-    invoke-virtual {v2, v5, v7, v4, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 294
-    new-instance v4, Landroid/widget/TextView;
-
-    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;
-
-    move-result-object v5
-
-    invoke-direct {v4, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    iput-object v4, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->status:Landroid/widget/TextView;
-
-    iget-object v4, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->status:Landroid/widget/TextView;
-
-    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 295
-    new-instance v4, Landroid/widget/TextView;
-
-    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;
-
-    move-result-object v5
-
-    invoke-direct {v4, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 296
-    const-string v5, "\u539f\u5382\u97f3\u6e90\u6cbf\u539f\u5207\u6e90\u94fe\uff1b\u7b2c\u4e09\u65b9\u8fde\u63a5\u6240\u9009\u5e94\u7528\u7684\u516c\u5f00\u5a92\u4f53\u670d\u52a1\uff0c\u6216\u5df2\u6709\u8bfb\u53d6\u6388\u6743\u7684\u552f\u4e00\u64ad\u653e\u4f1a\u8bdd\u3002\u4fdd\u5b58\u540e\u4ecd\u9700\u70b9\u201c\u8fde\u63a5\u5e76\u4f7f\u7528\u201d\uff0c\u64ad\u653e\u9700\u624b\u52a8\u64cd\u4f5c\u3002\u8fde\u63a5\u5931\u8d25\u53ef\u5148\u6253\u5f00\u5e94\u7528\u64ad\u653e\u540e\u91cd\u8bd5\uff1b\u4e0d\u4f1a\u81ea\u52a8\u6388\u4e88\u6743\u9650\u3002\u65e7\u8bb0\u5f55\u4fdd\u7559\uff0c\u8bc1\u4e66\u4ec5\u4f5c\u672c\u673a\u8fde\u7eed\u6027\u6838\u5bf9\u3002"
-
-    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 297
-    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 298
-    new-instance v4, Landroid/widget/Button;
-
-    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;
-
-    move-result-object v5
-
-    invoke-direct {v4, v5}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
-
-    const-string v5, "\u5bfc\u51fa\u8bca\u65ad"
-
-    invoke-virtual {v4, v5}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
-
-    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 299
-    new-instance v5, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$2;
-
-    invoke-direct {v5, v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$2;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
-
-    invoke-virtual {v4, v5}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 302
-    new-instance v4, Landroid/widget/ScrollView;
-
-    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;
-
-    move-result-object v5
-
-    invoke-direct {v4, v5}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
-
-    .line 303
-    new-instance v5, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;
-
-    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;
-
-    move-result-object v6
-
-    invoke-direct {v5, v1, v6}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Landroid/content/Context;)V
-
-    iput-object v5, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->rows:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;
-
-    iget-object v5, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->rows:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;
-
-    invoke-virtual {v5, v3}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;->setOrientation(I)V
-
-    iget-object v3, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->rows:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$Rows;
-
-    invoke-virtual {v4, v3}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
-
-    .line 304
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v5, 0x0
-
-    const/high16 v6, 0x3f800000    # 1.0f
-
-    const/4 v7, -0x1
-
-    invoke-direct {v3, v7, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    invoke-virtual {v2, v4, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 305
-    new-instance v3, Landroid/app/AlertDialog$Builder;
-
-    invoke-direct {v3, v0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
-
-    const-string v0, "\u97f3\u4e50\u97f3\u6e90\u7ba1\u7406 \u00b7 \u8def\u7ebfA"
-
-    invoke-virtual {v3, v0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v2}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object v0
-
-    .line 306
-    const-string v2, "\u5173\u95ed"
-
-    const/4 v3, 0x0
-
-    invoke-virtual {v0, v2, v3}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object v0
-
-    const-string v2, "\u5237\u65b0"
-
-    invoke-virtual {v0, v2, v3}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
-
-    move-result-object v0
-
-    iput-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
-
-    .line 307
-    iget-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
-
-    .line 308
-    iget-object v2, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
-
-    new-instance v4, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$3;
-
-    invoke-direct {v4, v1, v0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$3;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;)V
-
-    invoke-virtual {v2, v4}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
-
-    .line 312
-    :try_start_0
-    iget-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
-
-    invoke-virtual {v0}, Landroid/app/AlertDialog;->show()V
-
-    iget-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
-
-    invoke-virtual {v0}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
-
-    move-result-object v0
-
-    .line 313
-    if-eqz v0, :cond_4
-
-    .line 314
-    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getRootView()Landroid/view/View;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Landroid/view/View;->getWidth()I
-
-    move-result v2
-
-    mul-int/lit8 v2, v2, 0x9
-
-    div-int/lit8 v2, v2, 0xa
-
-    const/16 v4, 0x2d0
-
-    invoke-direct {v1, v4}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dp(I)I
-
-    move-result v4
-
-    invoke-static {v2, v4}, Ljava/lang/Math;->min(II)I
-
-    move-result v2
-
-    .line 315
-    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getRootView()Landroid/view/View;
-
-    move-result-object v4
-
-    invoke-virtual {v4}, Landroid/view/View;->getHeight()I
-
-    move-result v4
-
-    mul-int/lit8 v4, v4, 0x4
-
-    div-int/lit8 v4, v4, 0x5
-
-    const/16 v5, 0x384
-
-    invoke-direct {v1, v5}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dp(I)I
-
-    move-result v5
-
-    invoke-static {v4, v5}, Ljava/lang/Math;->min(II)I
-
-    move-result v4
-
-    .line 316
-    if-lez v2, :cond_4
-
-    if-lez v4, :cond_4
-
-    invoke-virtual {v0, v2, v4}, Landroid/view/Window;->setLayout(II)V
-
-    .line 318
-    :cond_4
-    iget-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
-
-    const/4 v2, -0x3
-
-    invoke-virtual {v0, v2}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
-
-    move-result-object v0
-
-    new-instance v2, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$4;
-
-    invoke-direct {v2, v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$4;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
-
-    invoke-virtual {v0, v2}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 321
-    sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->manager_open:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
-
-    sget-object v5, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->observed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
-
-    sget-object v6, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->none:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
-
-    iget-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
-
-    iget-wide v8, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;->generation:J
-
-    const-wide/16 v10, 0x0
-
-    const/4 v7, 0x0
-
-    invoke-static/range {v4 .. v11}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
-
-    .line 322
-    sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;->scan:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
-
-    invoke-direct {v1, v0, v3}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->submit(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)V
-    :try_end_0
-    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
-
-    .line 325
-    goto :goto_0
-
-    .line 323
-    :catch_0
-    move-exception v0
-
-    .line 324
-    sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->manager_open:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
-
-    sget-object v5, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->failed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
-
-    sget-object v6, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->component_unavailable:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
-
-    iget-wide v8, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->generation:J
-
-    const-wide/16 v10, 0x0
-
-    const/4 v7, 0x0
-
-    invoke-static/range {v4 .. v11}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
-
-    invoke-direct {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->close()V
-
-    .line 326
-    :goto_0
-    return-void
-
-    .line 287
-    :cond_5
-    :goto_1
-    sget-object v12, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->manager_open:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
-
-    sget-object v13, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->failed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
-
-    sget-object v14, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->no_activity:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
-
-    iget-wide v2, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->generation:J
-
-    const-wide/16 v18, 0x0
-
-    const/4 v15, 0x0
-
-    move-wide/from16 v16, v2
-
-    invoke-static/range {v12 .. v19}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
-
+    .line 638
     return-void
 .end method
 
 .method protected onDetachedFromWindow()V
     .locals 11
 
-    .line 471
-    iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+    .line 640
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->follow:Lcom/hozonauto/multiwindow/fresh/MusicFollow;
+
+    invoke-virtual {v0}, Lcom/hozonauto/multiwindow/fresh/MusicFollow;->stop()V
+
+    .line 641
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->restore:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
 
     const/4 v1, 0x0
 
+    const/4 v2, 0x0
+
     if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->restore:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+
+    iput-boolean v1, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;->valid:Z
+
+    iput-object v2, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->restore:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+
+    .line 642
+    :cond_0
+    iput-boolean v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->gridOpen:Z
+
+    .line 643
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+
+    if-eqz v0, :cond_1
 
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
 
     invoke-virtual {v0}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->dispose()V
 
-    iput-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+    iput-object v2, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
 
-    .line 472
-    :cond_0
+    .line 644
+    :cond_1
     invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->close()V
 
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->listenedRoot:Landroid/view/View;
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_2
 
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->listenedRoot:Landroid/view/View;
 
-    iget-object v2, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->rootLayout:Landroid/view/View$OnLayoutChangeListener;
+    iget-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->rootLayout:Landroid/view/View$OnLayoutChangeListener;
 
-    invoke-virtual {v0, v2}, Landroid/view/View;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
+    invoke-virtual {v0, v1}, Landroid/view/View;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    :cond_1
-    iput-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->listenedRoot:Landroid/view/View;
+    :cond_2
+    iput-object v2, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->listenedRoot:Landroid/view/View;
 
-    .line 473
+    .line 645
     sget-object v3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->card_detach:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->observed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -2392,61 +2756,26 @@
 
     invoke-static/range {v3 .. v10}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
 
-    invoke-super {p0}, Landroid/widget/Button;->onDetachedFromWindow()V
+    invoke-super {p0}, Landroid/view/View;->onDetachedFromWindow()V
 
-    .line 474
-    return-void
-.end method
-
-.method protected onDraw(Landroid/graphics/Canvas;)V
-    .locals 8
-
-    .line 464
-    invoke-super {p0, p1}, Landroid/widget/Button;->onDraw(Landroid/graphics/Canvas;)V
-
-    .line 465
-    iget-boolean p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->drawRecorded:Z
-
-    if-nez p1, :cond_0
-
-    .line 466
-    const/4 p1, 0x1
-
-    iput-boolean p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->drawRecorded:Z
-
-    .line 467
-    sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->ui_draw:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
-
-    sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->observed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
-
-    sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->none:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
-
-    iget-wide v4, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->generation:J
-
-    const-wide/16 v6, 0x0
-
-    const/4 v3, 0x1
-
-    invoke-static/range {v0 .. v7}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
-
-    .line 469
-    :cond_0
+    .line 646
     return-void
 .end method
 
 .method protected onSizeChanged(IIII)V
     .locals 0
 
-    .line 483
-    invoke-super {p0, p1, p2, p3, p4}, Landroid/widget/Button;->onSizeChanged(IIII)V
+    .line 657
+    invoke-super {p0, p1, p2, p3, p4}, Landroid/view/View;->onSizeChanged(IIII)V
 
+    .line 658
     iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
 
     if-eqz p1, :cond_0
 
     invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->close()V
 
-    .line 484
+    .line 659
     :cond_0
     return-void
 .end method
@@ -2454,30 +2783,40 @@
 .method protected onVisibilityChanged(Landroid/view/View;I)V
     .locals 0
 
-    .line 476
-    invoke-super {p0, p1, p2}, Landroid/widget/Button;->onVisibilityChanged(Landroid/view/View;I)V
+    .line 648
+    invoke-super {p0, p1, p2}, Landroid/view/View;->onVisibilityChanged(Landroid/view/View;I)V
 
-    iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
+    iget-object p2, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
 
-    if-eqz p1, :cond_0
+    if-eqz p2, :cond_0
 
     invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->visible()Z
 
-    move-result p1
+    move-result p2
 
-    if-nez p1, :cond_0
+    if-nez p2, :cond_0
 
     invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->close()V
 
-    .line 477
+    .line 649
     :cond_0
+    iget-object p2, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->follow:Lcom/hozonauto/multiwindow/fresh/MusicFollow;
+
+    if-eqz p2, :cond_1
+
+    if-eq p1, p0, :cond_1
+
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->syncFollow()V
+
+    .line 650
+    :cond_1
     return-void
 .end method
 
 .method protected onWindowVisibilityChanged(I)V
     .locals 1
 
-    .line 479
+    .line 652
     if-eqz p1, :cond_0
 
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
@@ -2492,9 +2831,9 @@
 
     iput-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
 
-    .line 480
+    .line 653
     :cond_0
-    invoke-super {p0, p1}, Landroid/widget/Button;->onWindowVisibilityChanged(I)V
+    invoke-super {p0, p1}, Landroid/view/View;->onWindowVisibilityChanged(I)V
 
     iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
 
@@ -2508,7 +2847,154 @@
 
     invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->close()V
 
-    .line 481
+    .line 654
     :cond_1
+    iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->follow:Lcom/hozonauto/multiwindow/fresh/MusicFollow;
+
+    if-eqz p1, :cond_2
+
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->syncFollow()V
+
+    .line 655
+    :cond_2
+    return-void
+.end method
+
+.method ready()Z
+    .locals 1
+
+    .line 563
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->visible()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-boolean v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->gridOpen:Z
+
+    if-nez v0, :cond_0
+
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->dialog:Landroid/app/AlertDialog;
+
+    if-nez v0, :cond_0
+
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/View;
+
+    invoke-virtual {v0}, Landroid/view/View;->getHeight()I
+
+    move-result v0
+
+    if-lez v0, :cond_0
+
+    const/4 v0, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    :goto_0
+    return v0
+.end method
+
+.method select(Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)V
+    .locals 4
+
+    .line 570
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    instance-of v0, v0, Landroid/view/ViewGroup;
+
+    if-eqz v0, :cond_4
+
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->visible()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    goto :goto_0
+
+    .line 571
+    :cond_0
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    .line 572
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->close()V
+
+    .line 573
+    iget-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+
+    if-eqz v1, :cond_1
+
+    iget-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+
+    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->disposed()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2
+
+    .line 574
+    :cond_1
+    new-instance v1, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    invoke-direct {v1, v2}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;-><init>(Landroid/content/Context;)V
+
+    iput-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+
+    .line 575
+    iget-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+
+    new-instance v2, Landroid/view/ViewGroup$LayoutParams;
+
+    const/4 v3, -0x1
+
+    invoke-direct {v2, v3, v3}, Landroid/view/ViewGroup$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v0, v1, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 577
+    :cond_2
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->fitPanel()V
+
+    .line 578
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+
+    invoke-virtual {v0}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->disposed()Z
+
+    move-result v0
+
+    if-nez v0, :cond_3
+
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+
+    invoke-virtual {v0}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->bringToFront()V
+
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->panel:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+
+    invoke-virtual {v0, p1}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->select(Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)V
+
+    .line 579
+    :cond_3
+    return-void
+
+    .line 570
+    :cond_4
+    :goto_0
     return-void
 .end method

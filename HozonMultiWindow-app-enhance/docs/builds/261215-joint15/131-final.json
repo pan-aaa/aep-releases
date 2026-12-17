@@ -1,0 +1,417 @@
+{
+  "status": "passed",
+  "version": "131",
+  "buildId": "multiwindow-full-053333-20261215-joint15-131-r1",
+  "buildTime": "2026-12-16 00:25:54",
+  "actualProducerNativeExitCode": 0,
+  "finalClassCount": 11417,
+  "changedClasses": [
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/DriveGearProbe$1;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/DriveGearProbe$2;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/DriveGearProbe$Reading;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/DriveGearProbe;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$$ExternalSyntheticLambda2;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$$ExternalSyntheticLambda3;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$$ExternalSyntheticLambda4;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$$ExternalSyntheticLambda5;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$$ExternalSyntheticLambda6;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$$ExternalSyntheticLambda7;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$ExportSheet$$ExternalSyntheticLambda0;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$ExportSheet$$ExternalSyntheticLambda1;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$ExportSheet$$ExternalSyntheticLambda2;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$ExportSheet$$ExternalSyntheticLambda3;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$ExportSheet$$ExternalSyntheticLambda4;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$ExportSheet$$ExternalSyntheticLambda5;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$ExportSheet$$ExternalSyntheticLambda6;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$ExportSheet$$ExternalSyntheticLambda7;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$ExportSheet;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$RibbonPreview;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollector$1;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollector$2;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollector$3;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollector;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavLogStore$DriveLine;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavLogStore;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavSnapshot;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$1;",
+      "partition": "smali_classes2",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$Archive$$ExternalSyntheticLambda0;",
+      "partition": "smali_classes2",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$Archive$$ExternalSyntheticLambda1;",
+      "partition": "smali_classes2",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$Archive$$ExternalSyntheticLambda2;",
+      "partition": "smali_classes2",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$Archive$$ExternalSyntheticLambda3;",
+      "partition": "smali_classes2",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$Archive;",
+      "partition": "smali_classes2",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;",
+      "partition": "smali_classes2",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "partition": "smali_classes2",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/SrNamingMode$$ExternalSyntheticLambda0;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/SrNamingMode$LccIcon;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/SrNamingMode;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TrafficPanel$BackArrow;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TrafficPanel;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TrafficSignals;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Candidate;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$FetchFailure;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Variant;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricDiskCache;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;",
+      "partition": "smali_classes2",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/NamingModeClickListener;",
+      "partition": "smali_classes2",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/adas/view/AdasNnpView;",
+      "partition": "smali_classes2",
+      "canonicalEqual": true
+    }
+  ],
+  "allOwnersAndPartitionsMatch": true,
+  "archiveChanges": [
+    "assets/lyrics-build.json"
+  ],
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-053333-20261215-joint15-131-r1.apk",
+      "bytes": 207698154,
+      "sha256": "1a3a2d54bc371b0ea813f3f1022465de02f2177cce1c6d073f02d3d50288ebc6"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-053333-20261215-joint15-131-r1.json",
+      "bytes": 2194372,
+      "sha256": "266779259517d6039b66c227a909ff9dd6d711a273e7fc7a5c72796e7a584c79"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-一-2026-1216-0025.aep",
+      "bytes": 207704892,
+      "sha256": "96a2b7834b430ec1ebed99c07a3e7dcb8a9cb32324948a8f3443ed7a30567e15"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-053333-20261215-joint15-131-r1.aep.json",
+      "bytes": 1240,
+      "sha256": "0f2405a78db04e287e852aab3c8f9afd0033607d24bd316f3c28af98a6eab38f"
+    }
+  ],
+  "createPayloadVerified": true,
+  "createApkSignatureVerified": true,
+  "envelopeVerified": false,
+  "independentAepStructure": {
+    "file": "多窗口桌面-哪吒 L（EP32）-V1.3.1-一-2026-1216-0025.aep",
+    "sha256": "96a2b7834b430ec1ebed99c07a3e7dcb8a9cb32324948a8f3443ed7a30567e15",
+    "filesize": 207704892,
+    "headerSha256": "8da43c01769f322a06455746c95ce621a8fd8adb88efea0795263f86961755d3",
+    "formatVersion": 2,
+    "apkSha256": "1a3a2d54bc371b0ea813f3f1022465de02f2177cce1c6d073f02d3d50288ebc6",
+    "apkSize": 207698154,
+    "headerVerified": true,
+    "loaderSchemaVerified": true,
+    "payloadVerified": false,
+    "envelopeVerified": false,
+    "apkSignatureVerified": false,
+    "releaseId": "multiwindow-full-053333-20261215-joint15-131-r1",
+    "keyId": "aep2-platform-1",
+    "recipientKeyId": "aep2-platform-1",
+    "authorKeyFingerprint": "8c553b9f000d535826d398c326dc26ca2b9488ae90a0d0d28d01ce608381efe2",
+    "enhancementId": "com.hozonauto.multiwindow",
+    "activationMode": "vin",
+    "hostMinVersionCode": 228,
+    "verificationScope": "structure-signature-only"
+  },
+  "aepStructureNativeExitCode": 0,
+  "sharedLoggerAndEnvironmentHostBound": true,
+  "byteLockAcquireRelease": true,
+  "reusedFinalDexExtraction": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-joint15-131-261215\\temp\\aep-final-apk-qcbv9mwh",
+  "baselineFinal": {
+    "path": "E:\\muwindown\\.work\\build\\l-adapt\\261215\\131\\final-verification.json",
+    "bytes": 7887,
+    "sha256": "807d74fb5416d3543b8e69f07e16b11e565e2ff45f8ac3ba7553beec9f67a8f0"
+  },
+  "establishedVerifierAlgorithms": {
+    "path": "E:\\muwindown\\.work\\l-joint-lyrics-20261212-r1\\verify_final.py",
+    "bytes": 12074,
+    "sha256": "2fbdd9622b0f281bef2f8805512ccaa38921c5877308b4f8c1b80e5241059153"
+  },
+  "verifier": {
+    "path": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\verify.py",
+    "bytes": 4528,
+    "sha256": "e5243a3aef08ae007a6a20dd2d9dd872572e52908069a87f4db474b3a90e8550"
+  },
+  "featureMarkers": {
+    "com/hozonauto/netahome/dockcard/media/SmallLyricView": "->bluetoothDrawn(",
+    "com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics": "\"bt_title\"",
+    "com/hozonauto/netahome/dockcard/media/McLyricEngine": "->refreshBluetooth(",
+    "com/hozonauto/netahome/dockcard/media/McLyricEngine$BluetoothLyrics": "->window(",
+    "com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics": "\"music_follow\"",
+    "com/hozonauto/multiwindow/collection/NavCollector": "->observeSignals(",
+    "com/hozonauto/multiwindow/collection/NavSnapshot": "sr-environment-20261214-r3",
+    "com/hozonauto/multiwindow/collection/NavCollectionButton$RibbonPreview": "\"sr_preview\"",
+    "com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SignalProbe": "\"sr_signal\"",
+    "com/hozonauto/sr/util/SrSurfacePositionDiagnostics$SurfaceCheck": "\"sr_surface\"",
+    "com/hozonauto/adas/view/TsrTrafficLightView": "->vehicle(II)V",
+    "com/hozonauto/multiwindow/roadtest/TrafficPanel": "io.github.netamade.HMI_TRAFFIC_LIGHT",
+    "com/hozonauto/multiwindow/roadtest/TrafficSignals": "curEndTime",
+    "com/hozonauto/multiwindow/roadtest/RoadTestLog$Archive": "DRIVE.jsonl",
+    "com/hozonauto/multiwindow/roadtest/SrNamingMode": "naming_mode_pilot",
+    "com/hozonauto/multiwindow/roadtest/SrNamingMode$LccIcon": "\"LCC\"",
+    "com/hozonauto/multiwindow/roadtest/NamingModeClickListener": "SrNamingMode;->current()I",
+    "com/hozonauto/multiwindow/roadtest/RoadTestReceiver": "SrNamingMode;->next(",
+    "com/hozonauto/adas/view/AdasNnpView": "SrNamingMode;->display(",
+    "com/hozonauto/multiwindow/collection/NavCollectionButton": "SrNamingMode;->setEnabled(",
+    "com/hozonauto/multiwindow/collection/NavCollectionButton$ExportSheet": "RoadTestLog$Archive;->pack(",
+    "com/hozonauto/multiwindow/collection/DriveGearProbe": "android.car.permission.CAR_POWERTRAIN",
+    "com/hozonauto/multiwindow/collection/NavLogStore": "exportDrive(",
+    "com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient": "LyricDiskCache;->read(",
+    "com/hozonauto/netahome/dockcard/media/ExternalLyrics": "HistoricalLyricsClient;->isServiceFailure("
+  },
+  "deviceTested": false,
+  "installed": false,
+  "published": false,
+  "unitTests": false,
+  "boundary": "Final signed APK and AEP offline verification only; no vehicle functionality or new light-renderer claim"
+}

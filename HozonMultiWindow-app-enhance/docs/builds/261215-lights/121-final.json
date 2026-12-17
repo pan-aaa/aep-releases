@@ -1,0 +1,191 @@
+{
+  "status": "passed",
+  "version": "121",
+  "buildId": "multiwindow-full-stock30814-20261215-lights-121-r1",
+  "buildTime": "2026-12-15 07:17:22",
+  "actualProducerNativeExitCode": 0,
+  "finalClassCount": 11871,
+  "changedClasses": [
+    {
+      "owner": "Lcom/hozonauto/adas/view/TsrTrafficLightView;",
+      "partition": "smali",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$$ExternalSyntheticLambda0;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$$ExternalSyntheticLambda1;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$$ExternalSyntheticLambda2;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$$ExternalSyntheticLambda3;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$$ExternalSyntheticLambda4;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$$ExternalSyntheticLambda5;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$$ExternalSyntheticLambda6;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton$RibbonPreview;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollector$3;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollector;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;",
+      "partition": "smali_classes2",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "partition": "smali_classes2",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TrafficPanel$BackArrow;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TrafficPanel$Host;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TrafficPanel;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TrafficSignals;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    }
+  ],
+  "allOwnersAndPartitionsMatch": true,
+  "archiveChanges": [
+    "assets/lyrics-build.json"
+  ],
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261215-lights-121-r1.apk",
+      "bytes": 188974586,
+      "sha256": "1f73e7e49ed5ff55ed6c47e186a59222e9e19858261fbb273f66ca9fa4adede3"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261215-lights-121-r1.json",
+      "bytes": 2384979,
+      "sha256": "386b3de2c04b77212b6c450ec4e9facdf56c813077fe820998e5e68bcb51bdcd"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.2.1-一-2026-1215-0717.aep",
+      "bytes": 188980771,
+      "sha256": "7295a1ec9fb744561373a13956fce30cc99efe98a2a549f0b9a4a2efb99cbe31"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261215-lights-121-r1.aep.json",
+      "bytes": 1243,
+      "sha256": "0ec84964bcb87634ecbf817264c2e4896e82c9d5820fe17c93d0bfa2dae0ddbe"
+    }
+  ],
+  "createPayloadVerified": true,
+  "createApkSignatureVerified": true,
+  "envelopeVerified": false,
+  "independentAepStructure": {
+    "file": "多窗口桌面-哪吒 L（EP32）-V1.2.1-一-2026-1215-0717.aep",
+    "sha256": "7295a1ec9fb744561373a13956fce30cc99efe98a2a549f0b9a4a2efb99cbe31",
+    "filesize": 188980771,
+    "headerSha256": "91e6ce273e89c313614ed05c9c32090631cac4e8c780ad6591227850d576206e",
+    "formatVersion": 2,
+    "apkSha256": "1f73e7e49ed5ff55ed6c47e186a59222e9e19858261fbb273f66ca9fa4adede3",
+    "apkSize": 188974586,
+    "headerVerified": true,
+    "loaderSchemaVerified": true,
+    "payloadVerified": false,
+    "envelopeVerified": false,
+    "apkSignatureVerified": false,
+    "releaseId": "multiwindow-full-stock30814-20261215-lights-121-r1",
+    "keyId": "aep2-platform-1",
+    "recipientKeyId": "aep2-platform-1",
+    "authorKeyFingerprint": "8c553b9f000d535826d398c326dc26ca2b9488ae90a0d0d28d01ce608381efe2",
+    "enhancementId": "com.hozonauto.multiwindow",
+    "activationMode": "vin",
+    "hostMinVersionCode": 228,
+    "verificationScope": "structure-signature-only"
+  },
+  "aepStructureNativeExitCode": 0,
+  "sharedLoggerAndEnvironmentHostBound": true,
+  "byteLockAcquireRelease": true,
+  "reusedFinalDexExtraction": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-lights-121-261215\\temp\\aep-final-apk-i_ld3ink",
+  "baselineFinal": {
+    "path": "E:\\muwindown\\.work\\build\\l-adapt\\261213\\121\\final-verification.json",
+    "bytes": 13918,
+    "sha256": "36da958ba5a6b8a37236c4d2aa796ca5b29b3ff5ee3f88f16dcc2aa3ccb7c6de"
+  },
+  "establishedVerifierAlgorithms": {
+    "path": "E:\\muwindown\\.work\\l-joint-lyrics-20261212-r1\\verify_final.py",
+    "bytes": 12074,
+    "sha256": "2fbdd9622b0f281bef2f8805512ccaa38921c5877308b4f8c1b80e5241059153"
+  },
+  "verifier": {
+    "path": "E:\\muwindown\\.work\\build\\l-adapt\\261215\\verify.py",
+    "bytes": 797,
+    "sha256": "406120a4fadff2d877323f564dc6b913d5756ea7ff120639db01d531cac39097"
+  },
+  "featureMarkers": {
+    "com/hozonauto/netahome/dockcard/media/SmallLyricView": "->bluetoothDrawn(",
+    "com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics": "\"bt_title\"",
+    "com/hozonauto/netahome/dockcard/media/McLyricEngine": "->refreshBluetooth(",
+    "com/hozonauto/netahome/dockcard/media/McLyricEngine$BluetoothLyrics": "->window(",
+    "com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics": "\"music_follow\"",
+    "com/hozonauto/multiwindow/collection/NavCollector": "->observeSignals(",
+    "com/hozonauto/multiwindow/collection/NavSnapshot": "sr-environment-20261213-r2",
+    "com/hozonauto/multiwindow/collection/NavCollectionButton$RibbonPreview": "\"sr_preview\"",
+    "com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SignalProbe": "\"sr_signal\"",
+    "com/hozonauto/sr/util/SrSurfacePositionDiagnostics$SurfaceCheck": "\"sr_surface\"",
+    "com/hozonauto/adas/view/TsrTrafficLightView": "->vehicle(II)V",
+    "com/hozonauto/multiwindow/roadtest/TrafficPanel": "io.github.netamade.HMI_TRAFFIC_LIGHT",
+    "com/hozonauto/multiwindow/roadtest/TrafficSignals": "curEndTime",
+    "com/hozonauto/multiwindow/collection/NavCollectionButton": "TrafficPanel;"
+  },
+  "deviceTested": false,
+  "installed": false,
+  "published": false,
+  "unitTests": false,
+  "boundary": "Final signed APK and AEP offline verification only; no vehicle functionality or new light-renderer claim"
+}

@@ -161,6 +161,9 @@ class CenterTests(unittest.TestCase):
         window=tk.Tk();self.addCleanup(window.destroy)
         view=ToolWindow(window,self.service);view.activity=Events(self.root/'ui.log')
         view.choose_vehicle('ep41');view.vin.set(VIN)
+        view.correct_button.invoke();self.assertIsNone(view.history_dialog)
+        view.lookup_vin();self.wait_for_view(window,view)
+        self.assertEqual(view.correct_button.winfo_manager(),'grid')
         view.correct_button.invoke();self.wait_for_view(window,view)
         dialog=view.history_dialog
         with patch('history_dialog.messagebox.askyesno',return_value=True),patch('vehicle_archive.os.rename',side_effect=PermissionError()):
@@ -254,7 +257,16 @@ class CenterTests(unittest.TestCase):
         self.mixed_history()
         window=tk.Tk();self.addCleanup(window.destroy)
         view=ToolWindow(window,self.service);view.activity=Events(self.root/'ui.log')
-        view.choose_vehicle('ep41');view.vin.set(VIN);view.lookup_vin();self.wait_for_view(window,view)
+        view.choose_vehicle('ep41');view.vin.set(VIN)
+        self.assertEqual(view.vin_lookup_button.winfo_manager(),'grid')
+        self.assertEqual(view.correct_button.winfo_manager(),'')
+        self.assertEqual(view.history_button.winfo_manager(),'')
+        view.open_history('vehicle');self.assertIn('请先查询',view.status.get())
+        view.lookup_vin();self.wait_for_view(window,view)
+        self.assertEqual(view.correct_button.winfo_manager(),'grid')
+        self.assertEqual(view.history_button.winfo_manager(),'grid')
+        self.assertTrue(any(event['event']=='button_visibility' for event in
+            (json.loads(line) for line in view.activity.path.read_text('utf8').splitlines())))
         self.assertIn('清除错发包',view.authorization_hint.get())
         view.correct_button.invoke();self.wait_for_view(window,view)
         dialog=view.history_dialog;self.assertEqual(dialog.action,'exclude')
@@ -274,6 +286,44 @@ class CenterTests(unittest.TestCase):
         self.assertIn('还有内容',view.expand_button.cget('text'))
         view.open_history('links');self.wait_for_view(window,view)
         self.assertIn('没有可显示',view.history_dialog.detail.get());view.history_dialog.close()
+
+    def test_issue_preview_confirmation_and_result_actions(self):
+        window=tk.Tk();self.addCleanup(window.destroy)
+        view=ToolWindow(window,self.service);view.activity=Events(self.root/'issue-ui.log')
+        profile='s-hunter-fresh-sr-r1'
+        view.vehicle='ep41';view.vin.set(VIN);view.alias.set('临时测试')
+        view.product.set(profile);view.version.set('1.0.0');view.build.set('ui-fixture')
+        item=dict(product=profile,profile=profile,buildId='ui-fixture',label='临时测试包',
+            enhancementId='test.enhancement',author='test-author',activationMode='vin',available=True,
+            signable=True,testOnly=False,features=[],version='1.0.0',aep=str(self.root/'fixture.aep'))
+        view.builds={'ui-fixture':item}
+        view.authorization_cache=dict(records=[],warnings=[],pending=dict(unresolved=0,matched=0))
+        view.authorization_vin=VIN
+        view.sync_buttons();window.update()
+        self.assertEqual(view.delivery_button.winfo_manager(),'grid')
+        self.assertEqual(view.auth_button.winfo_manager(),'grid')
+        self.assertEqual(view.open_button.winfo_manager(),'')
+        self.assertEqual(view.confirm_button.winfo_manager(),'')
+        preview=dict(vin=VIN,alias='临时测试',note='',version='1.0.0',vehicleLabel='猎装',vehicleReason='暂无历史记录',
+            vehicleStatus='unknown',needsAlias=False,required=True,recovering=False,
+            items=[dict(profile=profile,label='临时测试包',enhancementId='test.enhancement',author='test-author',testOnly=False)],
+            authorization={profile:dict(action='new',reason='尚未发码')},outputs={profile:'临时测试码'},
+            vinLookup=dict(records=[],warnings=[],pending=dict(unresolved=0,matched=0)))
+        with patch.object(self.service,'preview',return_value=preview):
+            view.auth_button.invoke();self.wait_for_view(window,view)
+        self.assertEqual(view.confirm_button.winfo_manager(),'grid')
+        self.assertEqual(str(view.confirm_button['state']),'normal')
+        self.assertEqual(view.open_button.winfo_manager(),'')
+        authorization_file=self.root/'临时授权.txt';authorization_file.write_text('临时',encoding='utf8')
+        result=dict(label='临时测试包',ledgerStatus='临时完成',file=str(authorization_file),code='临时码')
+        with patch('product_ui.messagebox.askyesno',return_value=True),patch.object(self.service,'execute',return_value=[result]):
+            view.confirm_button.invoke();self.wait_for_view(window,view)
+        self.assertEqual(view.confirm_button.winfo_manager(),'')
+        self.assertEqual(view.auth_button.winfo_manager(),'')
+        self.assertEqual(view.copy_button.winfo_manager(),'grid')
+        self.assertEqual(view.open_authorization_button.winfo_manager(),'grid')
+        self.assertEqual(str(view.copy_button['state']),'normal')
+        self.assertEqual(str(view.open_authorization_button['state']),'normal')
 
     def test_high_dpi_compact_window(self):
         window=tk.Tk();self.addCleanup(window.destroy);window.tk.call('tk','scaling',2.0)
@@ -363,8 +413,8 @@ class CenterTests(unittest.TestCase):
         view.choose_vehicle('ep41');view.clear_form()
         self.assertFalse(view.vin.get() or view.product.get() or view.build.get() or view.vehicle)
         self.assertEqual(str(view.confirm_button['state']),'disabled')
-        self.assertIn('清除错发包',[str(button['text']) for button in view.action_buttons])
-        self.assertIn('下一辆 · 清空',[str(button['text']) for button in view.action_buttons])
+        self.assertEqual(view.correct_button.winfo_manager(),'')
+        self.assertEqual(view.clear_footer_button.winfo_manager(),'')
 
     def test_compact_controls_and_progress(self):
         window=tk.Tk();self.addCleanup(window.destroy)

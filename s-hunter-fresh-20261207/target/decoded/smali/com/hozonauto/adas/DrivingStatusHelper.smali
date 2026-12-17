@@ -759,6 +759,8 @@
 
     invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/RibbonDisplay;->pilot(I)V
 
+    invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->observePilotState(I)V
+
     .line 105
     new-instance v0, Ljava/lang/StringBuilder;
 

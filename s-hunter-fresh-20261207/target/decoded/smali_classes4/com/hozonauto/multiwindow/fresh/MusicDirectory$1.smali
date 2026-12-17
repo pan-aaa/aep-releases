@@ -1,6 +1,9 @@
-.class synthetic Lcom/hozonauto/multiwindow/fresh/MusicDirectory$1;
+.class Lcom/hozonauto/multiwindow/fresh/MusicDirectory$1;
 .super Ljava/lang/Object;
 .source "MusicDirectory.java"
+
+# interfaces
+.implements Ljava/lang/Runnable;
 
 
 # annotations
@@ -9,134 +12,64 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x1008
+    accessFlags = 0x0
     name = null
 .end annotation
 
 
-# static fields
-.field static final synthetic $SwitchMap$com$hozonauto$multiwindow$fresh$MusicDiscovery$Availability:[I
-
-
 # direct methods
-.method static constructor <clinit>()V
-    .locals 3
+.method constructor <init>()V
+    .locals 0
 
-    .line 495
-    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->values()[Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
+    .line 54
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public run()V
+    .locals 2
+
+    .line 56
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$000()Ljava/util/WeakHashMap;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/util/WeakHashMap;->keySet()Ljava/util/Set;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
 
-    array-length v0, v0
-
-    new-array v0, v0, [I
-
-    sput-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$1;->$SwitchMap$com$hozonauto$multiwindow$fresh$MusicDiscovery$Availability:[I
-
-    :try_start_0
-    sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$1;->$SwitchMap$com$hozonauto$multiwindow$fresh$MusicDiscovery$Availability:[I
-
-    sget-object v1, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->visible:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
-
-    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->ordinal()I
+    :cond_0
+    :goto_0
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    const/4 v2, 0x1
+    if-eqz v1, :cond_1
 
-    aput v2, v0, v1
-    :try_end_0
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_0 .. :try_end_0} :catch_0
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/Runnable;
+
+    if-eqz v1, :cond_0
+
+    invoke-interface {v1}, Ljava/lang/Runnable;->run()V
 
     goto :goto_0
 
-    :catch_0
-    move-exception v0
-
-    :goto_0
-    :try_start_1
-    sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$1;->$SwitchMap$com$hozonauto$multiwindow$fresh$MusicDiscovery$Availability:[I
-
-    sget-object v1, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->disabled:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
-
-    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->ordinal()I
-
-    move-result v1
-
-    const/4 v2, 0x2
-
-    aput v2, v0, v1
-    :try_end_1
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_1 .. :try_end_1} :catch_1
-
-    goto :goto_1
-
-    :catch_1
-    move-exception v0
-
-    :goto_1
-    :try_start_2
-    sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$1;->$SwitchMap$com$hozonauto$multiwindow$fresh$MusicDiscovery$Availability:[I
-
-    sget-object v1, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->unavailable:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
-
-    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->ordinal()I
-
-    move-result v1
-
-    const/4 v2, 0x3
-
-    aput v2, v0, v1
-    :try_end_2
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_2 .. :try_end_2} :catch_2
-
-    goto :goto_2
-
-    :catch_2
-    move-exception v0
-
-    :goto_2
-    :try_start_3
-    sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$1;->$SwitchMap$com$hozonauto$multiwindow$fresh$MusicDiscovery$Availability:[I
-
-    sget-object v1, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->absent_or_hidden:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
-
-    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->ordinal()I
-
-    move-result v1
-
-    const/4 v2, 0x4
-
-    aput v2, v0, v1
-    :try_end_3
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_3 .. :try_end_3} :catch_3
-
-    goto :goto_3
-
-    :catch_3
-    move-exception v0
-
-    :goto_3
-    :try_start_4
-    sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$1;->$SwitchMap$com$hozonauto$multiwindow$fresh$MusicDiscovery$Availability:[I
-
-    sget-object v1, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->denied:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
-
-    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->ordinal()I
-
-    move-result v1
-
-    const/4 v2, 0x5
-
-    aput v2, v0, v1
-    :try_end_4
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_4 .. :try_end_4} :catch_4
-
-    goto :goto_4
-
-    :catch_4
-    move-exception v0
-
-    :goto_4
+    .line 57
+    :cond_1
     return-void
 .end method

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "status": "delivered-local-offline-verified",
+  "at": "2026-12-15T07:49:40.388303+08:00",
+  "packages": [
+    {
+      "version": "1.2.1",
+      "buildId": "multiwindow-full-stock30814-20261215-lights-121-r1",
+      "buildTime": "2026-12-15 07:17:22",
+      "artifacts": [
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261215-lights-121-r1.apk",
+          "bytes": 188974586,
+          "sha256": "1f73e7e49ed5ff55ed6c47e186a59222e9e19858261fbb273f66ca9fa4adede3",
+          "producerPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261215-lights-121-r1.apk",
+          "sameFileCompatibilityLink": true
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261215-lights-121-r1.json",
+          "bytes": 2384979,
+          "sha256": "386b3de2c04b77212b6c450ec4e9facdf56c813077fe820998e5e68bcb51bdcd",
+          "producerPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261215-lights-121-r1.json",
+          "sameFileCompatibilityLink": true
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\多窗口桌面-哪吒 L（EP32）-V1.2.1-一-2026-1215-0717.aep",
+          "bytes": 188980771,
+          "sha256": "7295a1ec9fb744561373a13956fce30cc99efe98a2a549f0b9a4a2efb99cbe31",
+          "producerPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.2.1-一-2026-1215-0717.aep",
+          "sameFileCompatibilityLink": true
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261215-lights-121-r1.aep.json",
+          "bytes": 1243,
+          "sha256": "0ec84964bcb87634ecbf817264c2e4896e82c9d5820fe17c93d0bfa2dae0ddbe",
+          "producerPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261215-lights-121-r1.aep.json",
+          "sameFileCompatibilityLink": true
+        }
+      ],
+      "records": [
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261215-lights\\121-recipe.json",
+          "bytes": 12010,
+          "sha256": "1f2726cb201a1a068ed8cea184b34c87a8c1462896db4a551bd71a4cbc30c93f"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261215-lights\\121-final.json",
+          "bytes": 7898,
+          "sha256": "963039982935214289c5f5975a74fc1762f1a09d0cb27f116ae3787586b7b56b"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261215-lights\\121-assembly.json",
+          "bytes": 8671,
+          "sha256": "62a0106108f6295f72a9bfb0fc37893fc27ea0ffe3a3c0ef8d736c662250c9c0"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261215-lights\\121-expected-inputs.json",
+          "bytes": 2275722,
+          "sha256": "8bdf04e395fd171a2deb7565e713df0307f6929cb8f6a2b2106f639d5ff682d1"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261215-lights\\121-build-exit.json",
+          "bytes": 152,
+          "sha256": "a4c1c3b244a1dc5f6334337491dbf7fa0d7e06e3d93680323c7fbfb823dad6ac"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261215-lights\\121-verify-exit.json",
+          "bytes": 150,
+          "sha256": "4c60c2361a225772e13c4ba6b2e829c8b7f7cddfe9210c16064eeb475891de91"
+        }
+      ],
+      "actualProducerNativeExitCode": 0,
+      "actualVerifierNativeExitCode": 0,
+      "powerShellWrapperExitCode": 0,
+      "allOwnersAndPartitionsMatch": true,
+      "finalClassCount": 11871,
+      "changedClassCount": 18,
+      "byteLockAcquireRelease": true,
+      "deviceTested": false,
+      "installed": false,
+      "currentLedgerCommitted": false
+    },
+    {
+      "version": "1.3.1",
+      "buildId": "multiwindow-full-053333-20261215-lights-131-r1",
+      "buildTime": "2026-12-15 07:35:32",
+      "artifacts": [
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\full\\multiwindow-full-053333-20261215-lights-131-r1.apk",
+          "bytes": 207649002,
+          "sha256": "8a455b786c954bc96966446c9a4979d3123bd53767785f001dc04f249b89555f",
+          "producerPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-053333-20261215-lights-131-r1.apk",
+          "sameFileCompatibilityLink": true
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\full\\multiwindow-full-053333-20261215-lights-131-r1.json",
+          "bytes": 2190114,
+          "sha256": "529abaf9127dd6fcdafffa96888bd77312ed552807d9330db3d8dad10d55fec9",
+          "producerPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-053333-20261215-lights-131-r1.json",
+          "sameFileCompatibilityLink": true
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\full\\多窗口桌面-哪吒 L（EP32）-V1.3.1-一-2026-1215-0735.aep",
+          "bytes": 207655538,
+          "sha256": "f6d0e177c1408d4b7782382e365267869b857fced867763350d0c3cad7e552fb",
+          "producerPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-一-2026-1215-0735.aep",
+          "sameFileCompatibilityLink": true
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\full\\multiwindow-full-053333-20261215-lights-131-r1.aep.json",
+          "bytes": 1239,
+          "sha256": "5fc5621adec588daafca98230b3b9fb16fc48128edf8d68a5cc8ad643741ec99",
+          "producerPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-053333-20261215-lights-131-r1.aep.json",
+          "sameFileCompatibilityLink": true
+        }
+      ],
+      "records": [
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261215-lights\\131-recipe.json",
+          "bytes": 9857,
+          "sha256": "950e19f5006d8d0977a75fa449fcb7eee74cb24752dabe565ca567b67a534410"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261215-lights\\131-final.json",
+          "bytes": 7887,
+          "sha256": "807d74fb5416d3543b8e69f07e16b11e565e2ff45f8ac3ba7553beec9f67a8f0"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261215-lights\\131-assembly.json",
+          "bytes": 8684,
+          "sha256": "bda1515242f71043fc5f8c09765813961e4b11ec233007698cffbb11a5a58d0e"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261215-lights\\131-expected-inputs.json",
+          "bytes": 2088637,
+          "sha256": "9bb2330e30f47b32e717cdfd8d2672dd447668dab25151d8a33dfdf4d26b1857"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261215-lights\\131-build-exit.json",
+          "bytes": 152,
+          "sha256": "3d0c01fc6b70712450f0d347c9d01c0ea3898901e3f157de2901c4ebfbd49b7f"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261215-lights\\131-verify-exit.json",
+          "bytes": 150,
+          "sha256": "15d2b22272b3b8f66db55cf868f860dfdf64d39f471bd01b69317da0a21a9b8e"
+        }
+      ],
+      "actualProducerNativeExitCode": 0,
+      "actualVerifierNativeExitCode": 0,
+      "powerShellWrapperExitCode": 0,
+      "allOwnersAndPartitionsMatch": true,
+      "finalClassCount": 11393,
+      "changedClassCount": 18,
+      "byteLockAcquireRelease": true,
+      "deviceTested": false,
+      "installed": false,
+      "currentLedgerCommitted": false
+    }
+  ],
+  "userNotice": [
+    "E:\\muwindown\\.work\\build\\l-adapt\\261215\\121\\metadata.json",
+    "E:\\muwindown\\.work\\build\\l-adapt\\261215\\131\\metadata.json"
+  ],
+  "generationReceipt": {
+    "path": "E:\\muwindown\\.work\\build\\l-adapt\\261215\\generation\\report.json",
+    "bytes": 43957,
+    "sha256": "d6278974ff6f93a29d1dac40456499aec20194571442c5587ee3e9b4f5948232"
+  },
+  "sourceManifest": {
+    "path": "E:\\muwindown\\.work\\build\\l-adapt\\261215\\manifest.json",
+    "bytes": 28793,
+    "sha256": "4ed72628cf037513f5d5ff0f710af0d558fdd432011059c9bef2272dcdb31a80"
+  },
+  "processQuery": {
+    "nativeExitCode": 0,
+    "matchingCount": 0,
+    "scope": "this batch producer/verifier paths only"
+  },
+  "physicalClassification": "same-file hardlinks under out/version/full; original producer paths preserved",
+  "currentLedgerCommitted": false,
+  "published": false,
+  "deviceChanges": false,
+  "boundary": "Two offline verified local packages; no formal CURRENT/ledger transaction or device success claim"
+}

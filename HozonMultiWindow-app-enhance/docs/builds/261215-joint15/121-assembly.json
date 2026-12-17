@@ -1,0 +1,401 @@
+{
+  "version": "121",
+  "buildId": "multiwindow-full-stock30814-20261215-joint15-121-r1",
+  "decoded": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\121\\decoded",
+  "files": 16032,
+  "delta": [
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/DriveGearProbe$1.smali",
+      "beforeSha256": null,
+      "afterSha256": "ed349665b78a71e12e08fde1b8cffb4318fd7a58e36482f5e6beb369dd4fc9e6",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\DriveGearProbe$1.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/DriveGearProbe$2.smali",
+      "beforeSha256": null,
+      "afterSha256": "f3360a2e45a87685eaa2cb2482093c9f9ca4dc920f7a845636cff958e298abac",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\DriveGearProbe$2.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/DriveGearProbe$Reading.smali",
+      "beforeSha256": null,
+      "afterSha256": "6f3fd2c7a2b05ca657bd4c968f539c70698eac69e2e5f6b7cdcb2bbe416dbc74",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\DriveGearProbe$Reading.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/DriveGearProbe.smali",
+      "beforeSha256": null,
+      "afterSha256": "5c0ddeaf0db167ae68a5ae36cc2da91c9364698b7d9dc137585fc9c99fcbcd52",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\DriveGearProbe.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton$$ExternalSyntheticLambda2.smali",
+      "beforeSha256": "9fdbc0ab698793afe9c91f85cbc3682d57a472bdd0d0bcb4e639c3710576d278",
+      "afterSha256": "cb4add82f15d3da686f5a8824f60de6fa587c09cc297172c0db2a20b2ed5dfd4",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollectionButton$$ExternalSyntheticLambda2.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton$$ExternalSyntheticLambda3.smali",
+      "beforeSha256": "d1cb76c1f8c40ad809a20e9685c2c615bc69bc3afaf821cea030b6b38f6e9320",
+      "afterSha256": "c53b5c1e6b3af5da3a73342f9d64cac7da2868097a00a755bb99c49dbc218a7b",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollectionButton$$ExternalSyntheticLambda3.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton$$ExternalSyntheticLambda4.smali",
+      "beforeSha256": "4e97c96a78c7b0ceb71f60c95f8204732116ecd02050113ace03a032b89cb198",
+      "afterSha256": "e835c2f310b03e4adda7896d2f3800881c6895f385b629c3682416e4d49de3b6",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollectionButton$$ExternalSyntheticLambda4.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton$$ExternalSyntheticLambda5.smali",
+      "beforeSha256": "4243b2b91dc18d87539ecda37380224f73c7dc2d533faeed8d1eec265316bbbc",
+      "afterSha256": "a9db2ee5f3ac28666116899b1373ce4ea11ef97e95e1cce3cacfe7ede5d9d610",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollectionButton$$ExternalSyntheticLambda5.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton$$ExternalSyntheticLambda6.smali",
+      "beforeSha256": "dbf433823caf0d91355ba70da64ad01285b63b20fc277136b1d1f44ed624e912",
+      "afterSha256": "c6b775bbb0306b46a0a40020f641b581cf7769b25a0a8126a2e36844404ca693",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollectionButton$$ExternalSyntheticLambda6.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton$$ExternalSyntheticLambda7.smali",
+      "beforeSha256": null,
+      "afterSha256": "970bb802f32ffe3eae314de5b64dd30ee2cc11bc0e45cd434488b6849ddbbbd3",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollectionButton$$ExternalSyntheticLambda7.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton$ExportSheet$$ExternalSyntheticLambda0.smali",
+      "beforeSha256": null,
+      "afterSha256": "f9eb37f94dfa4198baea92f65c8dfbfbf96b855a26371ebd85bda7e7aca04024",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollectionButton$ExportSheet$$ExternalSyntheticLambda0.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton$ExportSheet$$ExternalSyntheticLambda1.smali",
+      "beforeSha256": null,
+      "afterSha256": "06a9e16b112fcf26bb109e253baa7024043368d2fc5749870f1c5c560ac7b3c8",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollectionButton$ExportSheet$$ExternalSyntheticLambda1.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton$ExportSheet$$ExternalSyntheticLambda2.smali",
+      "beforeSha256": null,
+      "afterSha256": "b53655e66748ce8896ae1cf94176ff879a10e3abece3b4a007b89bfa0b2f14d4",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollectionButton$ExportSheet$$ExternalSyntheticLambda2.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton$ExportSheet$$ExternalSyntheticLambda3.smali",
+      "beforeSha256": null,
+      "afterSha256": "85b8bfa372c20efac7a9f3defbafbb5f257d67250abe9a994a7f241e3ed60b66",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollectionButton$ExportSheet$$ExternalSyntheticLambda3.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton$ExportSheet$$ExternalSyntheticLambda4.smali",
+      "beforeSha256": null,
+      "afterSha256": "86e20f02201f48d31d537ef84b60fdef1c46fd5a253c7bf78c4255bf3af44832",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollectionButton$ExportSheet$$ExternalSyntheticLambda4.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton$ExportSheet$$ExternalSyntheticLambda5.smali",
+      "beforeSha256": null,
+      "afterSha256": "327a2346596a9f47892fc26e4e2ec8baaf7c414ed96866f94afa7b4148647055",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollectionButton$ExportSheet$$ExternalSyntheticLambda5.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton$ExportSheet$$ExternalSyntheticLambda6.smali",
+      "beforeSha256": null,
+      "afterSha256": "5d83e69b38b8cb56ad9dfe0805b4fccfd339c018d515b46dc09f9480dd40850a",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollectionButton$ExportSheet$$ExternalSyntheticLambda6.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton$ExportSheet$$ExternalSyntheticLambda7.smali",
+      "beforeSha256": null,
+      "afterSha256": "ba6c979b93e87a8fd599f6530a4904b04d8f4750b8186c52c5fe8c8b6148ae23",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollectionButton$ExportSheet$$ExternalSyntheticLambda7.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton$ExportSheet.smali",
+      "beforeSha256": null,
+      "afterSha256": "acbcbb08bf4b4062e80ca00b9fbbda177114aabbccaf21d5ceea33d40682603e",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollectionButton$ExportSheet.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton$RibbonPreview.smali",
+      "beforeSha256": "b0a4dc905eb666e2b16e213b00c6030ab35a8fe102d87c5519210089bbcd3373",
+      "afterSha256": "45fa81312b9e3db5424ff8142d72c5d56732d4c071c3078c75df924879eb2859",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollectionButton$RibbonPreview.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton.smali",
+      "beforeSha256": "10cd883dbfffc3761f1ae92cd609a144bdf9167f51a99849dba40cb490ecf2ff",
+      "afterSha256": "9c2f4f5a1776ed163e3952c0288d7d4633a673ef967310f54e45ed6e162f1865",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollectionButton.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$1.smali",
+      "beforeSha256": "08a45708b42ccc42cd08aed54d7e4065278968b580354a19361e1c73ab8c0b70",
+      "afterSha256": "caabd431db36ac91271c1109b3052c72d220380b7ec55e814b78aa1d4b552b73",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollector$1.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$2.smali",
+      "beforeSha256": "6234b38a257b21aad8a6f12746e6281b984a1f7e7d1529c86c075512ff7cd42e",
+      "afterSha256": "41bf744d425647437795920e256371db5d5ced028000330d515af6e7d747c975",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollector$2.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$3.smali",
+      "beforeSha256": "79fc5adf96cf8954e63cae973bfacf75ca86ead454ca5ae469a8a3bb03a488d8",
+      "afterSha256": "eb172fba627d9e1c7b984dd997890514579c88ca09269179955a7c9bdc06ded8",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollector$3.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$Pending.smali",
+      "beforeSha256": "5a3c4ec03c1cf81a6b07b27cab1b16a7e142e40e7a83f89675989266c848b4bb",
+      "afterSha256": "8e7c62f0d6c1b27478a962da690788a5d272692857153d5c8c63a4341cc80fea",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollector$Pending.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollector.smali",
+      "beforeSha256": "f09822d090c888dfe8d231004c86d92b7f51330095d6a4f5b547e4c27a371e62",
+      "afterSha256": "4e5865e4dca68b64cbf5121efbf3b3f2908d3893c645ae7277a8b03981f2090d",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollector.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$DriveLine.smali",
+      "beforeSha256": null,
+      "afterSha256": "494e6c19c66d2cdfdd7ff2f9d4e9f5d3088fad13fecc9f1cc4d5882cce278cde",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavLogStore$DriveLine.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore.smali",
+      "beforeSha256": "816eab825d62f19260c1e51971b794dc1094bd1f787c73c01c06531693907ed2",
+      "afterSha256": "3276bfa302b4ca03c8c38bc237704d60762f0b055a871dbb1aa15a315fd12318",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavLogStore.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavSnapshot.smali",
+      "beforeSha256": "bdba508e9b8398c3fcc2a40ce153d74e3e442b73a952a198190e50e89de0d400",
+      "afterSha256": "43f97835f179935ab642400989458a7a0d070b8070fb8cec56b5ec25af09cad7",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavSnapshot.smali"
+    },
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$1.smali",
+      "beforeSha256": "943d4f2aef23dc565dc4c969fe229330997d59bf3b5d09c4536994c8384b96f6",
+      "afterSha256": "f713fdf9b67d6298b29035ab225cc2c990a42d7e2fffb9e7f620f6e4c7f90b77",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog$1.smali"
+    },
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$Archive$$ExternalSyntheticLambda0.smali",
+      "beforeSha256": null,
+      "afterSha256": "47044fdbafecb2e08e2172b3ffb76b3badbe955133a4347e6ec7fb661c48986f",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog$Archive$$ExternalSyntheticLambda0.smali"
+    },
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$Archive$$ExternalSyntheticLambda1.smali",
+      "beforeSha256": null,
+      "afterSha256": "9540468b674b2418f20ae0809298df4c412929cc21588267ac1ee998b9e3d080",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog$Archive$$ExternalSyntheticLambda1.smali"
+    },
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$Archive$$ExternalSyntheticLambda2.smali",
+      "beforeSha256": null,
+      "afterSha256": "31facb7d36d25dba7641800c654963e3d72797e81ed0e837f217c7667fd52baf",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog$Archive$$ExternalSyntheticLambda2.smali"
+    },
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$Archive$$ExternalSyntheticLambda3.smali",
+      "beforeSha256": null,
+      "afterSha256": "bafba8897eee59977ca6106d3ad5a3c3847f36ee80ab0629fe3f2c4a6918bd61",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog$Archive$$ExternalSyntheticLambda3.smali"
+    },
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$Archive.smali",
+      "beforeSha256": null,
+      "afterSha256": "361bab5730d72e0489d69d8814cc16e8451df20c8a7776361e3bc7800c627cd3",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog$Archive.smali"
+    },
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation.smali",
+      "beforeSha256": "3f483420060c29f85c12cb2c13565ec997ed2f72243b4f6ca220a65a8d38cb4a",
+      "afterSha256": "620b2e96f2bc21818ed709f1793e8fdbdd6b938afaaef76663abfa8d002f0369",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog$StateObservation.smali"
+    },
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
+      "beforeSha256": "d807e6b9ff58a86fcbe9f7454bba6c3318307b7b57116b89e17c38f759719240",
+      "afterSha256": "57118ffa8ba1d2f5737d3b7149057daf16e658e4a086f97a801e688c3ea4098d",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/roadtest/SrNamingMode$$ExternalSyntheticLambda0.smali",
+      "beforeSha256": null,
+      "afterSha256": "b6f6014a9e5a279a84eb34b3dccaac6782e4b15c087899b2809254157309f128",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\SrNamingMode$$ExternalSyntheticLambda0.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/roadtest/SrNamingMode$LccIcon.smali",
+      "beforeSha256": null,
+      "afterSha256": "4d13d24aaf0480e1dd2f2bf0c60a433615f96ff4e38700678acaea429fcb86b2",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\SrNamingMode$LccIcon.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/roadtest/SrNamingMode.smali",
+      "beforeSha256": null,
+      "afterSha256": "34a95303cfbf1e8ca916898015cae6b52bedd41093c0e29d19c41731b4c7a6a7",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\SrNamingMode.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/roadtest/TrafficPanel$BackArrow.smali",
+      "beforeSha256": "b3122130526bbf26ce0128646a05352aa5f3a394d031b106f161261dcd634184",
+      "afterSha256": "06d9b13e059a6e209ed8422057ab14b02e5f8128c1f98d550b57306a56b14ad4",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TrafficPanel$BackArrow.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/roadtest/TrafficPanel.smali",
+      "beforeSha256": "9d59e867dc7c6c5d04cfdbbd93c887629fb3c03100406ffb94a3a7dde4464403",
+      "afterSha256": "d828fc27ea60c6123ddb07c261fc1cb4cb27c87c5f0abae4d90046459704a762",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TrafficPanel.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/roadtest/TrafficSignals.smali",
+      "beforeSha256": "ed79ce295fbc512528603928e07176dbe3bef5a84709654bc923427b69b776d0",
+      "afterSha256": "d519ca86e1bbb6f20c4305cf5b8f4e838e8498044e6cd344d7e2d5dbc53ed35a",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TrafficSignals.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding.smali",
+      "beforeSha256": "5390fc284409d0497070cf78e46788cff948d9dc806562796e6da0c020379ade",
+      "afterSha256": "7002416eada82dd404e9f157aef583a73c4ed93b78869463c4e6d7f5b36f38d2",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$Binding.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1.smali",
+      "beforeSha256": "b203f9082cb38662ec4b5a4d22acdd7b555199d32bd344376143d0009fd01007",
+      "afterSha256": "8757e078afed93447c80a5bbab5f5892512f9662ad1a51a6e0141c0f959b41d1",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$Request$1$1.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.smali",
+      "beforeSha256": "c84f993c4e1c82f2a59c5d079de9be73297fcbd9fc0d6e752a3027dc2acdd5d8",
+      "afterSha256": "6ee1293e608bbb05bd9334f065ff433c0d7212f66fdd578b412690e51cd42551",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$Request$1.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.smali",
+      "beforeSha256": "18908de6e68c3b7742ef504e8e9c03c41b08ee8b4d66a95e618cde3f7915ada7",
+      "afterSha256": "7b79c2889aeb34f721f514eabeb467c4af4e1367849185fa78e5d659b9fa0a59",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$Request.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Song.smali",
+      "beforeSha256": "fc89d7f1e154f59d2949e3e49b0d13f8dbe4caaa0d0421b6329e097d96eaabe3",
+      "afterSha256": "d8215c06d3fd4acdc047b9c9e2d12d7895a0135ff01016539d7bfefe13d2fdb5",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$Song.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali",
+      "beforeSha256": "0303c0502154870e330cc83a01b5fa547cd16b5e4ece4dd3b038ec9fc94d43a3",
+      "afterSha256": "55e31e2ce5ed51bda38dd6e6e822aa9390d72599bc221bc88896278bc7537c21",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel.smali",
+      "beforeSha256": "30650d6ec660983df2725a27762770777bd1f2aa45832da1f31fe93896e32785",
+      "afterSha256": "ec7b4e36add6e033a559825f29b70a3a395c4fdd82a8abfec149d775d07e3523",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient$Cancel.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Candidate.smali",
+      "beforeSha256": "b0b9c1e98b6d94d18a567d14d820381f68cd024805244a009ce9c2f03dc6f3b4",
+      "afterSha256": "00d6aa3cb3a4e772017fb22e70692e974887e24b215e211fb85d09e1c9cc8836",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient$Candidate.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document.smali",
+      "beforeSha256": "e29b967e95452f09be8b752e75400f417ef328a22cc9bdba31185062ab9d9ddd",
+      "afterSha256": "f6be2e3b48e8316957ec9ed535bd1fc4ec863de399f42b8dc31a184748a308db",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient$Document.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$FetchFailure.smali",
+      "beforeSha256": "5c24a9c527fff18e2cad83ae55f28eb96921b2c41733eff685813e17ec7ccc03",
+      "afterSha256": "32c5e10f9c6c92b6903ee91092a024ef7795778b9c30925ebf1b763207f50780",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient$FetchFailure.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure.smali",
+      "beforeSha256": "8925f3e8c657582dd2ee2a45bbfde5e0037cb7d82089d25d84d7c017a299e683",
+      "afterSha256": "20d8d7829041211ec7f3661726f3bc72c7f44933ce81cd8d2f1ce0f95b9a00dc",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient$MatchFailure.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Variant.smali",
+      "beforeSha256": "2f9270fe655e63cf08f26f35d5e1a65fc3bb39ed6f971aa68b81ed98f839e941",
+      "afterSha256": "f4fcc2b0431b7bff15165bf40fb238a48b1c76d8bca727b1c9f85c1df9d01784",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient$Variant.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.smali",
+      "beforeSha256": "76d8e5d556d7bebf8e4ae73df51627703ffa097eb669ba12fc7134a05c38978a",
+      "afterSha256": "95ce679e494dd05537214519de58b894a10b7a63651fbfe08726e566361472c9",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiskCache.smali",
+      "beforeSha256": null,
+      "afterSha256": "1d267841e2665c19b72ece401e7dd854f499220176e57d762ded6125218b00d9",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDiskCache.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.smali",
+      "beforeSha256": "2ae6b0a22dcb6063b08c1583da612f850fee63df6b59ff520f55be5c5f75989d",
+      "afterSha256": "0fcfb21455c0375f709dd1d743496cc4fa72f953e498b312ce12ac0093d0792e",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\NetaSessionLyrics.smali"
+    },
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali",
+      "beforeSha256": "0e1afc0613de7c3b20ac76a797bb8cf6081a97937a2b0031bcd635170610e53a",
+      "afterSha256": "6404642ca4d479e64eba2b05de9627decda20b6c21ec7c334b3a93cc603da975",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\host-121\\smali_classes2\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestReceiver.smali"
+    },
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/roadtest/NamingModeClickListener.smali",
+      "beforeSha256": "952f171c2a00c7e11ffdf7ba6015fe95a863874a330666190de98afc4a2d84d8",
+      "afterSha256": "8dc822ac479139fd5c4d244203a847b7b6e27394dd0d2839e5278bc0b3e4d577",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\host-121\\smali_classes2\\com\\hozonauto\\multiwindow\\roadtest\\NamingModeClickListener.smali"
+    },
+    {
+      "path": "smali/com/hozonauto/adas/view/AdasNnpView.smali",
+      "beforeSha256": "d844f7454034b8f473a302f0d2351b8efc8b7a7cfec67d71530864aa1e6e2fc7",
+      "afterSha256": "4556b341c68eca83e98ab3e3a3a46d41b24dc1de24c495781925b2999732720a",
+      "source": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\host-121\\smali\\com\\hozonauto\\adas\\view\\AdasNnpView.smali"
+    },
+    {
+      "path": "assets/lyrics-build.json",
+      "beforeSha256": "ba95fc17fa1334f74617889a7ff0ad91e6a3f45dbf71a8a2edab7d6b3e471e65",
+      "afterSha256": "9d1d55cf6defa2dbb4b08dea8b06d8d826261b47a3fc78af527053d7200a684c",
+      "kind": "build-identity"
+    }
+  ],
+  "generation": {
+    "path": "E:\\muwindown\\.work\\build\\l-adapt\\joint15\\generation\\report.json",
+    "bytes": 125062,
+    "sha256": "395b00794f635e19eb5e115b8fc06da83843a3dfc2ad8b8668134c4e30e7d8f0"
+  },
+  "baselineRecipe": {
+    "path": "E:\\muwindown\\.work\\build\\l-adapt\\261215\\121\\build-recipe.json",
+    "bytes": 12010,
+    "sha256": "1f2726cb201a1a068ed8cea184b34c87a8c1462896db4a551bd71a4cbc30c93f"
+  },
+  "baselineFinal": {
+    "path": "E:\\muwindown\\.work\\build\\l-adapt\\261215\\121\\final-verification.json",
+    "bytes": 7898,
+    "sha256": "963039982935214289c5f5975a74fc1762f1a09d0cb27f116ae3787586b7b56b"
+  },
+  "baselineExpected": {
+    "path": "E:\\muwindown\\.work\\build\\l-adapt\\261215\\121\\expected-inputs.json",
+    "bytes": 2275722,
+    "sha256": "8bdf04e395fd171a2deb7565e713df0307f6929cb8f6a2b2106f639d5ff682d1"
+  },
+  "buildTime": "2026-12-16 00:13:20"
+}

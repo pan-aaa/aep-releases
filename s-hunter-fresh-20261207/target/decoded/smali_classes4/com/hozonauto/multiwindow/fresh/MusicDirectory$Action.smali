@@ -29,6 +29,8 @@
 
 .field public static final enum remove:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
 
+.field public static final enum restore:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
+
 .field public static final enum retry:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
 
 .field public static final enum scan:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
@@ -36,9 +38,9 @@
 
 # direct methods
 .method private static synthetic $values()[Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
-    .locals 4
+    .locals 5
 
-    .line 48
+    .line 63
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;->scan:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
 
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;->add:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
@@ -47,7 +49,9 @@
 
     sget-object v3, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;->retry:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
 
-    filled-new-array {v0, v1, v2, v3}, [Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
+    sget-object v4, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;->restore:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
+
+    filled-new-array {v0, v1, v2, v3, v4}, [Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
 
     move-result-object v0
 
@@ -57,7 +61,7 @@
 .method static constructor <clinit>()V
     .locals 3
 
-    .line 48
+    .line 63
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
 
     const-string v1, "scan"
@@ -98,6 +102,16 @@
 
     sput-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;->retry:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
 
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
+
+    const-string v1, "restore"
+
+    const/4 v2, 0x4
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;->restore:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
+
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;->$values()[Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
 
     move-result-object v0
@@ -115,7 +129,7 @@
         }
     .end annotation
 
-    .line 48
+    .line 63
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
 
     return-void
@@ -124,7 +138,7 @@
 .method public static valueOf(Ljava/lang/String;)Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
     .locals 1
 
-    .line 48
+    .line 63
     const-class v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
 
     invoke-static {v0, p0}, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
@@ -139,7 +153,7 @@
 .method public static values()[Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
     .locals 1
 
-    .line 48
+    .line 63
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;->$VALUES:[Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
 
     invoke-virtual {v0}, [Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;->clone()Ljava/lang/Object;

@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;-><init>(Landroid/content/Context;Ljava/lang/Runnable;)V
+    value = Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;-><init>(Landroid/content/Context;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;)V
     .locals 0
 
-    .line 80
+    .line 116
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel$3;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,19 +38,19 @@
 .method public onProgressChanged(Landroid/widget/SeekBar;IZ)V
     .locals 0
 
-    .line 82
+    .line 118
     return-void
 .end method
 
 .method public onStartTrackingTouch(Landroid/widget/SeekBar;)V
     .locals 1
 
-    .line 81
+    .line 117
     iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel$3;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
 
     const/4 v0, 0x1
 
-    invoke-static {p1, v0}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->access$102(Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;Z)Z
+    invoke-static {p1, v0}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->access$502(Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;Z)Z
 
     return-void
 .end method
@@ -58,23 +58,23 @@
 .method public onStopTrackingTouch(Landroid/widget/SeekBar;)V
     .locals 5
 
-    .line 84
+    .line 120
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel$3;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
 
     const/4 v1, 0x0
 
-    invoke-static {v0, v1}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->access$102(Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;Z)Z
+    invoke-static {v0, v1}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->access$502(Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;Z)Z
 
-    .line 85
+    .line 121
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel$3;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
 
-    invoke-static {v0}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->access$300(Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;)Lcom/hozonauto/multiwindow/fresh/MusicPlayback;
+    invoke-static {v0}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->access$700(Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;)Lcom/hozonauto/multiwindow/fresh/MusicPlayback;
 
     move-result-object v0
 
     iget-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel$3;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
 
-    invoke-static {v1}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->access$200(Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;)J
+    invoke-static {v1}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->access$600(Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;)J
 
     move-result-wide v1
 
@@ -94,6 +94,6 @@
 
     invoke-virtual {v0, p1, v1, v2}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->command(IJ)V
 
-    .line 86
+    .line 122
     return-void
 .end method

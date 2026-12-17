@@ -1,8 +1,13 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-08-s-hunter-fresh-r2",
+  "revision": "2026-12-14-s-hunter-sr-261214-01",
+  "vehicles": {
+    "ep32": {"label": "哪吒 L", "platform": "EP32"},
+    "ep41": {"label": "哪吒 S 猎装", "platform": "EP41"}
+  },
   "software": {
     "neta-ep32-desktop": {
+      "vehicle": "ep32",
       "label": "多窗口桌面",
       "root": ".",
       "hostPackage": "com.hozonauto.multiwindow",
@@ -30,6 +35,7 @@
       ]
     },
     "neta-s-shootingbrake-desktop": {
+      "vehicle": "ep41",
       "label": "多窗口桌面（哪吒S猎装）",
       "retired": true,
       "retirementReason": "旧工程退出当前制品发现；身份、历史授权与附件保留，新构建使用从原包重建的独立工程。",
@@ -51,6 +57,7 @@
       ]
     },
     "neta-ep32-statusbar-adas": {
+      "vehicle": "ep32",
       "label": "状态栏",
       "root": "../状态栏增强",
       "hostPackage": "com.hozonauto.systemui",
@@ -75,7 +82,8 @@
       ]
     },
     "neta-s-hunter-fresh-desktop": {
-      "label": "多窗口桌面（新猎装重适配，待车验）",
+      "vehicle": "ep41",
+      "label": "多窗口桌面（哪吒S猎装 EP41）",
       "root": "../s-hunter-fresh-20261207",
       "hostPackage": "com.hozonauto.multiwindow",
       "sources": [
@@ -243,7 +251,8 @@
     },
     "s-hunter-fresh-r1": {
       "softwareId": "neta-s-hunter-fresh-desktop",
-      "label": "新猎装SR命名与音乐源管理（测试）",
+      "label": "哪吒S猎装桌面增强",
+      "aliases": ["新猎装SR命名与音乐源管理（测试）"],
       "profile": "s-hunter-fresh-r1",
       "enhancementId": "com.hozonauto.multiwindow.s-shootingbrake",
       "activationMode": "vin",
@@ -252,12 +261,27 @@
       "features": [
         "common",
         "s-fresh-naming",
-        "s-fresh-music-sources"
+        "music",
+        "sr"
       ],
-      "collection": "结构化logcat诊断；未确认实车日志落盘或增强生效",
-      "scopeNote": "仅冻结原包30826/ep41-05.31.85；SR命名双分支独立记忆、音乐源发现/增删/目录保存及诊断。各构建的缺ID修复、诊断范围和车辆状态见所选记录；不含旧色带、歌词或标准播放控制。未正式验收，禁止签发。",
-      "deliveryLabel": "新猎装SR命名与音乐源管理（测试）",
+      "collection": "含有界环境采集与诊断导出，正式版默认关闭；按发行记录核对实际能力",
+      "scopeNote": "哪吒S猎装EP41/原包30826正式V1.0.0；包含SR命名、NNP/LCC色带、环境采集预览、第三方音源、歌词与自动跟随。状态栏常显不包含在本包内；功能边界与实车复测范围见发行记录。",
+      "deliveryLabel": "哪吒S猎装桌面增强",
       "storageFolder": "新猎装SR命名与音乐源管理（测试r1）"
+    },
+    "s-hunter-fresh-sr-r1": {
+      "softwareId": "neta-s-hunter-fresh-desktop",
+      "label": "哪吒S猎装桌面增强（SR专版）",
+      "profile": "s-hunter-fresh-sr-r1",
+      "enhancementId": "com.hozonauto.multiwindow.s-shootingbrake.sr",
+      "activationMode": "vin",
+      "stableIdentity": true,
+      "revision": 1,
+      "features": ["common", "sr"],
+      "collection": "发行记录未单列采集能力，实车待验。",
+      "scopeNote": "哪吒S猎装 EP41 / 原包30826，V1.0.0-SR 独立专版。保留原厂音乐面板与卡片，不含普通版音乐增强。",
+      "deliveryLabel": "哪吒S猎装桌面增强（SR专版）",
+      "storageFolder": "哪吒S猎装桌面增强（SR专版）"
     }
   }
 }

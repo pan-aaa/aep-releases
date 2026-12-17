@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 397
+    .line 482
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$4$1;->this$0:Lcom/hozonauto/multiwindow/fresh/Diagnostic$4;
 
     iput-object p2, p0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$4$1;->val$payload:Ljava/lang/String;
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 19
 
-    .line 399
+    .line 484
     move-object/from16 v1, p0
 
     :try_start_0
@@ -65,9 +65,9 @@
 
     const-string v2, "android.intent.extra.SUBJECT"
 
-    const-string v3, "SFeatureDiag s-hunter-route-a-r2.3-20261212"
+    const-string v3, "SFeatureDiag s-hunter-v1.0.0-test-261214-02"
 
-    .line 400
+    .line 485
     invoke-virtual {v0, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
     move-result-object v0
@@ -76,12 +76,12 @@
 
     iget-object v3, v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$4$1;->val$payload:Ljava/lang/String;
 
-    .line 401
+    .line 486
     invoke-virtual {v0, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
     move-result-object v0
 
-    .line 402
+    .line 487
     iget-object v2, v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$4$1;->this$0:Lcom/hozonauto/multiwindow/fresh/Diagnostic$4;
 
     iget-object v2, v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$4;->val$context:Landroid/content/Context;
@@ -100,7 +100,7 @@
 
     invoke-virtual {v2, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
 
-    .line 403
+    .line 488
     sget-object v3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->export_end:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->requested:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -121,14 +121,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 406
+    .line 491
     goto :goto_0
 
-    .line 404
+    .line 489
     :catchall_0
     move-exception v0
 
-    .line 405
+    .line 490
     sget-object v11, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->export_end:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v12, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->failed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -143,7 +143,7 @@
 
     invoke-static/range {v11 .. v18}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
 
-    .line 407
+    .line 492
     :goto_0
     return-void
 .end method

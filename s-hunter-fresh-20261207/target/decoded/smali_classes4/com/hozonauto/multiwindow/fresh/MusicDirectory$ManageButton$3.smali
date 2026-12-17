@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->onClick(Landroid/view/View;)V
+    value = Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->open()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 308
+    .line 483
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$3;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;
 
     iput-object p2, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$3;->val$opened:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
@@ -47,12 +47,12 @@
 .method public onDismiss(Landroid/content/DialogInterface;)V
     .locals 2
 
-    .line 309
+    .line 484
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$3;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;
 
     iget-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$3;->val$opened:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
 
-    invoke-static {v0, v1, p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$1400(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;Landroid/content/DialogInterface;)V
+    invoke-static {v0, v1, p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$2700(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;Landroid/content/DialogInterface;)V
 
     return-void
 .end method

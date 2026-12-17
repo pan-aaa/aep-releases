@@ -57,6 +57,18 @@
 
 .field public static final enum export_start:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
+.field public static final enum follow_gate:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+.field public static final enum follow_oem:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+.field public static final enum follow_session:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+.field public static final enum grid_bind:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+.field public static final enum grid_refresh:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+.field public static final enum grid_select:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
 .field public static final enum identity_check:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
 .field public static final enum indicator_bind:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
@@ -71,7 +83,13 @@
 
 .field public static final enum layout_visibility:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
+.field public static final enum lyric_end:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
 .field public static final enum lyric_input:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+.field public static final enum lyric_render:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+.field public static final enum lyric_search:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
 .field public static final enum manager_close:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
@@ -111,6 +129,10 @@
 
 .field public static final enum ribbon_points:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
+.field public static final enum sr_option:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+.field public static final enum sr_sample:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
 .field public static final enum stale_result:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
 .field public static final enum startup:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
@@ -122,9 +144,9 @@
 
 # direct methods
 .method private static synthetic $values()[Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
-    .locals 48
+    .locals 59
 
-    .line 32
+    .line 33
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->startup:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->preference_read:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
@@ -219,7 +241,29 @@
 
     sget-object v47, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->ribbon_display:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
-    filled-new-array/range {v1 .. v47}, [Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+    sget-object v48, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->grid_refresh:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v49, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->grid_bind:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v50, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->grid_select:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v51, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->follow_gate:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v52, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->follow_session:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v53, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->follow_oem:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v54, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->sr_sample:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v55, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->sr_option:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v56, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->lyric_search:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v57, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->lyric_render:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v58, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->lyric_end:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    filled-new-array/range {v1 .. v58}, [Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     move-result-object v0
 
@@ -229,7 +273,7 @@
 .method static constructor <clinit>()V
     .locals 3
 
-    .line 33
+    .line 34
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     const-string v1, "startup"
@@ -290,7 +334,7 @@
 
     sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->branch_input:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
-    .line 34
+    .line 35
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     const-string v1, "branch_change"
@@ -341,7 +385,7 @@
 
     sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->discovery_start:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
-    .line 35
+    .line 36
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     const-string v1, "discovery_end"
@@ -402,7 +446,7 @@
 
     sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->drop_summary:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
-    .line 36
+    .line 37
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     const-string v1, "directory_read"
@@ -453,7 +497,7 @@
 
     sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->identity_check:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
-    .line 37
+    .line 38
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     const-string v1, "manager_open"
@@ -514,7 +558,7 @@
 
     sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->ui_draw:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
-    .line 38
+    .line 39
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     const-string v1, "operation_end"
@@ -585,7 +629,7 @@
 
     sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->remote_observation:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
-    .line 39
+    .line 40
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     const-string v1, "indicator_clean"
@@ -636,7 +680,7 @@
 
     sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->layout_visibility:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
-    .line 40
+    .line 41
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     const-string v1, "ribbon_input"
@@ -707,7 +751,119 @@
 
     sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->ribbon_display:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
-    .line 32
+    .line 42
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    const-string v1, "grid_refresh"
+
+    const/16 v2, 0x2f
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->grid_refresh:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    const-string v1, "grid_bind"
+
+    const/16 v2, 0x30
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->grid_bind:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    const-string v1, "grid_select"
+
+    const/16 v2, 0x31
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->grid_select:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    const-string v1, "follow_gate"
+
+    const/16 v2, 0x32
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->follow_gate:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    const-string v1, "follow_session"
+
+    const/16 v2, 0x33
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->follow_session:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    const-string v1, "follow_oem"
+
+    const/16 v2, 0x34
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->follow_oem:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    .line 43
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    const-string v1, "sr_sample"
+
+    const/16 v2, 0x35
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->sr_sample:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    const-string v1, "sr_option"
+
+    const/16 v2, 0x36
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->sr_option:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    const-string v1, "lyric_search"
+
+    const/16 v2, 0x37
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->lyric_search:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    const-string v1, "lyric_render"
+
+    const/16 v2, 0x38
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->lyric_render:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    const-string v1, "lyric_end"
+
+    const/16 v2, 0x39
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->lyric_end:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    .line 33
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->$values()[Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     move-result-object v0
@@ -725,7 +881,7 @@
         }
     .end annotation
 
-    .line 32
+    .line 33
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
 
     return-void
@@ -734,7 +890,7 @@
 .method public static valueOf(Ljava/lang/String;)Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
     .locals 1
 
-    .line 32
+    .line 33
     const-class v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     invoke-static {v0, p0}, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
@@ -749,7 +905,7 @@
 .method public static values()[Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
     .locals 1
 
-    .line 32
+    .line 33
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->$VALUES:[Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     invoke-virtual {v0}, [Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->clone()Ljava/lang/Object;

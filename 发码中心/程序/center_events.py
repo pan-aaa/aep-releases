@@ -12,7 +12,7 @@ class Events:
 
     def record(self,event,result,request='',error=None,*,package=None):
         request=request or secrets.token_hex(6)
-        line=dict(at=datetime.now().isoformat(timespec='seconds'),version='center-20261215',request=request,
+        line=dict(at=datetime.now().isoformat(timespec='seconds'),version='center-20261217',request=request,
                   event=event,result=result,dropped=self.dropped)
         if error:line['error']=type(error).__name__
         if package:

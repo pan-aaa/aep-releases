@@ -54,10 +54,10 @@
 .method public constructor <init>(Landroid/content/Context;Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Observer;)V
     .locals 2
 
-    .line 52
+    .line 57
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 35
+    .line 40
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -68,36 +68,36 @@
 
     iput-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->main:Landroid/os/Handler;
 
-    .line 38
+    .line 43
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->source:I
 
-    .line 39
+    .line 44
     iput v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->pendingAction:I
 
-    .line 42
+    .line 47
     const-string v0, ""
 
     iput-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->previousTrack:Ljava/lang/String;
 
-    .line 44
+    .line 49
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback$1;
 
     invoke-direct {v0, p0}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback$1;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicPlayback;)V
 
     iput-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->tick:Ljava/lang/Runnable;
 
-    .line 53
+    .line 58
     iput-object p2, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->observer:Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Observer;
 
-    .line 54
+    .line 59
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->context:Landroid/content/Context;
 
-    .line 55
+    .line 60
     invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->initialize(Landroid/content/Context;)V
 
-    .line 56
+    .line 61
     return-void
 .end method
 
@@ -167,7 +167,7 @@
 .method private static bool(Ljava/lang/Object;)Z
     .locals 1
 
-    .line 217
+    .line 230
     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     invoke-virtual {v0, p0}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
@@ -180,7 +180,7 @@
 .method private static empty(Ljava/lang/String;)Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Snapshot;
     .locals 14
 
-    .line 95
+    .line 100
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Snapshot;
 
     const-wide/16 v10, 0x0
@@ -213,7 +213,7 @@
 .method private fail(Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;)V
     .locals 3
 
-    .line 183
+    .line 196
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->remote_result:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->failed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -232,7 +232,7 @@
     :goto_0
     invoke-direct {p0, v0, v1, p2, v2}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->log(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;I)V
 
-    .line 184
+    .line 197
     invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->release()V
 
     iget-object p2, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->observer:Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Observer;
@@ -243,7 +243,7 @@
 
     invoke-interface {p2, p1}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Observer;->changed(Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Snapshot;)V
 
-    .line 185
+    .line 198
     return-void
 .end method
 
@@ -255,7 +255,7 @@
         }
     .end annotation
 
-    .line 202
+    .line 215
     instance-of v0, p0, Ljava/lang/Class;
 
     if-eqz v0, :cond_0
@@ -271,13 +271,13 @@
 
     move-result-object v1
 
-    .line 203
+    .line 216
     :goto_0
     if-eqz v0, :cond_1
 
     const/4 p0, 0x0
 
-    .line 204
+    .line 217
     :cond_1
     array-length v0, p2
 
@@ -285,20 +285,20 @@
 
     new-array v0, v0, [Ljava/lang/Class;
 
-    .line 205
+    .line 218
     array-length v2, p2
 
     div-int/lit8 v2, v2, 0x2
 
     new-array v3, v2, [Ljava/lang/Object;
 
-    .line 206
+    .line 219
     const/4 v4, 0x0
 
     :goto_1
     if-ge v4, v2, :cond_2
 
-    .line 207
+    .line 220
     mul-int/lit8 v5, v4, 0x2
 
     aget-object v6, p2, v5
@@ -313,18 +313,18 @@
 
     aput-object v5, v3, v4
 
-    .line 206
+    .line 219
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_1
 
-    .line 209
+    .line 222
     :cond_2
     invoke-virtual {v1, p1, v0}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object p1
 
-    .line 210
+    .line 223
     invoke-virtual {p1, p0, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
@@ -340,7 +340,7 @@
         }
     .end annotation
 
-    .line 198
+    .line 211
     invoke-static {p0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object p0
@@ -355,7 +355,7 @@
 .method private log(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;I)V
     .locals 8
 
-    .line 179
+    .line 192
     iget-wide v4, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->generation:J
 
     iget-wide v6, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->operation:J
@@ -370,7 +370,7 @@
 
     invoke-static/range {v0 .. v7}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->music(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
 
-    .line 180
+    .line 193
     return-void
 .end method
 
@@ -382,7 +382,7 @@
         }
     .end annotation
 
-    .line 195
+    .line 208
     const/4 v0, 0x0
 
     new-array v0, v0, [Ljava/lang/Object;
@@ -401,7 +401,7 @@
 .method private static number(Ljava/lang/Object;I)I
     .locals 1
 
-    .line 214
+    .line 227
     instance-of v0, p0, Ljava/lang/Number;
 
     if-eqz v0, :cond_0
@@ -419,7 +419,7 @@
 .method private observe(JZLjava/lang/String;)V
     .locals 2
 
-    .line 169
+    .line 182
     iget v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->pendingAction:I
 
     const/4 v1, 0x1
@@ -444,7 +444,7 @@
     :cond_1
     iget-object p3, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->previousTrack:Ljava/lang/String;
 
-    .line 170
+    .line 183
     invoke-virtual {p4, p3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
@@ -462,7 +462,7 @@
 
     sub-long/2addr p1, p3
 
-    .line 171
+    .line 184
     invoke-static {p1, p2}, Ljava/lang/Math;->abs(J)J
 
     move-result-wide p1
@@ -484,13 +484,13 @@
     :goto_0
     nop
 
-    .line 172
+    .line 185
     :goto_1
     if-nez v1, :cond_5
 
     return-void
 
-    .line 173
+    .line 186
     :cond_5
     sget-object p1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->remote_observation:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
@@ -502,12 +502,12 @@
 
     invoke-direct {p0, p1, p2, p3, p4}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->log(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;I)V
 
-    .line 174
+    .line 187
     const/4 p1, -0x1
 
     iput p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->pendingAction:I
 
-    .line 175
+    .line 188
     iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->observationTimeout:Ljava/lang/Runnable;
 
     if-eqz p1, :cond_6
@@ -518,7 +518,7 @@
 
     invoke-virtual {p1, p2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 176
+    .line 189
     :cond_6
     return-void
 .end method
@@ -526,7 +526,7 @@
 .method private publish()V
     .locals 19
 
-    .line 105
+    .line 110
     move-object/from16 v1, p0
 
     iget-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->selected:Ljava/lang/String;
@@ -537,9 +537,9 @@
 
     if-gez v0, :cond_0
 
-    goto/16 :goto_2
+    goto/16 :goto_4
 
-    .line 107
+    .line 112
     :cond_0
     :try_start_0
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->manager()Ljava/lang/Object;
@@ -566,7 +566,7 @@
 
     if-eq v0, v4, :cond_1
 
-    .line 108
+    .line 113
     const-string v0, "\u5df2\u5207\u6362\u5230\u5176\u4ed6\u539f\u5382\u97f3\u6e90"
 
     sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->remote_disconnected:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
@@ -575,7 +575,7 @@
 
     return-void
 
-    .line 110
+    .line 115
     :cond_1
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->manager()Ljava/lang/Object;
 
@@ -599,7 +599,7 @@
 
     move-result-object v0
 
-    .line 111
+    .line 116
     if-eqz v0, :cond_5
 
     const-string v4, "com.hozonauto.netahome.dockcard.media.CardMediaInfo"
@@ -618,9 +618,9 @@
 
     if-nez v4, :cond_2
 
-    goto/16 :goto_0
+    goto/16 :goto_2
 
-    .line 114
+    .line 119
     :cond_2
     const-string v4, "getDuration"
 
@@ -640,7 +640,7 @@
 
     int-to-long v4, v4
 
-    .line 115
+    .line 120
     const-string v6, "getProgress"
 
     new-array v7, v3, [Ljava/lang/Object;
@@ -659,7 +659,7 @@
 
     int-to-long v6, v6
 
-    .line 116
+    .line 121
     const-string v8, "isPlaying"
 
     new-array v9, v3, [Ljava/lang/Object;
@@ -672,7 +672,7 @@
 
     move-result v10
 
-    .line 117
+    .line 122
     const-string v8, "getTitle"
 
     new-array v9, v3, [Ljava/lang/Object;
@@ -685,22 +685,20 @@
 
     move-result-object v8
 
-    .line 118
+    .line 123
     const-string v9, "getArtist"
 
     new-array v11, v3, [Ljava/lang/Object;
 
     invoke-static {v0, v9, v11}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->invoke(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v0
+    move-result-object v9
 
-    invoke-static {v0}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->text(Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v9}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->text(Ljava/lang/Object;)Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object v9
 
-    .line 119
-    iget-object v9, v1, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->observer:Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Observer;
-
+    .line 124
     move-wide/from16 v17, v4
 
     new-instance v5, Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Snapshot;
@@ -715,12 +713,19 @@
 
     if-lez v4, :cond_3
 
-    const/4 v3, 0x1
+    const/4 v4, 0x1
+
+    move v14, v4
+
+    goto :goto_0
 
     :cond_3
     move v14, v3
 
-    move-object v3, v9
+    :goto_0
+    move-object v7, v8
+
+    move-object v8, v9
 
     const/4 v9, 0x1
 
@@ -730,19 +735,54 @@
 
     const/4 v13, 0x1
 
-    move-object v7, v8
-
-    move-object v8, v0
-
     invoke-direct/range {v5 .. v18}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Snapshot;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZZZZJJ)V
 
-    move-object v0, v5
+    move-object v6, v5
 
     move-wide v4, v15
 
-    invoke-interface {v3, v0}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Observer;->changed(Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Snapshot;)V
+    .line 127
+    iget v9, v1, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->source:I
 
-    .line 122
+    iput v9, v6, Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Snapshot;->oemSource:I
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 128
+    :try_start_1
+    const-string v9, "getAlbum"
+
+    new-array v3, v3, [Ljava/lang/Object;
+
+    invoke-static {v0, v9, v3}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->invoke(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->text(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, v6, Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Snapshot;->album:Ljava/lang/String;
+    :try_end_1
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    goto :goto_1
+
+    .line 129
+    :catch_0
+    move-exception v0
+
+    :goto_1
+    nop
+
+    .line 130
+    :try_start_2
+    iget-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->observer:Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Observer;
+
+    invoke-interface {v0, v6}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Observer;->changed(Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Snapshot;)V
+
+    .line 131
     iget v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->pendingAction:I
 
     if-eq v0, v2, :cond_4
@@ -771,13 +811,13 @@
 
     invoke-direct {v1, v4, v5, v10, v0}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->observe(JZLjava/lang/String;)V
 
-    .line 125
+    .line 134
     :cond_4
-    goto :goto_1
+    goto :goto_3
 
-    .line 112
+    .line 117
     :cond_5
-    :goto_0
+    :goto_2
     iget-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->observer:Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Observer;
 
     const-string v2, "\u539f\u5382\u97f3\u6e90\u6682\u65e0\u5a92\u4f53\u4fe1\u606f"
@@ -787,49 +827,49 @@
     move-result-object v2
 
     invoke-interface {v0, v2}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Observer;->changed(Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Snapshot;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
     return-void
 
-    .line 123
+    .line 132
     :catchall_0
     move-exception v0
 
-    .line 124
+    .line 133
     const-string v0, "\u539f\u5382\u5a92\u4f53\u72b6\u6001\u8bfb\u53d6\u5931\u8d25"
 
     sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->remote_exception:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
     invoke-direct {v1, v0, v2}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->fail(Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;)V
 
-    .line 126
-    :goto_1
+    .line 135
+    :goto_3
     return-void
 
-    .line 105
+    .line 110
     :cond_6
-    :goto_2
+    :goto_4
     return-void
 .end method
 
 .method private static text(Ljava/lang/Object;)Ljava/lang/String;
     .locals 2
 
-    .line 99
+    .line 104
     if-nez p0, :cond_0
 
     const-string p0, ""
 
     return-object p0
 
-    .line 100
+    .line 105
     :cond_0
     invoke-static {p0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 101
+    .line 106
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -853,7 +893,7 @@
 .method public command(IJ)V
     .locals 7
 
-    .line 129
+    .line 142
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->framework:Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;
 
     if-eqz v0, :cond_0
@@ -864,7 +904,7 @@
 
     return-void
 
-    .line 130
+    .line 143
     :cond_0
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->selected:Ljava/lang/String;
 
@@ -876,7 +916,7 @@
 
     goto/16 :goto_7
 
-    .line 131
+    .line 144
     :cond_1
     iget v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->pendingAction:I
 
@@ -884,7 +924,7 @@
 
     if-eq v0, v1, :cond_2
 
-    .line 132
+    .line 145
     sget-object p2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->remote_result:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object p3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->skipped:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -895,7 +935,7 @@
 
     return-void
 
-    .line 134
+    .line 147
     :cond_2
     iget-wide v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->operation:J
 
@@ -905,7 +945,7 @@
 
     iput-wide v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->operation:J
 
-    .line 136
+    .line 149
     :try_start_0
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->manager()Ljava/lang/Object;
 
@@ -929,7 +969,7 @@
 
     move-result-object v0
 
-    .line 137
+    .line 150
     const/4 v1, 0x1
 
     const/4 v2, 0x0
@@ -957,7 +997,7 @@
     :cond_3
     move v3, v2
 
-    .line 138
+    .line 151
     :goto_0
     if-nez v3, :cond_4
 
@@ -971,7 +1011,7 @@
     :goto_1
     iput-boolean v4, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->requestedPlaying:Z
 
-    .line 139
+    .line 152
     if-nez v0, :cond_5
 
     const-string v4, ""
@@ -1028,7 +1068,7 @@
     :goto_2
     iput-object v4, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->previousTrack:Ljava/lang/String;
 
-    .line 140
+    .line 153
     const-string v4, "com.hozonauto.netahome.dockcard.media.MediaStatusManager"
 
     const-string v5, "getInstance"
@@ -1039,7 +1079,7 @@
 
     move-result-object v4
 
-    .line 141
+    .line 154
     if-nez p1, :cond_7
 
     if-eqz v3, :cond_6
@@ -1068,7 +1108,7 @@
 
     goto :goto_5
 
-    .line 142
+    .line 155
     :cond_7
     if-ne p1, v1, :cond_8
 
@@ -1090,7 +1130,7 @@
 
     goto :goto_5
 
-    .line 143
+    .line 156
     :cond_8
     const/4 v1, 0x2
 
@@ -1114,20 +1154,20 @@
 
     goto :goto_5
 
-    .line 144
+    .line 157
     :cond_9
     const/4 v1, 0x3
 
     if-ne p1, v1, :cond_b
 
-    .line 145
+    .line 158
     if-nez v0, :cond_a
 
     move-wide v0, p2
 
     goto :goto_4
 
-    .line 146
+    .line 159
     :cond_a
     const-string v1, "getDuration"
 
@@ -1151,7 +1191,7 @@
 
     int-to-long v0, v0
 
-    .line 145
+    .line 158
     :goto_4
     invoke-static {p2, p3, v0, v1}, Ljava/lang/Math;->min(JJ)J
 
@@ -1163,10 +1203,10 @@
 
     move-result-wide p2
 
-    .line 147
+    .line 160
     iput-wide p2, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->requestedPosition:J
 
-    .line 148
+    .line 161
     const-string v0, "controlMediaPosition"
 
     sget-object v1, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
@@ -1191,14 +1231,14 @@
 
     invoke-static {v4, v0, p2}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->invoke(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 149
+    .line 162
     nop
 
-    .line 150
+    .line 163
     :goto_5
     iput p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->pendingAction:I
 
-    .line 151
+    .line 164
     sget-object p2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->remote_request:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object p3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->requested:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -1207,17 +1247,17 @@
 
     invoke-direct {p0, p2, p3, v0, p1}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->log(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;I)V
 
-    .line 152
+    .line 165
     iget-wide p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->generation:J
 
-    .line 153
+    .line 166
     new-instance p3, Lcom/hozonauto/multiwindow/fresh/MusicPlayback$2;
 
     invoke-direct {p3, p0, p1, p2}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback$2;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicPlayback;J)V
 
     iput-object p3, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->observationTimeout:Ljava/lang/Runnable;
 
-    .line 161
+    .line 174
     iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->main:Landroid/os/Handler;
 
     iget-object p2, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->observationTimeout:Ljava/lang/Runnable;
@@ -1226,34 +1266,34 @@
 
     invoke-virtual {p1, p2, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 162
+    .line 175
     invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->publish()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 165
+    .line 178
     goto :goto_6
 
-    .line 149
+    .line 162
     :cond_b
     return-void
 
-    .line 163
+    .line 176
     :catchall_0
     move-exception p1
 
-    .line 164
+    .line 177
     const-string p1, "\u539f\u5382\u5a92\u4f53\u63a7\u5236\u5931\u8d25"
 
     sget-object p2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->remote_exception:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
     invoke-direct {p0, p1, p2}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->fail(Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;)V
 
-    .line 166
+    .line 179
     :goto_6
     return-void
 
-    .line 130
+    .line 143
     :cond_c
     :goto_7
     return-void
@@ -1262,12 +1302,12 @@
 .method public connect(Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)V
     .locals 11
 
-    .line 61
+    .line 66
     const-string v0, "getCurrentMode"
 
     invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->release()V
 
-    .line 62
+    .line 67
     iget-wide v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->generation:J
 
     const-wide/16 v3, 0x1
@@ -1276,14 +1316,14 @@
 
     iput-wide v9, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->generation:J
 
-    .line 63
+    .line 68
     invoke-virtual {p1}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->key()Ljava/lang/String;
 
     move-result-object v1
 
     iput-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->selected:Ljava/lang/String;
 
-    .line 64
+    .line 69
     iget-object v1, p1, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->origin:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
     sget-object v2, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->legacy:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
@@ -1298,7 +1338,7 @@
 
     goto/16 :goto_2
 
-    .line 70
+    .line 75
     :cond_0
     :try_start_0
     iget-object v1, p1, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->origin:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
@@ -1315,7 +1355,7 @@
 
     goto/16 :goto_0
 
-    .line 74
+    .line 79
     :cond_1
     invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery;->source(Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)I
 
@@ -1323,12 +1363,12 @@
 
     iput p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->source:I
 
-    .line 75
+    .line 80
     iget p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->source:I
 
     if-gez p1, :cond_2
 
-    .line 76
+    .line 81
     const-string p1, "\u539f\u5382\u97f3\u6e90\u6a21\u5f0f\u4e0d\u53ef\u8bfb"
 
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->remote_not_ready:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
@@ -1337,13 +1377,13 @@
 
     return-void
 
-    .line 78
+    .line 83
     :cond_2
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->manager()Ljava/lang/Object;
 
     move-result-object p1
 
-    .line 79
+    .line 84
     const/4 v1, 0x0
 
     new-array v2, v1, [Ljava/lang/Object;
@@ -1358,7 +1398,7 @@
 
     move-result v2
 
-    .line 80
+    .line 85
     iget-object v4, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->observer:Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Observer;
 
     const-string v5, "\u6b63\u5728\u5207\u6362\u539f\u5382\u5df2\u767b\u8bb0\u97f3\u6e90"
@@ -1369,7 +1409,7 @@
 
     invoke-interface {v4, v5}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Observer;->changed(Lcom/hozonauto/multiwindow/fresh/MusicPlayback$Snapshot;)V
 
-    .line 81
+    .line 86
     sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->remote_request:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v5, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->requested:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -1380,7 +1420,7 @@
 
     invoke-direct {p0, v4, v5, v6, v7}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->log(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;I)V
 
-    .line 82
+    .line 87
     const-string v4, "setCurrentMode"
 
     sget-object v5, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
@@ -1405,7 +1445,7 @@
 
     invoke-static {p1, v4, v5}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->invoke(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 83
+    .line 88
     iget v4, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->source:I
 
     if-eq v2, v4, :cond_3
@@ -1432,7 +1472,7 @@
 
     invoke-static {p1, v4, v2}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->invoke(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 84
+    .line 89
     :cond_3
     new-array v1, v1, [Ljava/lang/Object;
 
@@ -1448,7 +1488,7 @@
 
     if-eq p1, v0, :cond_4
 
-    .line 85
+    .line 90
     const-string p1, "\u97f3\u6e90\u5207\u6362\u5c1a\u672a\u786e\u8ba4"
 
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->submitted_unobserved:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
@@ -1457,7 +1497,7 @@
 
     return-void
 
-    .line 87
+    .line 92
     :cond_4
     sget-object p1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->remote_result:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
@@ -1469,15 +1509,15 @@
 
     invoke-direct {p0, p1, v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->log(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;I)V
 
-    .line 88
+    .line 93
     iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->tick:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 91
+    .line 96
     goto :goto_1
 
-    .line 72
+    .line 77
     :cond_5
     :goto_0
     const-string p1, "\u539f\u5382\u97f3\u6e90\u4e0d\u53ef\u7528"
@@ -1490,11 +1530,11 @@
 
     return-void
 
-    .line 89
+    .line 94
     :catchall_0
     move-exception v0
 
-    .line 90
+    .line 95
     iget-wide v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->generation:J
 
     cmp-long p1, v9, v0
@@ -1507,12 +1547,12 @@
 
     invoke-direct {p0, p1, v0}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->fail(Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;)V
 
-    .line 92
+    .line 97
     :cond_6
     :goto_1
     return-void
 
-    .line 65
+    .line 70
     :cond_7
     :goto_2
     new-instance v5, Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;
@@ -1527,19 +1567,36 @@
 
     iput-object v5, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->framework:Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;
 
-    .line 66
+    .line 71
     iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->framework:Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;
 
     invoke-virtual {p1}, Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;->connect()V
 
-    .line 67
+    .line 72
+    return-void
+.end method
+
+.method extra(Lcom/hozonauto/multiwindow/fresh/MusicActions;Lcom/hozonauto/multiwindow/fresh/MusicActions$Choice;)V
+    .locals 1
+
+    .line 138
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->framework:Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->framework:Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;
+
+    invoke-virtual {v0, p1, p2}, Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;->extra(Lcom/hozonauto/multiwindow/fresh/MusicActions;Lcom/hozonauto/multiwindow/fresh/MusicActions$Choice;)V
+
+    .line 139
+    :cond_0
     return-void
 .end method
 
 .method public release()V
     .locals 6
 
-    .line 188
+    .line 201
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->framework:Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;
 
     const/4 v1, 0x0
@@ -1552,7 +1609,7 @@
 
     iput-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->framework:Lcom/hozonauto/multiwindow/fresh/MusicFrameworkSession;
 
-    .line 189
+    .line 202
     :cond_0
     iget-wide v2, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->generation:J
 
@@ -1562,14 +1619,14 @@
 
     iput-wide v2, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->generation:J
 
-    .line 190
+    .line 203
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->main:Landroid/os/Handler;
 
     iget-object v2, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->tick:Ljava/lang/Runnable;
 
     invoke-virtual {v0, v2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 191
+    .line 204
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->observationTimeout:Ljava/lang/Runnable;
 
     if-eqz v0, :cond_1
@@ -1580,7 +1637,7 @@
 
     invoke-virtual {v0, v2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 192
+    .line 205
     :cond_1
     iput-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->observationTimeout:Ljava/lang/Runnable;
 
@@ -1592,14 +1649,14 @@
 
     iput v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->source:I
 
-    .line 193
+    .line 206
     return-void
 .end method
 
 .method public selected(Ljava/lang/String;)Z
     .locals 1
 
-    .line 58
+    .line 63
     if-eqz p1, :cond_0
 
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->selected:Ljava/lang/String;

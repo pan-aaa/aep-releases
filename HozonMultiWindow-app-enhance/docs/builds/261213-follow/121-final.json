@@ -1,0 +1,155 @@
+{
+  "status": "passed",
+  "version": "121",
+  "buildId": "multiwindow-full-stock30814-20261213-music-follow-121-r1",
+  "buildTime": "2026-12-13 11:06:04",
+  "actualProducerNativeExitCode": 0,
+  "finalClassCount": 11855,
+  "changedClasses": [
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$1;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$3;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Descriptor;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Scan;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;",
+      "partition": "smali_classes3",
+      "canonicalEqual": true
+    }
+  ],
+  "allOwnersAndPartitionsMatch": true,
+  "archiveChanges": [
+    "assets/lyrics-build.json"
+  ],
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261213-music-follow-121-r1.apk",
+      "bytes": 188925434,
+      "sha256": "e7f6c3333e4531955615bc5044477d66f49737fb193ae55a3c0fe6b7a97b7c3c"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261213-music-follow-121-r1.json",
+      "bytes": 2382281,
+      "sha256": "20e7ed0b60462c59e53cb748ad369758267e16d687e633604ff1cbb68c72ff20"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.2.1-一-2026-1213-1106.aep",
+      "bytes": 188932586,
+      "sha256": "5aa103f40f78feff5e0441d1eb5286a94832febb24ff14b708e8c219a2186911"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261213-music-follow-121-r1.aep.json",
+      "bytes": 1249,
+      "sha256": "f3f08cb04f4e864fdfaf1a40910d2d1626dccd7f7a9ef78e5ffb6180f604ffb0"
+    }
+  ],
+  "createPayloadVerified": true,
+  "createApkSignatureVerified": true,
+  "envelopeVerified": false,
+  "independentAepStructure": {
+    "file": "多窗口桌面-哪吒 L（EP32）-V1.2.1-一-2026-1213-1106.aep",
+    "sha256": "5aa103f40f78feff5e0441d1eb5286a94832febb24ff14b708e8c219a2186911",
+    "filesize": 188932586,
+    "headerSha256": "d42bde5b9e2ae58fa9b5d520020b1fa96fefe2e8e299b68f9ae709fe1b3d748e",
+    "formatVersion": 2,
+    "apkSha256": "e7f6c3333e4531955615bc5044477d66f49737fb193ae55a3c0fe6b7a97b7c3c",
+    "apkSize": 188925434,
+    "headerVerified": true,
+    "loaderSchemaVerified": true,
+    "payloadVerified": false,
+    "envelopeVerified": false,
+    "apkSignatureVerified": false,
+    "releaseId": "multiwindow-full-stock30814-20261213-music-follow-121-r1",
+    "keyId": "aep2-platform-1",
+    "recipientKeyId": "aep2-platform-1",
+    "authorKeyFingerprint": "8c553b9f000d535826d398c326dc26ca2b9488ae90a0d0d28d01ce608381efe2",
+    "enhancementId": "com.hozonauto.multiwindow",
+    "activationMode": "vin",
+    "hostMinVersionCode": 228,
+    "verificationScope": "structure-signature-only"
+  },
+  "aepStructureNativeExitCode": 0,
+  "sharedLoggerAndEnvironmentHostBound": true,
+  "byteLockAcquireRelease": true,
+  "reusedFinalDexExtraction": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-music-follow-121-261213\\temp\\aep-final-apk-40sqlkk0",
+  "baselineFinal": {
+    "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\final-verification.json",
+    "bytes": 6868,
+    "sha256": "7725f4863578f27d8960049f3b4c31c8ea97f8232585540c9436056155d8f040"
+  },
+  "establishedVerifierAlgorithms": {
+    "path": "E:\\muwindown\\.work\\l-joint-lyrics-20261212-r1\\verify_final.py",
+    "bytes": 12074,
+    "sha256": "2fbdd9622b0f281bef2f8805512ccaa38921c5877308b4f8c1b80e5241059153"
+  },
+  "verifier": {
+    "path": "E:\\muwindown\\.work\\build\\music-follow\\261213-r1\\verify-final.py",
+    "bytes": 1127,
+    "sha256": "f38b343e7157468a488001d8ee4466a1d9ae703c662119f3e58a4987247acfa5"
+  },
+  "deviceTested": false,
+  "installed": false,
+  "published": false,
+  "unitTests": false,
+  "boundary": "Final signed APK and AEP offline verification only; no vehicle functionality or new light-renderer claim"
+}

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哪吒桌面 · 诊断导出交互原型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f5;color:#152b3a;font:15px/1.55 system-ui,'Microsoft YaHei',sans-serif}main{width:min(1100px,95%);margin:24px auto}h1,h2,h3,p{margin:0}h1,h2{font-size:24px}h3{font-size:17px}.note,small{color:#526b7a;font-size:14px}.head,.line,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}button,select{font:inherit;cursor:pointer;min-height:44px;padding:9px 16px;border:1px solid #cedae0;border-radius:11px;background:white;color:inherit}button:hover,select:hover{border-color:#168477}button:focus-visible,select:focus-visible{outline:3px solid #ffa649}button:disabled{opacity:.48;cursor:default}button[aria-pressed=true]{color:#07665c;border-color:#138475;background:#e3f5f1;font-weight:650}.primary{background:#00796f;color:white;font-weight:650;border-color:#00796f;min-width:144px}.primary:hover{background:#006157}.stage{display:grid;grid-template-columns:minmax(0,1fr) 307px;gap:18px;margin-top:18px}.screen{background:#182b37;color:#eff5fa;padding:16px 22px 22px;border-radius:23px;min-width:0}.screen>header{color:#b7cbd7;font-size:14px;margin-bottom:14px}.screen>header button{font-size:14px;background:none;border:none;color:white;padding:0;min-height:32px}.panel,aside{background:white;color:#162e3e;border-radius:18px;padding:22px 25px;min-width:0}.panel{min-height:490px;display:flex;flex-direction:column;gap:16px}aside{padding:20px;display:flex;flex-direction:column;gap:14px;border:1px solid #dce6ea}section>strong{display:block;margin-bottom:6px}.row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.row button{padding:8px 4px}.sub{background:#f1f6f8;border-radius:13px;padding:14px}.sub small{display:block;margin-top:4px}.pill{color:#087a6f;font-size:13px;background:#e5f5f2;border-radius:14px;padding:4px 10px}.toggle{width:56px;min-height:32px;padding:3px;background:#adbdc8;border:0;border-radius:20px}.toggle:before{content:'';display:block;background:white;width:26px;height:26px;border-radius:100%}.toggle[aria-checked=true]{background:#00796f}.toggle[aria-checked=true]:before{margin-left:auto}footer{margin-top:auto;padding-top:14px;border-top:1px solid #e0e8ed}.actions button{flex:1;padding:8px 5px;font-size:14px}aside select{width:100%}aside .row button{font-size:14px}.guide{border-top:1px solid #dce6ea;padding-top:12px;display:grid;gap:10px}.guide button{font-size:14px}.big{margin:auto 0;text-align:center;display:grid;gap:14px}.icon{display:grid;place-items:center;background:#e3f5f1;color:#00796f;border-radius:50%;width:64px;height:64px;font-size:35px;margin:auto}.warning{background:#fff2df;color:#915212}.path{overflow-wrap:anywhere;font:15px/1.65 monospace;background:#f2f6f8;border-radius:10px;padding:12px;text-align:left}.link{border:none;color:#00796f;background:none;padding:5px;min-height:34px}.line>div{flex:1}.status{border-left:3px solid #11877c;margin-top:auto;padding:4px 0 4px 12px;font-size:14px}.footnote{margin-top:12px;font-size:13px;color:#536e7f}progress{width:100%;accent-color:#00796f}details{font-size:14px;text-align:left}summary{cursor:pointer;color:#00796f}ul{margin:6px 0;padding-left:20px}
+@media(max-width:880px){.stage{grid-template-columns:1fr}main{max-width:760px}.panel{min-height:0}aside{gap:12px}}
+@media(max-width:580px){main{margin:12px auto}.screen{padding:12px}.screen>header{margin-bottom:7px}.panel{padding:16px;gap:13px}h1,h2{font-size:21px}.row.scope{grid-template-columns:1fr 1fr;grid-auto-flow:row}.row button{font-size:14px;padding:8px 2px}footer .primary{min-width:118px}footer .note{width:100%}.sub{padding:11px}.line>div{min-width:150px}.head{gap:5px}.stage{margin-top:12px}}
+</style>
+<main>
+ <div class="head"><h1>桌面诊断导出 <span class="pill">交互原型</span></h1><span class="note">示例数据 · 不读取车机，不写入文件</span></div>
+ <p class="note">车主能否直接找到诊断包？导出时拔掉 U 盘，如何保留选择并改存本机？</p>
+ <div class="stage">
+  <div class="screen"><header class="line"><button data-act="settings">SR 第二页　›　第五项「设置」</button><span id="car"></span></header><div id="panel" class="panel"></div></div>
+  <aside><div class="line"><h3>原型控制台</h3><button data-act="reset" class="link">重置</button></div>
+   <label>模拟车型<select id="model"><option>哪吒 L · V1.2.1</option><option selected>哪吒 L · V1.3.1</option><option>哪吒 S 猎装 · V1.0.0</option></select></label>
+   <div id="sim"></div>
+   <div class="guide"><strong>场景走查</strong><div id="scenes" class="row"></div><p id="intro" class="note"></p><button id="next" class="primary" data-act="next"></button></div>
+   <div class="status" id="status" aria-live="polite"></div>
+  </aside>
+ </div>
+ <p class="footnote">深色区域模拟车机。控制台用于切换车型和模拟故障，正式车机面板不显示。请驻车操作。</p>
+</main>
+<script>
+const scopes=['全部功能','SR 辅助驾驶','红绿灯与读秒','音乐与歌词'];
+const periods=['最近 30 分钟','最近 2 小时','全部保留记录'];
+const locations=['本机下载目录','U 盘'];
+const stages={settings:'SR 设置',edit:'选择导出内容',writing:'正在写入',checking:'校验 ZIP',done:'已校验',failed:'导出失败',folder:'查看保存目录'};
+const initial=()=>({page:'edit',scope:0,period:0,target:0,usb:false,until:0,clock:0,fault:false,message:'默认导出全部功能最近 30 分钟的记录。'});
+const rootPath=target=>target?'U 盘 / 哪吒桌面诊断 /':'本机 / Download / 哪吒桌面诊断 /';
+const estimate=state=>([1.2,0.5,0.2,0.4][state.scope]*[1,3.6,8][state.period]).toFixed(1)+' MB';
+function change(state,action,time,model){
+ const next={...state};
+ const [name,value]=action.split('-');
+ const busy=['writing','checking'].includes(state.page);
+ if(name==='reset')return initial();
+ if(name==='usb'){
+  next.usb=!state.usb;
+  next.message=next.usb?'检测到可写 U 盘。':'U 盘已移除。';
+  if(!next.usb&&state.target&&busy)return {...next,page:'failed',failure:'导出时 U 盘被移除，诊断包未完成校验。'};
+  if(!next.usb&&state.target&&state.page==='edit')next.message='U 盘已移除，请重新插入或选择本机。';
+ }
+ if(name==='fault'){next.fault=!state.fault;next.message=next.fault?'下一次校验将模拟失败。':'已恢复正常校验。'}
+ if(name==='depth'){
+  next.until=state.until?0:time+state.clock+1800000;
+  next.message=next.until?'从现在起记录更多细节，30 分钟后自动关闭。':'已停止深度诊断，基础诊断继续。';
+ }
+ if(name==='advance')next.clock+=1800000;
+ if(next.until&&time+next.clock>=next.until){next.until=0;next.message='深度诊断已到期，基础诊断继续。'}
+ if(name==='settings'&&!busy)return {...next,page:'settings',message:'可从设置底部进入导出面板。'};
+ if(name==='edit'||name==='cancel')return {...next,page:'edit',message:name==='cancel'?'导出已取消，原始记录仍保留。':'请选择保存位置。'};
+ if(['scope','period','target'].includes(name)&&state.page==='edit'){
+  if(name==='target'&&value==='1'&&!state.usb)return state;
+  next[name]=Number(value);next.message='已更新导出选项。';
+ }
+ if(name==='local')return {...next,page:'edit',target:0,message:'已改为本机保存，范围和时间保持不变。'};
+ if(name==='start'&&['edit','failed'].includes(state.page)){
+  if(state.target&&!state.usb)return {...next,page:'failed',failure:'找不到 U 盘，请重新插入或改存本机。'};
+  const stamp=new Date(time+state.clock);
+  const parts=[stamp.getFullYear(),stamp.getMonth()+1,stamp.getDate(),stamp.getHours(),stamp.getMinutes(),stamp.getSeconds()].map(part=>String(part).padStart(2,'0'));
+  next.file=['L-121','L-131','S-100'][model]+'-'+parts.slice(0,3).join('')+'-'+parts.slice(3).join('')+'.zip';
+  next.page='writing';next.message='正在打包并写入'+locations[state.target]+'。';
+ }
+ if(name==='check'&&state.page==='writing'){next.page='checking';next.message='正在回读 ZIP 和核对文件清单。'}
+ if(name==='finish'&&state.page==='checking'){
+  next.page=state.fault?'failed':'done';next.fault=false;
+  next.message=state.fault?'ZIP 校验失败，请重新导出。':'已回读并校验诊断包。';
+  next.failure=state.fault?next.message:'';
+ }
+ if(name==='folder'&&state.page==='done')next.page='folder';
+ if(name==='back'&&state.page==='folder')next.page='done';
+ return next;
+}
+</script>
+<script>
+const byId=id=>document.getElementById(id);
+const guides=[
+ ['本机','用默认选项导出，在完成页核对位置和文件名。',[['start','开始导出'],['folder','打开目录']]],
+ ['拔盘','拔盘后保留所选范围。手动选择本机后再导出。',[['scope-2','只选红绿灯'],['usb','插入 U 盘'],['target-1','选择 U 盘'],['start','开始写入'],['usb','写入中拔盘'],['local','改存本机'],['start','再次导出']]],
+ ['深度','开启后模拟经过 30 分钟，观察基础诊断继续运行。',[['depth','开启深度诊断'],['advance','快进 30 分钟']]],
+ ['校验','文件写完但校验失败时，应当可以重试。',[['fault','模拟一次校验失败'],['start','开始导出'],['start','重新导出']]]
+];
+let state=initial(),scene=0,step=0,timer;
+const button=(action,text,style='',disabled=false)=>`<button data-act="${action}" class="${style}" ${disabled?'disabled':''}>${text}</button>`;
+function options(field,items,selected){
+ return `<div class="row ${field}">`+items.map((text,index)=>`<button data-act="${field}-${index}" aria-pressed="${selected===index}" ${field==='target'&&index===1&&!state.usb?'disabled':''}>${text}</button>`).join('')+'</div>';
+}
+function clock(){
+ if(!state.until)return '关闭';
+ const remaining=Math.max(0,Math.ceil((state.until-Date.now()-state.clock)/1000));
+ return Math.floor(remaining/60)+' 分 '+String(remaining%60).padStart(2,'0')+' 秒';
+}
+function panel(){
+ const {page,scope,period,target,usb,until}=state;
+ const missing=target===1&&!usb;
+ const back=button('settings','返回设置');
+ const path=`<div class="path">${rootPath(target)}<br><strong>${state.file}</strong></div>`;
+ const labels=`${scopes[scope]} · ${periods[period]}`;
+ const subhead=`<div class="line"><h2>导出诊断</h2><span class="pill">基础诊断已开启</span></div>`;
+ if(page==='settings')return `<h2>SR 设置</h2><div class="sub">红绿灯来源　地图优先<br>显示读秒　　开启<br>环境采集　　${byId('model').selectedIndex===2?'开启':'关闭'}<small>原有设置仅作示意，导出不会改变这些选项。</small></div><h3>功能诊断</h3><p>保存近期运行记录，便于定位异常。遇到偶发问题，可先打开深度诊断再复现。</p><footer><span>深度诊断　${until?'已开启':'关闭'}</span>${button('edit','导出诊断','primary')}</footer>`;
+ if(page==='edit')return `${subhead}
+  <section><strong>诊断范围</strong>${options('scope',scopes,scope)}</section>
+  <section><strong>记录时段</strong>${options('period',periods,period)}</section>
+  <section><strong>保存位置</strong>${options('target',locations,target)}<small>${missing?'U 盘已移除，请重新插入或选择本机。':rootPath(target)+(!usb?'　插入可写 U 盘后可选。':'')}</small></section>
+  <div class="line sub"><div><strong>深度诊断</strong>　<span data-clock>${clock()}</span><small>${until?'正在记录更多细节，到期自动关闭。':'需要复现问题时手动开启，持续 30 分钟。'}不改变环境采集开关。</small></div><button class="toggle" data-act="depth" role="switch" aria-label="深度诊断" aria-checked="${!!until}"></button></div>
+  <footer><span class="note">预计 ${estimate(state)} · 1 个 ZIP 文件</span>${back}${button('start','开始导出','primary',missing)}</footer>`;
+ if(page==='writing'||page==='checking')return `${subhead}<div class="big"><h2>${page==='writing'?'正在写入'+locations[target]:'正在校验诊断包'}</h2><p>${labels}</p><progress value="${page==='writing'?40:85}" max="100"></progress><p class="note">${target?'请保持 U 盘连接。':'完成后可查看保存目录。'}</p></div><footer>${button('cancel','取消导出')}</footer>`;
+ if(page==='failed')return `<div class="big"><div class="icon warning">!</div><h2>导出未完成</h2><p>${state.failure}</p><p class="note">${labels}<br>已保留原始记录和导出选项。${target?(usb?'U 盘已连接，可重新导出。':'可重新插入 U 盘或改存本机。'):''}</p></div><footer>${button('edit','返回修改')}${target?button('local','改存本机','primary'):''}${button('start','重新导出',target?'':'primary',missing)}</footer>`;
+ if(page==='folder')return `<h2>保存目录</h2><small>文件管理器示意</small>${path}<p>${missing?'U 盘已移除，请重新插入。':labels+' · '+estimate(state)}</p><footer>${button('back','返回结果')}</footer>`;
+ const contents=scope===0?scopes.slice(1):[scopes[scope]];
+ return `<div class="big"><div class="icon">✓</div><h2>导出成功</h2><p>${labels} · ${estimate(state)}</p>${path}<p class="note">${missing?'U 盘已移除，重新插入后可查看。':'诊断包已校验，可通过文件管理器取出。'}</p><details><summary>查看诊断包内容</summary><ul><li>诊断摘要、版本信息和文件清单</li>${contents.map(text=>`<li>${text}记录</li>`).join('')}<li>异常和日志完整性统计</li></ul></details></div><footer>${button('settings','完成')}${button('folder','打开目录','primary',missing)}</footer>`;
+}
+function render(){
+ const model=byId('model');
+ const busy=['writing','checking'].includes(state.page);
+ model.disabled=busy;
+ byId('car').textContent=model.value;
+ byId('panel').innerHTML=panel();
+ document.querySelector('.screen header button').disabled=busy;
+ byId('sim').innerHTML=`<div class="actions">${button('usb',state.usb?'拔出 U 盘':'插入 U 盘')}${button('advance','快进 30 分钟','',!state.until)}</div><button style="width:100%;margin-top:8px" data-act="fault" aria-pressed="${state.fault}">${state.fault?'取消模拟失败':'模拟下一次校验失败'}</button>`;
+ byId('scenes').innerHTML=options('scene',guides.map(guide=>guide[0]),scene);
+ const guide=guides[scene];
+ byId('intro').textContent=guide[1];
+ const next=guide[2][step];
+ byId('next').textContent=step===0?'开始走查 · '+guide[0]:busy&&next?.[0]!=='usb'?'等待模拟导出完成':next?`${step+1}/${guide[2].length}　${next[1]}`:'重新走查';
+ byId('next').disabled=busy&&next?.[0]!=='usb';
+ byId('status').innerHTML=`<strong>${stages[state.page]}</strong><p>${state.message}</p><small>${scopes[state.scope]} · ${periods[state.period]}<br>${locations[state.target]} · U 盘${state.usb?'已连接':'未连接'}<br>深度诊断　<span data-clock>${clock()}</span></small>`;
+}
+function apply(action,guided=false){
+ if(action.startsWith('scene-')){scene=Number(action.split('-')[1]);action='reset'}
+ if(action==='next'){
+  const steps=guides[scene][2];
+  if(step>=steps.length)step=0;
+  if(step===0)state=initial();
+  action=steps[step++][0];guided=true;
+ }
+ if(!guided&&action!=='tick'&&!(state.page==='writing'&&scene===1&&step===4&&action==='fault'))step=0;
+ const previous=state.page;
+ state=change(state,action,Date.now(),byId('model').selectedIndex);
+ if(previous!==state.page||action==='reset'||action==='start'){
+  clearTimeout(timer);
+  if(state.page==='writing'&&!(guided&&scene===1&&guides[scene][2][step]?.[0]==='usb'))timer=setTimeout(()=>apply('check',true),1700);
+  if(state.page==='checking')timer=setTimeout(()=>apply('finish',true),900);
+ }
+ render();
+}
+document.addEventListener('click',event=>{const item=event.target.closest('button[data-act]');if(item&&!item.disabled)apply(item.dataset.act)});
+byId('model').onchange=()=>apply('reset');
+setInterval(()=>{
+ if(!state.until)return;
+ if(Date.now()+state.clock>=state.until)apply('tick');
+ else document.querySelectorAll('[data-clock]').forEach(node=>node.textContent=clock());
+},1000);
+render();
+</script>
+</html>

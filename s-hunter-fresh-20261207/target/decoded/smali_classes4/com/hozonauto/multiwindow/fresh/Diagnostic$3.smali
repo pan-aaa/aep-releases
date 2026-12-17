@@ -30,7 +30,7 @@
 .method constructor <init>()V
     .locals 0
 
-    .line 343
+    .line 428
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,7 +41,7 @@
 .method public compare(Ljava/io/File;Ljava/io/File;)I
     .locals 2
 
-    .line 344
+    .line 429
     invoke-virtual {p2}, Ljava/io/File;->lastModified()J
 
     move-result-wide v0
@@ -60,7 +60,7 @@
 .method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .locals 0
 
-    .line 343
+    .line 428
     check-cast p1, Ljava/io/File;
 
     check-cast p2, Ljava/io/File;
