@@ -86,8 +86,10 @@ public final class OfflineMusicDiagnostics {
     private static final AtomicLong LYRIC_SEQ=new AtomicLong(), LYRIC_DROP=new AtomicLong(),
             LYRIC_API_ACCEPTED=new AtomicLong(), LYRIC_API_REJECTED=new AtomicLong();
     private static long lyricReportedDrop;
-    private static final String[] LYRIC_PROVIDERS={"route","netease","lrclib","soda","qq","kugou","kuwo","session"};
-    private static final String[] LYRIC_PHASES={"start","terminal","candidates","http","cooldown","retry","cache","metadata","delivery","display","sink"};
+    static final int BT_TITLE = 8;
+    private static final String[] LYRIC_PROVIDERS={"route","netease","lrclib","soda","qq","kugou","kuwo","session","bt_title","kugou_mobile"};
+    private static final String[] LYRIC_PHASES={"start","terminal","candidates","http","cooldown","retry","cache","metadata","delivery","display","sink",
+            "direct_id","search","detail","score","version_reject","main_terminal","fallback_start","reuse","native","timed_gate","fallback_terminal"};
     /** The retained music packages predate two logger methods. Keep their host class intact. */
     private static final class LyricSink {
         static final java.lang.reflect.Method WRITE=method("ssSystemLog",int.class,String.class,String.class,String.class,Throwable.class);

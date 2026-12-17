@@ -17,7 +17,7 @@ public final class Diagnostic {
     public static final String TAG = "SFeatureDiag";
     public static final String BUILD = "s-hunter-v1.0.0-test-261214-02";
     static final boolean TEST_BUILD = BUILD.contains("-test-");
-    public static final int MAX_BYTES = 768;
+    public static final int MAX_BYTES = 1536;
     public static final long WINDOW_MS = 1000;
     public static final int GLOBAL_BURST = 32;
     public static final int EVENT_BURST = 4;
@@ -36,7 +36,8 @@ public final class Diagnostic {
         indicator_clean, layout_measure, layout_commit, layout_draw, layout_visibility,
         ribbon_input, ribbon_lane, ribbon_endpoint, ribbon_points, ribbon_environment, ribbon_failure, ribbon_display,
         grid_refresh, grid_bind, grid_select, follow_gate, follow_session, follow_oem,
-        sr_sample, sr_option, lyric_search, lyric_render, lyric_end, lamp_input, lamp_submit, lamp_draw, lamp_setting
+        sr_sample, sr_option, lyric_search, lyric_render, lyric_end, lamp_input, lamp_submit, lamp_draw, lamp_setting,
+        sr_drive_frame, sr_drive_gear, diagnostic_mode
     }
     public enum Result { requested, queued, observed, saved, failed, skipped, unknown, unsupported }
     public enum Reason {
@@ -63,14 +64,30 @@ public final class Diagnostic {
     private static final long[] lampRequests = new long[24];
     private static int lampCount;
     private static int repeated, limited, oversized, outputFailed;
+    private static long repeatedTotal, limitedTotal, oversizedTotal, outputFailedTotal;
+    private static long fileDroppedTotal, fileFailedTotal, rotationsTotal, evictedTotal, fileQueuedTotal, fileWrittenTotal;
+    private static long geometryOmittedTotal, geometryClampedTotal;
     private static String previous;
     private static final int FILE_BYTES = 2097152, FILE_COUNT = 10;
     private static volatile long deepEnd;
+    private static long deepStartedWall, deepDeadlineWall;
 
-    static long remaining() { return Math.max(0, deepEnd - SystemClock.elapsedRealtime()); }
+    static synchronized long remaining() {
+        long left = deepEnd - SystemClock.elapsedRealtime();
+        if (deepEnd != 0 && left <= 0) { deepEnd = 0; mode("expired"); }
+        return Math.max(0, left);
+    }
+
+    private static void mode(String cause) {
+        write(envelope(Module.sr_naming, Feature.diagnostic, Event.diagnostic_mode, Result.observed, Reason.none)
+                + ",\"cause\":\"" + cause + "\",\"started_wall_ms\":" + deepStartedWall
+                + ",\"deadline_wall_ms\":" + deepDeadlineWall + ",\"remaining_ms\":" + remaining() + "}");
+    }
 
     static synchronized void detail(boolean enable) {
+        if (enable) { deepStartedWall = System.currentTimeMillis(); deepDeadlineWall = deepStartedWall + 1800000L; }
         deepEnd = enable ? SystemClock.elapsedRealtime() + 1800000L : 0;
+        mode(enable ? "user_start" : "user_stop");
         record(Module.sr_naming, Feature.diagnostic, Event.preference_write, Result.observed,
                 Reason.none, Source.none, -1, -1, -1, enable ? 1 : 0, 0);
     }
@@ -80,6 +97,10 @@ public final class Diagnostic {
     private static int fileDropped, fileFailed;
     private static long nextSweep;
     private static boolean started;
+    private static int exportReaders;
+    private static File activeFile;
+    private static final java.util.concurrent.locks.ReentrantLock RETENTION_LOCK = new java.util.concurrent.locks.ReentrantLock();
+    private static long criticalRejectedTotal;
     static { FILES.allowCoreThreadTimeOut(true); }
 
     /** Immediately after framework attach, before OEM common/delegate initialization. */
@@ -98,6 +119,7 @@ public final class Diagnostic {
                 started = true;
                 record(Module.sr_naming, Feature.diagnostic, Event.startup, Result.observed,
                         Reason.none, Source.none, -1, -1, -1, -1, 0);
+                mode("process_start_normal");
             }
         } catch (Throwable ignored) { /* Never affect the OEM lifecycle. */ }
     }
@@ -156,6 +178,16 @@ public final class Diagnostic {
         } catch (Throwable ignored) { /* Diagnostic isolation. */ }
     }
 
+    static synchronized void namingState(Event event, Result result, Reason reason,
+            int observed, int effective, int before, int after, int branch, long generation,
+            long operation, int[] values) {
+        try {
+            emit(Module.sr_naming, Feature.naming, event, result, reason,
+                    event == Event.branch_input ? Source.oem : Source.sr,
+                    observed, effective, before, after, 0, branch, generation, operation, values);
+        } catch (Throwable ignored) { }
+    }
+
     static synchronized void lamp(Event event, Result result, Reason reason, long operation, int... values) {
         try {
             emit(Module.sr_ribbon, Feature.ribbon, event, result, reason, Source.sr,
@@ -193,6 +225,16 @@ public final class Diagnostic {
     private static long sampledFrame = -1, nextFrameAt, nextErrorAt, nextDisplayAt;
     private static int lastPilot = -1, lastNnp = -1, lastDisplay = -1;
 
+    static synchronized void lyricTrace(int request, int stage, int... fields) {
+        try {
+            int[] values = new int[fields.length + 1];
+            values[0] = stage;
+            System.arraycopy(fields, 0, values, 1, fields.length);
+            emit(Module.lyrics, Feature.lyric_input, Event.lyric_search, Result.observed, Reason.none,
+                    Source.music, -1, -1, -1, -1, 0, -1, -1, request, values);
+        } catch (Throwable ignored) { }
+    }
+
     static synchronized void lyric(int request, int stage, int result, int detail) {
         try {
             Event event = stage == 19 ? Event.lyric_end : stage >= 20 && stage < 30 ? Event.lyric_render : stage >= 10 ? Event.lyric_search : Event.lyric_input;
@@ -211,8 +253,35 @@ public final class Diagnostic {
         } catch (RuntimeException ignored) { }
     }
 
+    static synchronized void gear(String state, int raw) {
+        try {
+            boolean known = "drive".equals(state) || "not_drive".equals(state);
+            write(envelope(Module.sr_ribbon, Feature.ribbon, Event.sr_drive_gear,
+                    known ? Result.observed : Result.failed, known ? Reason.none : "denied".equals(state)
+                            ? Reason.permission_denied : Reason.component_unavailable)
+                    + ",\"state\":\"" + state + "\",\"raw\":" + raw + "}");
+        } catch (Throwable ignored) { }
+    }
+
+    static synchronized void driveError(long frame) {
+        try {
+            write(envelope(Module.sr_ribbon, Feature.ribbon, Event.sr_drive_frame, Result.failed, Reason.partial_result)
+                    + ",\"operation\":" + frame + "}");
+        } catch (Throwable ignored) { }
+    }
+
+    static synchronized void drive(long frame, long windowId, boolean submitted, String data) {
+        if (windowId == 0 || windowId != DriveGear.window() || frame != sampledFrame) return;
+        final String line = envelope(Module.sr_ribbon, Feature.ribbon, Event.sr_drive_frame,
+                submitted ? Result.observed : Result.failed, submitted ? Reason.submitted_unobserved : Reason.partial_result)
+                + ",\"operation\":" + frame + ",\"drive\":" + data + "}";
+        if (line.length() > 32768) { oversized = increment(oversized); oversizedTotal++; driveError(frame); return; }
+        try { FILES.execute(new Runnable() { public void run() { append(line); } }); fileQueuedTotal++; }
+        catch (Throwable failure) { fileDropped = increment(fileDropped); fileDroppedTotal++; }
+    }
+
     static synchronized void environment(int[] values) {
-        if (!RibbonDisplay.enabled(RibbonDisplay.SAMPLE)) return;
+        if (!DriveObservation.active()) return;
         try {
             emit(Module.sr_ribbon, Feature.ribbon, Event.sr_sample, Result.observed,
                     values[3] < 0 ? Reason.ribbon_lane_input_unavailable : values[6] != 0 ? Reason.partial_result
@@ -238,7 +307,8 @@ public final class Diagnostic {
             if (ribbonFrame == Long.MAX_VALUE) ribbonFrame = 0;
             long frame = ++ribbonFrame;
             long now = SystemClock.elapsedRealtime();
-            if (RibbonDisplay.enabled(RibbonDisplay.SAMPLE) && now >= nextFrameAt) {
+            if (DriveGear.window() == 0) { sampledFrame = -1; return frame; }
+            if (now >= nextFrameAt) {
                 nextFrameAt = now + WINDOW_MS;
                 sampledFrame = frame;
             }
@@ -251,12 +321,14 @@ public final class Diagnostic {
     }
 
     public static synchronized boolean details(long frame) {
-        return frame == sampledFrame && RibbonDisplay.enabled(RibbonDisplay.SAMPLE);
+        return frame > 0 && frame == sampledFrame && DriveGear.window() != 0;
     }
 
     public static synchronized void ribbon(int stage, long frame, float[] samples) {
         try {
-            if (stage > 0 && stage < 5 && (frame != sampledFrame || !RibbonDisplay.enabled(RibbonDisplay.SAMPLE))) return;
+            DriveObservation.stage(stage, frame, samples);
+            if (DriveGear.window() == 0) return;
+            if (stage > 0 && stage < 5 && (!details(frame) || !DriveObservation.active())) return;
             if (stage == 5) {
                 long now = SystemClock.elapsedRealtime();
                 if (now < nextErrorAt) return;
@@ -334,17 +406,28 @@ public final class Diagnostic {
                 before, after, count, preferenceBranch, generation, operation, null);
     }
 
+    static synchronized void driveHealth(String data) {
+        try {
+            write(envelope(Module.sr_ribbon, Feature.diagnostic, Event.sr_drive_frame, Result.observed, Reason.none)
+                    + ",\"drive_health\":" + data + "}");
+        } catch (Throwable ignored) { }
+    }
+
     private static void emit(Module module, Feature feature, Event event, Result result, Reason reason,
             Source source, int observedBranch, int effectiveBranch, int before, int after, int count,
             int preferenceBranch, long generation, long operation, int[] values) {
         String geometry = "";
         if (values != null) {
+            int omitted = Math.max(0, values.length - 12), clamped = 0;
             StringBuilder fields = new StringBuilder(",\"geometry\":[");
             for (int index = 0; index < Math.min(values.length, 12); index++) {
                 if (index != 0) fields.append(',');
+                if (values[index] < -65535 || values[index] > 65535) clamped++;
                 fields.append(Math.max(-65535, Math.min(values[index], 65535)));
             }
-            geometry = fields.append(']').toString();
+            geometry = fields.append(']').append(",\"geometry_count\":").append(values.length)
+                    .append(",\"geometry_omitted\":").append(omitted).append(",\"geometry_clamped\":").append(clamped).toString();
+            geometryOmittedTotal += omitted; geometryClampedTotal += clamped;
         }
         long now = SystemClock.elapsedRealtime();
         if (now - window >= WINDOW_MS) {
@@ -357,12 +440,19 @@ public final class Diagnostic {
         }
         if (now - summaryAt >= SUMMARY_MS) {
             summaryAt = now;
-            if (repeated != 0 || limited != 0 || oversized != 0 || outputFailed != 0) {
+            {
+                int priorRepeated = repeated, priorLimited = limited, priorOversized = oversized, priorOutputFailed = outputFailed;
                 String body = envelope(Module.sr_naming, Feature.diagnostic, Event.drop_summary,
                         Result.observed, Reason.none) + ",\"repeated\":" + repeated
                         + ",\"limited\":" + limited + ",\"oversized\":" + oversized
-                        + ",\"output_failed\":" + outputFailed + "}";
-                if (write(body)) repeated = limited = oversized = outputFailed = 0;
+                        + ",\"output_failed\":" + outputFailed
+                        + ",\"scope\":\"process_totals_non_atomic\",\"repeated_total\":" + repeatedTotal
+                        + ",\"limited_total\":" + limitedTotal + ",\"oversized_total\":" + oversizedTotal
+                        + ",\"output_failed_total\":" + outputFailedTotal + ",\"file_dropped_total\":" + fileDroppedTotal
+                        + ",\"file_failed_total\":" + fileFailedTotal + ",\"rotations_total\":" + rotationsTotal
+                        + ",\"files_evicted_total\":" + evictedTotal + ",\"file_written_total\":" + fileWrittenTotal
+                        + ",\"geometry_omitted_total\":" + geometryOmittedTotal + ",\"geometry_clamped_total\":" + geometryClampedTotal + "}";
+                if (write(body)) { repeated -= priorRepeated; limited -= priorLimited; oversized -= priorOversized; outputFailed -= priorOutputFailed; }
             }
         }
         String identity = module + "/" + feature + "/" + event + "/" + result + "/" + reason
@@ -379,19 +469,23 @@ public final class Diagnostic {
                 + ",\"count\":" + Math.max(0, Math.min(count, 65535)) + geometry + "}";
         boolean terminal = event == Event.remote_result || event == Event.remote_observation
                 || result == Result.saved || result == Result.failed
-                || event == Event.operation_end || event == Event.startup || event == Event.lyric_end;
+                || event == Event.operation_end || event == Event.startup || event == Event.lyric_end
+                || event == Event.branch_change || event == Event.preference_write || event == Event.export_start || event == Event.export_end
+                || event == Event.discovery_start || event == Event.discovery_end || event == Event.card_attach || event == Event.card_detach
+                || module == Module.lyrics && values != null && (values[0] >= 40 || values[0] == 23
+                || values[0] == 37 || values[0] == 12 || values[0] == 39 || values[0] == 5 || values[0] == 3);
         int factor = now < deepEnd ? 2 : 1;
         if (event == Event.lamp_input || event == Event.lamp_submit || event == Event.lamp_draw) {
             int index = 0;
             while (index < lampCount && lampRequests[index] != operation) index++;
             if (index == lampCount) {
-                if (lampCount >= 12 * factor) { limited = increment(limited); return; }
+                if (lampCount >= 12 * factor) { limited = increment(limited); limitedTotal++; return; }
                 lampRequests[lampCount++] = operation;
             }
             write(body);
             return;
         }
-        if (!terminal && factor == 1 && identity.equals(previous)) { repeated = increment(repeated); return; }
+        if (!terminal && factor == 1 && identity.equals(previous)) { repeated = increment(repeated); repeatedTotal++; return; }
         boolean interaction = event == Event.lamp_setting || event == Event.layout_draw || event == Event.click || event == Event.manager_open
                 || event == Event.sr_option || event == Event.sr_sample || event == Event.lyric_render || event == Event.lyric_search
                 || event == Event.grid_refresh || event == Event.grid_bind || event == Event.grid_select
@@ -400,7 +494,7 @@ public final class Diagnostic {
         if (!terminal && !(interaction && events[event.ordinal()] < burst * factor)
                 && (global >= GLOBAL_BURST * factor || events[event.ordinal()] >= EVENT_BURST * factor
                 || sources[source.ordinal()] >= SOURCE_BURST * factor)) {
-            limited = increment(limited); return;
+            limited = increment(limited); limitedTotal++; return;
         }
         global++;
         events[event.ordinal()]++;
@@ -426,42 +520,78 @@ public final class Diagnostic {
 
     private static boolean write(String body) {
         // ASCII only; caller never performs disk I/O or waits for the bounded writer.
-        if (body.length() > MAX_BYTES) { oversized = increment(oversized); return false; }
+        if (body.length() > MAX_BYTES) { oversized = increment(oversized); oversizedTotal++; return false; }
         boolean accepted = false;
+        boolean retained = false;
         try {
             accepted = Log.i(TAG, body) > 0;
         } catch (Throwable ignored) { /* No raw exception logging. */ }
-        if (!accepted) outputFailed = increment(outputFailed);
+        if (!accepted) { outputFailed = increment(outputFailed); outputFailedTotal++; }
         final String line = body;
         try {
+            boolean critical = body.contains("\"result\":\"failed\"") || body.contains("\"result\":\"saved\"")
+                    || body.contains("\"event\":\"operation_end\"") || body.contains("\"event\":\"lyric_end\"")
+                    || body.contains("\"event\":\"export_") || body.contains("\"event\":\"diagnostic_mode\"")
+                    || body.contains("\"event\":\"branch_change\"") || body.contains("\"event\":\"preference_write\"");
+            if (!critical && FILES.getQueue().remainingCapacity() <= 16) {
+                fileDropped = increment(fileDropped); fileDroppedTotal++; return accepted;
+            }
+            if (critical && FILES.getQueue().remainingCapacity() == 0) criticalRejectedTotal++;
             if (app != null) FILES.execute(new Runnable() {
                 public void run() { append(line); }
             });
-            else fileDropped = increment(fileDropped);
-        } catch (Throwable ignored) { fileDropped = increment(fileDropped); }
-        return accepted;
+            else { fileDropped = increment(fileDropped); fileDroppedTotal++; return accepted; }
+            fileQueuedTotal++;
+            retained = true;
+        } catch (Throwable ignored) { fileDropped = increment(fileDropped); fileDroppedTotal++; }
+        return accepted || retained;
     }
 
     static File folder() {
         // Device-protected private storage is available before unlock; no external permission.
-        File folder = new File(app.createDeviceProtectedStorageContext().getFilesDir(), "s-feature-diag");
+        File folder = new File(app.createDeviceProtectedStorageContext().getFilesDir(), "desktop-diagnostic");
         if (!folder.isDirectory() && !folder.mkdirs()) throw new IllegalStateException();
         return folder;
     }
     static File[] logs(File folder) {
-        File[] files = folder.listFiles(new java.io.FilenameFilter() {
+        java.util.ArrayList<File> found = new java.util.ArrayList<File>();
+        File legacy = new File(folder.getParentFile(), "s-feature-diag");
+        File[] roots = {folder, legacy};
+        for (File root : roots) {
+            if (!root.isDirectory()) continue;
+            final boolean old = root.equals(legacy);
+            File[] matching = root.listFiles(new java.io.FilenameFilter() {
             public boolean accept(File dir, String name) { return name.startsWith("diag-") && name.endsWith(".jsonl"); }
-        });
-        if (files == null) throw new IllegalStateException();
+            });
+            if (!old) matching = root.listFiles((dir, name) -> name.startsWith("events-") && name.endsWith(".jsonl"));
+            if (matching == null) throw new IllegalStateException();
+            for (File file : matching) if (file.isFile()) found.add(file);
+        }
+        File[] files = found.toArray(new File[0]);
         Arrays.sort(files, new Comparator<File>() {
-            public int compare(File a, File b) { return Long.compare(b.lastModified(), a.lastModified()); }
+            public int compare(File a, File b) {
+                int order = Long.compare(b.lastModified(), a.lastModified());
+                return order != 0 ? order : a.getAbsolutePath().compareTo(b.getAbsolutePath());
+            }
         });
         return files;
     }
+
+    static File[] beginExport() {
+        RETENTION_LOCK.lock();
+        try { File[] files = logs(folder()); exportReaders++; return files; }
+        finally { RETENTION_LOCK.unlock(); }
+    }
+
+    static void endExport() {
+        RETENTION_LOCK.lock();
+        try { if (exportReaders > 0) exportReaders--; }
+        finally { RETENTION_LOCK.unlock(); }
+    }
+
     private static void append(String body) {
         try {
             File dir = folder();
-            File current = new File(dir, "diag-" + android.os.Process.myPid() + "-" + session + ".jsonl");
             int dropped, failed;
             String recovery = null;
             synchronized (Diagnostic.class) {
@@ -471,29 +601,44 @@ public final class Diagnostic {
                         + ",\"file_dropped\":" + dropped + ",\"file_failed\":" + failed + "}\n";
             }
             byte[] bytes = ((recovery == null ? "" : recovery) + body + "\n").getBytes("UTF-8");
-            boolean rotate = current.length() + bytes.length > FILE_BYTES || current.exists() && current.lastModified() < System.currentTimeMillis() - 86400000L;
-            if (rotate) {
-                File old = new File(dir, "diag-" + session + "-" + System.nanoTime() + ".jsonl");
-                if (!current.renameTo(old)) throw new IllegalStateException();
-            }
-            try (FileOutputStream output = new FileOutputStream(current, true)) { output.write(bytes); }
-            synchronized (Diagnostic.class) { fileDropped -= dropped; fileFailed -= failed; }
-            if (!rotate && SystemClock.elapsedRealtime() < nextSweep) return;
-            File[] files = logs(dir);
-            long cutoff = System.currentTimeMillis() - 86400000L;
-            int retained = 1;
-            for (File file : files) {
-                if (file.equals(current)) continue;
-                if ((file.lastModified() < cutoff || ++retained > FILE_COUNT) && !file.delete() && file.exists()) throw new IllegalStateException();
-            }
-            nextSweep = SystemClock.elapsedRealtime() + 60000;
+            if (bytes.length > FILE_BYTES) throw new IllegalStateException();
+            RETENTION_LOCK.lock();
+            try {
+                boolean rotate = activeFile == null || !activeFile.exists() || activeFile.length() + bytes.length > FILE_BYTES
+                        || activeFile.lastModified() < System.currentTimeMillis() - 86400000L;
+                if (rotate) {
+                    activeFile = File.createTempFile("events-", ".jsonl", dir);
+                    synchronized (Diagnostic.class) { rotationsTotal++; }
+                }
+                try (FileOutputStream output = new FileOutputStream(activeFile, true)) { output.write(bytes); }
+                synchronized (Diagnostic.class) { fileDropped -= dropped; fileFailed -= failed; fileWrittenTotal++; }
+                if (exportReaders > 0 || !rotate && SystemClock.elapsedRealtime() < nextSweep) return;
+                long cutoff = System.currentTimeMillis() - 86400000L;
+                int retained = 1;
+                for (File file : logs(dir)) {
+                    if (file.equals(activeFile)) continue;
+                    if (file.lastModified() < cutoff || ++retained > FILE_COUNT) {
+                        if (!file.delete() && file.exists()) throw new IllegalStateException();
+                        synchronized (Diagnostic.class) { evictedTotal++; }
+                    }
+                }
+                nextSweep = SystemClock.elapsedRealtime() + 60000;
+            } finally { RETENTION_LOCK.unlock(); }
         } catch (Throwable ignored) {
-            synchronized (Diagnostic.class) { fileFailed = increment(fileFailed); }
+            synchronized (Diagnostic.class) { fileFailed = increment(fileFailed); fileFailedTotal++; }
         }
     }
 
     static synchronized String health() {
-        return "未汇总的队列丢弃 " + fileDropped + "，写入失败 " + fileFailed + "，限流 " + limited + "，重复 " + repeated + "，超长 " + oversized;
+        return "未汇总的队列丢弃 " + fileDropped + "，写入失败 " + fileFailed + "，限流 " + limited + "，重复 " + repeated + "，超长 " + oversized
+                + "，logcat失败 " + outputFailed + "。余量为0不代表历史无抑制。"
+                + "\n本进程累计（全部功能，非历史总量）：重复=" + repeatedTotal + " 限流=" + limitedTotal + " 超长拒绝=" + oversizedTotal
+                + " logcat失败=" + outputFailedTotal + " 文件队列丢弃=" + fileDroppedTotal + " 文件失败=" + fileFailedTotal
+                + " 入队=" + fileQueuedTotal + " 写入=" + fileWrittenTotal + " 轮转=" + rotationsTotal + " 淘汰文件=" + evictedTotal
+                + " geometry省略值=" + geometryOmittedTotal + " geometry夹限值=" + geometryClampedTotal
+                + " 关键队列拒绝=" + criticalRejectedTotal + "（关键终态/模式预留16队列槽，满时仍会拒绝；logcat和文件成功分别计量）"
+                + "\n当前模式=" + (remaining() > 0 ? "深度" : "普通") + " 深度剩余ms=" + remaining()
+                + " 最近深度开始/截止wall_ms=" + deepStartedWall + "/" + deepDeadlineWall;
     }
 
     static String buildIdentity() { return BUILD; }

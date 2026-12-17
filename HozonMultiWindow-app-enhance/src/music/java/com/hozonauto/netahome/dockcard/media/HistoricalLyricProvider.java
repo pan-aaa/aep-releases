@@ -31,7 +31,6 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
     private static final long[] RETRY_DELAYS_MS = {3000L, 5000L, 8000L, 10000L, 15000L};
     private final Handler main = new Handler(Looper.getMainLooper());
     private final PlaybackReader playback;
-    private final HistoricalLyricsClient client = new HistoricalLyricsClient();
     private final ThreadPoolExecutor worker = new ThreadPoolExecutor(1, 1, 30L, TimeUnit.SECONDS,
             new ArrayBlockingQueue<Runnable>(1), new ThreadFactory() {
                 @Override public Thread newThread(Runnable work) {
@@ -56,7 +55,7 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
         }
         LyricDiagnostics.record(LyricDiagnostics.PROVIDER_STARTED, OfflineMusicDiagnostics.track(expected));
         OfflineMusicDiagnostics.lyricIdentity(application.getApplicationContext());
-        Run next = new Run(expected);
+        Run next = new Run(expected,application.getApplicationContext());
         // A fresh Run for the same song retains its ordinary retry history, including after stop().
         if (!next.key.equals(retryKey)) { retryKey = next.key; failures = 0; retryAfter = 0; }
         current = next;
@@ -112,7 +111,11 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
             }
         };
 
-        Run(LyricProtocol.Track captured) { track = captured; key = cacheKey(captured); diagnosticRequest=OfflineMusicDiagnostics.track(captured); }
+        final HistoricalLyricsClient client;
+        Run(LyricProtocol.Track captured,Context context) {
+            track = captured; key = cacheKey(captured); diagnosticRequest=OfflineMusicDiagnostics.track(captured);
+            client=new HistoricalLyricsClient(context,"");
+        }
 
         void open() {
             // Capture the Run before connect: an old reply can never obtain a replacement Session.
@@ -165,7 +168,7 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
                     || sample.state > LyricProtocol.STOPPED) return 5;
             if (sample.positionMs < 0
                     || sample.positionMs > Integer.MAX_VALUE) return 6;
-            if (sample.positionMs > track.durationMs) return 7;
+            if (track.durationMs>0 && sample.positionMs > track.durationMs) return 7;
             if ((last != null && sample.observedElapsedMs < last.observedElapsedMs)) return 8;
             return 0;
         }
@@ -177,7 +180,7 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
             if (age < 0 || age > MAX_AGE_MS) return false;
             long position = last.positionMs;
             if (last.state == LyricProtocol.PLAYING) position += age;
-            position = Math.min(track.durationMs, position);
+            position = Math.min(track.durationMs>0?track.durationMs:Integer.MAX_VALUE, position);
             // Keep the original observation timestamp. Network completion cannot renew playback health.
             boolean accepted = session.submit(LyricProtocol.VERSION, track, ++eventSequence, last.observedElapsedMs,
                     LyricProtocol.TIME_UNIT, kind, last.state, position, lrc);
@@ -205,10 +208,12 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
         void request() {
             if (!live() || busy || documentSent) return;
             String hit = cached(key);
-            if (hit != null) {
+            if (hit != null && OnlineLyricsFlow.accepts(track,hit)) {
+                diagnosticRequest=OfflineMusicDiagnostics.request(track);
+                if(diagnosticRequest!=null) diagnosticRequest.lyricProvider=cache.get(key).provider;
                 diagnosticCache=1;
                 LyricDiagnostics.record(LyricDiagnostics.CACHE_HIT, diagnosticRequest);
-                OfflineMusicDiagnostics.lyrics(diagnosticRequest,track.generation,diagnosticAttempts,0,6,OfflineMusicDiagnostics.OK,1,cache.size(),0,0);
+                OfflineMusicDiagnostics.lyrics(diagnosticRequest,track.generation,diagnosticAttempts,cache.get(key).provider,6,OfflineMusicDiagnostics.OK,1,cache.size(),0,0);
                 documentSent = send(LyricProtocol.DOCUMENT, hit);
                 if (documentSent) clearRetry(this); else close();
                 return;
@@ -250,7 +255,8 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
                                     if (failure != null || result == null) { diagnosticDelivery(failure==null?OfflineMusicDiagnostics.FAILED:HistoricalLyricsClient.failureReason(failure),0); backoff(Run.this, failure); return; }
                                     // Revalidate the captured instance and a real recent event before any cache/commit.
                                     if (!observe() || !send(LyricProtocol.DOCUMENT, result.lrc) || !live()) { close(); return; }
-                                    put(key, result.lrc); clearRetry(Run.this); documentSent = true;
+                                    if(result.primary) put(key,result.lrc,result.provider);
+                                    clearRetry(Run.this); documentSent = true;
                                     OfflineMusicDiagnostics.lyrics(attempt,track.generation,number,result.provider,8,OfflineMusicDiagnostics.OK,1,cache.size(),0,0);
                                 } catch (RuntimeException unavailable) {
                                     close(); McLyricEngine.diagnostic("historical_delivery", unavailable);
@@ -310,8 +316,8 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
         Cached value = cache.get(key); return value == null ? null : value.lrc;
     }
 
-    private void put(String key, String lrc) {
-        Cached previous = cache.put(key, new Cached(lrc, SystemClock.elapsedRealtime()));
+    private void put(String key, String lrc,int provider) {
+        Cached previous = cache.put(key, new Cached(lrc, SystemClock.elapsedRealtime(),provider));
         if (previous != null) cachedChars -= previous.lrc.length();
         cachedChars += lrc.length();
         Iterator<Map.Entry<String, Cached>> iterator = cache.entrySet().iterator();
@@ -336,6 +342,7 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
     private static final class Cached {
         final String lrc;
         final long created;
-        Cached(String text, long time) { lrc = text; created = time; }
+        final int provider;
+        Cached(String text, long time,int source) { lrc = text; created = time; provider=source; }
     }
 }

@@ -178,7 +178,9 @@ final class PlaybackSourceFollower implements Runnable {
             log(FollowDiagnostics.OEM_CONFLICT, id, facts); return false;
         }
         if (externalSelected && reason != FollowDiagnostics.OK) {
-            pendingToken = null; SourceRuntime.followUnavailable(this); SourceRuntime.routeOemDecision(trace,id,64+reason,count,playing,externalSelected); log(reason, id, facts); return false;
+            pendingToken = null;
+            if (reason != FollowDiagnostics.STATE_MISSING) SourceRuntime.followUnavailable(this);
+            SourceRuntime.routeOemDecision(trace,id,64+reason,count,playing,externalSelected); log(reason, id, facts); return false;
         }
         // OEM -> OEM remains usable without MEDIA_CONTENT_CONTROL or unrelated session state.
         // No known PLAYING contradiction may be ignored; existing conflicts need a complete all-paused observation.
@@ -231,21 +233,30 @@ final class PlaybackSourceFollower implements Runnable {
                 }
             }
             if (reconcile && allowRecovery) recoverSelected(present);
-            int playing = 0, stateIndex = 0; Watch only = null;
+            int playing = 0, stateIndex = 0, unknown = 0, missingIndex = -1;
+            Watch only = null, firstMissing = null, knownBound = null;
             for (Watch value : present) {
                 if (!value.identity()) return new Sample(FollowDiagnostics.IDENTITY, present.size(), playing, 0, value, null);
                 PlaybackState state = value.controller.getPlaybackState();
-                if (state == null) return new Sample(FollowDiagnostics.STATE_MISSING, present.size(), playing, 0, value, null,
-                        reconcile ? 1 : 2, stateIndex);
-                if (state.getState() == PlaybackState.STATE_PLAYING) { playing++; only = value; }
+                if (state == null) {
+                    unknown++;
+                    if (firstMissing == null) { firstMissing = value; missingIndex = stateIndex; }
+                } else {
+                    if (value.token.equals(boundToken)) knownBound = value;
+                    if (state.getState() == PlaybackState.STATE_PLAYING) { playing++; only = value; }
+                }
                 stateIndex++;
             }
+            if (unknown > 0) FollowDiagnostics.arbitration(reconcile ? 1 : 2, present.size(), playing, unknown,
+                    playing == 1 ? only.token.equals(boundToken) ? 2 : 1 : playing == 0 && knownBound != null ? 3 : 0);
+            if (playing > 1) return new Sample(FollowDiagnostics.MULTI_PLAYING, present.size(), playing, 0, null, null);
             if (playing == 0) {
-                // A bound source may pause normally; only discovery requires PLAYING.
-                for (Watch value : present) if (value.token.equals(boundToken)) { only = value; break; }
+                only = knownBound;
+                if (only == null && firstMissing != null)
+                    return new Sample(FollowDiagnostics.STATE_MISSING, present.size(), 0, 0, firstMissing, null,
+                            reconcile ? 1 : 2, missingIndex);
                 if (only == null) return new Sample(FollowDiagnostics.NO_PLAYING, present.size(), 0, 0, null, null);
             }
-            if (playing > 1) return new Sample(FollowDiagnostics.MULTI_PLAYING, present.size(), playing, 0, null, null);
             int tokens = 0; for (Watch value : present) if (only.packageName.equals(value.packageName)) tokens++;
             SourceCatalog.Entry entry = SourceCatalog.byPackage(only.packageName);
             if (tokens != 1) return new Sample(FollowDiagnostics.MULTI_TOKEN, present.size(), playing, tokens, only, entry);

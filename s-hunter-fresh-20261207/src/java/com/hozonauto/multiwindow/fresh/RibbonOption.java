@@ -129,6 +129,8 @@ public final class RibbonOption extends TextView implements View.OnClickListener
         android.widget.LinearLayout panel = new android.widget.LinearLayout(getContext());
         panel.setOrientation(android.widget.LinearLayout.VERTICAL);
         panel.setPadding(24, 0, 24, 0);
+        int switchHeight = Math.round(48 * getResources().getDisplayMetrics().density);
+        int switchGap = Math.round(4 * getResources().getDisplayMetrics().density);
         android.widget.RadioGroup source = new android.widget.RadioGroup(getContext());
         String[] modes = {"地图优先", "原车优先", "仅地图", "仅原车"};
         for (String name : modes) {
@@ -145,6 +147,14 @@ public final class RibbonOption extends TextView implements View.OnClickListener
             }
         });
         panel.addView(source);
+        android.widget.Switch lccNnp = new android.widget.Switch(getContext());
+        lccNnp.setText("LCC 可切换 NNP");
+        lccNnp.setChecked(SrNaming.lccNnpEnabled(getContext()));
+        lccNnp.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
+            public void onCheckedChanged(android.widget.CompoundButton button, boolean enabled) {
+                SrNaming.setLccNnpEnabled(getContext(), enabled);
+            }
+        });
         android.widget.Switch countdown = new android.widget.Switch(getContext());
         countdown.setText("显示读秒");
         countdown.setChecked(preferences.getBoolean("clock", true));
@@ -153,9 +163,20 @@ public final class RibbonOption extends TextView implements View.OnClickListener
                 saveLights(preferences, -1, enabled);
             }
         });
-        panel.addView(countdown);
+        android.widget.LinearLayout.LayoutParams countdownParams = new android.widget.LinearLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+        countdown.setMinimumHeight(switchHeight);
+        countdownParams.topMargin = switchGap;
+        countdownParams.bottomMargin = switchGap;
+        panel.addView(countdown, countdownParams);
+        android.widget.LinearLayout.LayoutParams lccNnpParams = new android.widget.LinearLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+        lccNnp.setMinimumHeight(switchHeight);
+        lccNnpParams.topMargin = switchGap;
+        lccNnpParams.bottomMargin = switchGap;
+        panel.addView(lccNnp, lccNnpParams);
         android.widget.Switch collection = new android.widget.Switch(getContext());
-        collection.setText("环境采集 · " + (RibbonDisplay.enabled(option) ? "已开启" : "已关闭"));
+        collection.setText(RibbonDisplay.collectionLabel());
         collection.setChecked(RibbonDisplay.enabled(option));
         collection.setOnClickListener(new OnClickListener() {
             public void onClick(View button) {
@@ -166,12 +187,17 @@ public final class RibbonOption extends TextView implements View.OnClickListener
                 } catch (RuntimeException failure) { Diagnostic.option(option, -1, Diagnostic.Result.failed); }
                 refresh();
                 collection.setChecked(RibbonDisplay.enabled(option));
-                collection.setText("环境采集 · " + (collection.isChecked() ? "已开启" : "已关闭"));
+                collection.setText(RibbonDisplay.collectionLabel());
             }
         });
-        panel.addView(collection);
+        android.widget.LinearLayout.LayoutParams collectionParams = new android.widget.LinearLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+        collection.setMinimumHeight(switchHeight);
+        collectionParams.topMargin = switchGap;
+        collectionParams.bottomMargin = switchGap;
+        panel.addView(collection, collectionParams);
         TextView preview = new TextView(getContext());
-        preview.setText("驻车后长按查看轨迹预览");
+        preview.setText("仅确认 D 挡时采集。长按查看最近车道采样");
         preview.setPadding(0, 18, 0, 18);
         preview.setOnLongClickListener(this);
         panel.addView(preview);
@@ -181,7 +207,7 @@ public final class RibbonOption extends TextView implements View.OnClickListener
                 SystemClock.elapsedRealtimeNanos(), preferences.getInt("priority", 0), countdown.isChecked() ? 1 : 0,
                 collection.isChecked() ? 1 : 0);
         android.app.AlertDialog dialog = new android.app.AlertDialog.Builder(getContext())
-                .setTitle("SR 设置 · 红绿灯来源").setView(scroll).setPositiveButton("关闭", null)
+                .setTitle("SR 设置 · 红绿灯与显示").setView(scroll).setPositiveButton("关闭", null)
                 .setNeutralButton("导出诊断", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int which) { Diagnostic.export(getContext()); }
                 }).create();

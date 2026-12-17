@@ -1,6 +1,7 @@
 """Filter already exported public rolling logs; never connects to a device or copies other log domains."""
 import argparse, csv, json, re
 from pathlib import Path
+from export_music_arbitration import export as export_arbitration
 from neta_control_export import export as export_neta_control
 from search_candidate_export import export as export_search_candidates, identifiable as candidate_identifiable
 from strict_owner_export import export as export_strict_owner, identifiable as owner_identifiable
@@ -27,8 +28,9 @@ LYRICS_FIELDS=('v process source package selection connection flow request wall_
 LYRICS_TEXT=set('process source package build profile package_profile provider phase reason sink_api'.split())
 LYRICS_JOURNAL_FIELDS='journal_written_before journal_failures_before journal_dropped_before'.split()
 LYRICS_FIELDS+=LYRICS_JOURNAL_FIELDS
-LYRICS_PROVIDERS='route netease lrclib soda qq kugou kuwo session'.split()
-LYRICS_PHASES='start terminal candidates http cooldown retry cache metadata delivery display sink'.split()
+LYRICS_PROVIDERS='route netease lrclib soda qq kugou kuwo session bt_title kugou_mobile'.split()
+BT_GATES=('missing','untrusted_identity','static_or_invalid','await_title_change','rolling','paused','cleared')
+LYRICS_PHASES='start terminal candidates http cooldown retry cache metadata delivery display sink direct_id search detail score version_reject main_terminal fallback_start reuse native timed_gate fallback_terminal'.split()
 
 def lyrics_source_row(line):
  # v12 uses the existing MWEnhance sink directly so its boolean API outcome can be observed.
@@ -63,6 +65,11 @@ def lyrics_source_row(line):
   number=int(row[key])
   if str(number)!=row[key] or not (-2147483648 if key.startswith('detail_') else -1 if key in LYRICS_JOURNAL_FIELDS else 0)<=number<(1<<63):return None
  if not 0<=int(row['attempt'])<=2147483647 or row['durable']!='0' or int(row['event_seq'])<=0:return None
+ if row['provider']=='bt_title':
+  if source!='oem:bluetooth' or row['phase'] not in ('metadata','start','delivery','terminal','display','sink'):return None
+  if row['phase']=='metadata' and not 0<=int(row['detail_a'])<len(BT_GATES):return None
+  if row['phase'] in ('start','delivery','terminal') and (int(row['request'])<=0 or int(row['attempt'])<=0 or int(row['detail_a'])<=0):return None
+  if row['phase']=='terminal' and row['reason']=='ok' and (row['detail_b']!='1' or int(row['detail_c'])<=0):return None
  return row
 
 class LyricsFragments:
@@ -108,7 +115,15 @@ class LyricsFragments:
 def lyrics_source_write(out,rows,rejected,over,fragments):
  with (out/'lyrics_sources.csv').open('w',encoding='utf-8-sig',newline='') as stream:
   writer=csv.DictWriter(stream,fieldnames=LYRICS_FIELDS);writer.writeheader();writer.writerows(rows)
+ direct=[row for row in rows if row['provider']=='bt_title']
  result=dict(records=len(rows),rejected=rejected,over_row_budget=over,raw_fragments=fragments,
+  bt_title=dict(metadata={name:sum(row['phase']=='metadata' and int(row['detail_a'])==index for row in direct)
+                          for index,name in enumerate(BT_GATES)},
+                terminal={reason:sum(row['phase']=='terminal' and row['reason']==reason for row in direct)
+                          for reason in ('ok','timeout','cancelled','failed')},
+                missing_detail=['none','no_info','empty_title','placeholder'],
+                untrusted_detail=['none','album','artist','album_prefix','singer','ambiguous_separator'],
+                limits='Local Bluetooth only. Join build, process, selection, connection, track_epoch, request and attempt. Metadata detail_a is the zero-based gate, b playing, c document, d missing/untrusted detail or clear cause. Start detail_a is document, b title length. Delivery and terminal detail_a/b/c are document, host result and view revision. Only terminal ok confirms the matching onDraw callback. Timeout is a missing timely receipt. A later display ok is a redraw or late draw. Counts are input rows, not unique requests or verified pixels.'),
   providers={name:dict(start=sum(r['provider']==name and r['phase']=='start' for r in rows),
                        terminal=sum(r['provider']==name and r['phase']=='terminal' for r in rows)) for name in LYRICS_PROVIDERS},
   api_receipts=sum(r['phase']=='sink' for r in rows),
@@ -397,6 +412,7 @@ def main():
  search_result={'records':len(search_rows),'rejected_or_truncated':search_rejected,'outcomes':{name:sum(int(r['match_outcome'])==i for r in search_rows) for i,name in enumerate(['not_completed','no_match','ambiguous','matched'])},'limits':'rejected_or_truncated counts identifiable v4 validation rejections only; global truncated lines remain in legacy summaries. One bounded observation per real search attempt. returned_bucket=-1 means no parsed list; 4 means at least four, not the examined limit. v4 examined/pass counters support up to ten candidates in the new build; older builds examined at most three. v6 per-candidate details still cover only the first three and cannot explain all ten; match_outcome describes the full selection. Character counts use UTF-16 and Unicode format/control properties. Content and IDs are not exported. Partial counts can precede an exception; selection is not lyric availability, current selection, correct lyrics or visible pixels. Missing rows may reflect queue loss, suppression, process exit or retained log limits.'}
  (a.out/'search_diagnostics_summary.json').write_text(json.dumps(search_result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  follow_write(a.out,follow_rows,follow_summary)
+ (a.out/'music_arbitration.json').write_text(json.dumps(export_arbitration(a.logs),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  export_neta_control(a.logs,a.out)
  export_search_candidates(a.logs,a.out)
  export_strict_owner(a.logs,a.out)

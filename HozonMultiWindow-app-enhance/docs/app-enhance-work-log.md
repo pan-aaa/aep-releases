@@ -1,3 +1,48 @@
+## 2026-12-16 原车 TSR 灯态按属性保持
+
+用户授权同步修复原车右转绿灯被桌面 5 秒有效期清除及关联恢复路径。L 1.2.1/1.3.1 共用 TrafficSignals 取消原车超时，原车回零或属性不可用时清除；地图换路口、清屏和断流不再改变原车资格。TrafficPanel 复用原厂共享车服务的公共监听，在挂载、卡片返回、重连时后台重读实际属性；按连接代际及各方向修订号拒绝旧读取。断连清原车、卸载移除监听，原有地图相位/断流/倒计时规则独立，新增诊断沿既有 sr_lights/ZIP 保留。既有未提交改动保持，猎装源码未改。
+
+修复前业务断言已复现。最终 `.work/srl/vehicle-261216-final1` 属性/面板/原始日志共 233 项，L 与 S 各 127 项灯态解析回归和各 256 组宽度检查通过；Android SDK 编译、原生探针、各实际子进程及外层均退出 0。完整命令、输入摘要、首次失败和诊断判据见[验证记录](../../specs/sr-traffic-light-source-countdown/verification.md)。事故回放在 16:11:33.953 保留右绿，16:11:37.699 收到实际回零才清除。未生产 APK/AEP、安装、发布或修改 CURRENT；真实属性/绘制和像素仍需两版实车验收。无本轮生产进程或锁，源码写窗已完成。
+
+## 2026-12-16 三包歌词完整公开主流程接入
+
+10:50 续接：开关布局采用三行各48dp最小高度和上下4dp留白，panel双版各49类冻结已接收。车主反馈第五档缩小/双字，准确维护源 LccIcon.draw 的0.68缩放和LCC覆盖已定位，同执行者获新窗 panel/mode-icon-r1 叠加修正，保留全部歌词/间距底稿及原回执。车3旧joint15只读日志已收，车主确认LCC分支，未覆盖该次第五档绘制的日志不能否定该反馈。导出异常只读定位已另交独立可见会话，详情沿根[三包接入记录](../../docs/三包歌词接入-261216.md)。本轮新包尚未生产、安装或实车验证。
+
+用户授权以固定提交 7cd0d4c0bfbbaf28c9d143a89d622dfde83bc1d5 的完整搜词流程替代仅调整评分的旧主路，额外方案只在主路终态未命中后串行兜底。双 L 执行写窗为 src/music 必要歌词/导出与根 .work/build/l-adapt/lrc16，主线统一验收和后续串行出包。保留 joint15 的 SR、第五档、采集和已有歌词接入。合同、责任、包内状态与实车观察项见[三包接入记录](../../docs/三包歌词接入-261216.md)。本节接收时未运行新整包或设备操作。
+
+## 2026-12-16 哪吒 L 双版套餐一联合测试包
+
+本批以 12 月 15 日早间红绿灯测试版为装配基线。相对 12 月 13 日正式版的更新见[三版测试说明](../../docs/三版桌面联合测试-261215.md)。两版保留原厂清单，最低 API 28，目标 API 30。原厂未声明 CAR_POWERTRAIN，实车读挡权限和同帧数据可用性待验。
+
+批次位于 `.work/build/l-adapt/joint15`。生成器初次语法错误和第二次日志路径错误由 r3 在新桩目录恢复。首次继承解析缺少 BroadcastReceiver 声明，补入同版 SDK 后两版通过。121 首次调用路径转义失败，未进入生产，改用完整路径。两版各实际构建一次，原入口 launch.ps1 依次执行 build、run_verify，最后执行 deliver。生产、验包、探针及外层均退出 0。原始日志与冻结见各版批次目录，过程见 HANDOFF.md。
+
+1.2.1 于北京时间 00:13 构建，回读 11,895 类。1.3.1 于 00:25 构建，回读 11,417 类。每版各 61 个变化类匹配，创建时载荷与 APK 签名检查通过，独立 AEP 检查限于结构与签名。未验证完整信封、安装或发布。版本目录以硬链接保留四件，见[交付记录](builds/261215-joint15/delivery.json)。六处中间目录已在批次 CONSUMER-RELEASE.json 中释放，未执行清理。
+
+## 2026-12-15 哪吒 L 双版 SR 红绿灯测试包
+
+用户授权本地 AEP 打包。以 12 月 13 日套餐一两版已验包输入为基线，接入 `9f5e378` 的红绿灯选源、读秒与设置。保留原作者、VIN 激活和各自的底包兼容要求。旧采集入口改为第五项「设置」。地图灯态需要地图增强实际供数。当前地图构建号及设备表现待验。
+
+两版原入口均只运行一次。批次为 `E:/muwindown/.work/build/l-adapt/261215`，按 `launch.ps1` 依次执行 `prepare`、`stage`、各版本 `build` 和 `run_verify`、`deliver`。探针、执行器、生产和验包子进程、PowerShell 均退出 0。1.2.1 于北京时间 07:17 出包，回读 11,871 类。1.3.1 于 07:35 出包，回读 11,393 类。每版 18 个变化类逐一匹配，签名、载荷和独立结构检查通过。两版包内说明、时间、版本、四件大小和摘要已核对，见 [交付记录](builds/261215-lights/delivery.json)。版本目录和原生产路径指向同一份文件。
+
+两版锁均可获取并已释放。本批 `CONSUMER-RELEASE.json` 列出不再使用的临时文件和保留项。未安装、未发布、未更新 CURRENT 或发码台账，未验证平台完整信封。
+
+## 2026-12-13 哪吒 L 双版桌面正式包与车验要点
+
+两个完整包均通过本地构建、签名、AEP 创建自检、独立结构签名核验和最终同件验包。`docs/builds/261213-adapt/delivery.json` 记录版本目录下各四件的实际字节、摘要和原生产路径。V1.2.1 发行时间 20:00:56，11,860 类、56 项类变化。V1.3.1 发行时间 20:25:58，11,382 类、70 项类变化。时间为北京时间。原 `launch.ps1` 依次执行各版 `build` 与 `run_verify`，生产、验包和外层均退出 0。`deliver--r1.shell.json` 执行及外层 0。直接读取 AEP 头部与独立验包摘要、审批正文、实际发行时间和型号逐项对照通过。原生进程已结束，字节锁已释放。未做平台端完整信封验证、实车安装、远端发布或 CURRENT 及台账变更。
+
+用户审定精简公告，授权本地制作 V1.2.1、V1.3.1 套餐一正式包。产品名为哪吒 L 多窗口桌面增强，公告正文在 `metadata/l-full-announcement.txt`，每包另加本版本号和实际发行时间。原作者、增强 ID、VIN 激活及各自底包兼容条件不变。批次根 `E:/muwindown/.work/build/l-adapt/261213`。旧 `metadata.paused.json`、`freeze.paused.json` 保留，`announce--r1.shell.json` 和 `freeze--r2.shell.json` 探针、执行、外层均 0。核对两版新旧冻结记录，仅本批 metadata 引用变化。
+
+- 沿原入口生成，首次工具引用不匹配后按实际历史入口固定摘要。`generate--r2.shell.json` 成功，74 类汇编回读一致。前两次接口核对漏解析 SDK 继承方法和构造器，补查真实声明后 `prepare--r3.shell.json` 通过。`generation/report.json`、`manifest.json` 及各版 `assembly.json` 对应源、工具和实际变更。1.2.1 基于已验收音乐跟随包，1.3.1 基于已验收 SR 包并补齐自动跟随。未重做已通过的装配。
+- 蓝牙播放端须发送可识别的曲目信息及连续变化的歌词标题。核对播放、暂停、切歌、换源和断开，导出 `bt_title` 对照实际画面。用旧日志通过导出只证明兼容旧格式。
+- 环境采集首次默认关闭，读取原有选择。SR 第二页点采集并确认保存，分别观察智驾和色带关闭、打开和暂停时是否仍有环境回调。诊断需查看输入时间是否推进、采集状态及缺片。驻车长按查看彩虹预览，区分近期轨迹和示意图。行车色带保持原显示。
+- 车 1 旧记录见 `日志/车1/261213-sr-1300/适配建议.md`。车灯候选信号有变化和回零，语义、车模应用及清除尚未证实。桌面初始化接入 `sr_signal` 诊断，独立于环境开关。下一次实车按同一车机时钟对照智驾待机、激活、暂停和退出，与左右转向及双闪分开，导出 `MWEnhance` 相关事件并比对同期 SR 画面。需先确认信号含义和显示入口，再验证点亮、熄灭和旧状态清除。本批未启用小蓝灯，红绿灯保留原显隐和灯图，地图读秒未接通。
+
+## 2026-12-13 蓝牙歌词滚动标题根因补记
+
+用户确认助手会把逐句歌词写入蓝牙媒体 title。唯一车机 `10.66.40.10:35555` 的当前只读查询确认 `com.android.bluetooth` 播放中、桌面诊断 `source=oem:bluetooth package=none`；Bluetooth 回调中 title 多次变化而 artist/album 稳定，同一时段桌面 `track_epoch` 从1133到1139，并重新启动 provider 搜索。静态链路精确定位在 `LyricHost.track()`、`LyricProtocol.Track.sameSong()`、`McLyricEngine.refreshTrack()`：title 属于完整曲目比较字段，title-only变化会执行 `clearTrack(7)`、清文档/视图并按新 title 重搜。`SourceCard` 亦直接显示原始 title/artist。这可以解释“歌词写进歌名栏”和反复搜索的机制，但该采集的 title 回调、epoch与14:46:58截图不是原子配对；当前截图未显示歌词行，不能声称歌词文档曾成功提交后被清除。完整逐句字段值不写入项目文档。
+
+ADB命令限定只读且显式绑定该serial；设备列表、get-state、media_session、进程、logcat及截图native均0。截图保存在 `E:/muwindown/日志/车1/261213-bt-current-r1/screen.png`。截图显示挡位D和64 km/h，与驻车确认不符，故立即停止进一步ADB；未触碰播放、系统设置、安装或车辆控制。logcat通过终端过滤查看，未持久化完整raw，边界见同目录 `结论.md`。后续静态修复将滚动歌词文本与稳定曲目身份分离，避免单纯title变化清除/重搜；涉及真实切歌、文档提交、歌词绘制与清除的实车闭环必须在安全驻车后完成。
+
 ## 2026-12-13 SR修复双包远端同步收尾
 
 沿用户此前源码与制品提交推送授权，本批30路径提交fbc13a048b1941554c2a52b0361c8d6e76a8df74，commit/push均实际0，远端main读回一致。其余工作区修改未并入。L121/L131新AEP原字节沿既有Draft Release归档，releaseId分别479619970/479621110；每版AEP、schema2索引、说明、SHA256SUMS共8附件，上传第三轮native/wrapper0，再次API逐件state/size/digest复核全部一致。不重生产、不重复大件hash或全量下载，未公开发布或改latest，未安装/车验/发码/CURRENT/台账。
@@ -1718,3 +1763,27 @@ L131四件已接收，buildId `multiwindow-full-05.33.33-20261212-lyrics-feedbac
 `receive_common_baseline.py` 实际native／PowerShell／工具0；已接收共同基线 `common-baseline-reception-r1.json` SHA `fa1d7f3e532ded7c12897819f0ae3a92fb165ccfecd2bd6825205c9d8d66912d`。268公共生成类中252同字节、15继承canonical等效、1为SourceCard版本资源适配；sixLyricsFixFamiliesAligned／twoLifecycleFixesAligned／allExistingFullFeaturesRetainedByPerPackageFinalChecks／nextFeatureBaselineReady均true，runtimeVerified false。OEM／宿主／资源／Manifest／兼容条件、L121历史SR补层与L131绑定、发行时间及DEX布局保持各版本边界。L121没有重生产，L131原builder只生产一次，没有重复OEM解包、全量生成或大件hash扫描。
 
 本地主线出包报告、用户更新公告与功能日志已按真实终态更新，列双包地址、四件大小／摘要、各层退出、共同基线、诊断取回与实车待验。继续未新增或运行单元测试，未collection安装／执行、CURRENT、台账、preview、ADB／安装、实际发码、完整信封解密、远端发布、Git提交推送或清理。旧v2–v11分析器兼容缺口仍为继承限制，不据此改包。最终交付为两个离线已验证本地包及共同开发基线，未宣称正式发码工具接入或实车成功。
+
+### 2026-12-13 车1最新L121广播准备：待驻车
+
+用户授权广播最新L121，按app-enhance设备验证流程核唯一设备10.66.40.10:35555及本批2214制品。准备runner／PowerShell均0，AEP实际大小及SHA匹配已接收交付记录；车型5、05.30.47、ROOT和ARM64匹配。当前截图显示D挡，系统driving state为unknown，未确认驻车，故暂停设备操作。未上传、监听或广播，未安装、重启、读码或发码，无本批后台进程或锁。精确原始结果及接续边界见 `E:/muwindown/日志/桌面/261213-car1-l121-r1/接收.md`；待实际驻车后续接，不将准备完成记为导入成功。
+
+后继用户明确回复“本次可以上传”，在已知暂停原因后授权继续原广播任务；本次操作授权不作为驻车事实。沿同一已验2214制品完成单次上传、车端AEP摘要核对、广播及终态监听，车端12-13 08:23:09.668记录增强成功。目标挂载APK SHA-256 `af87de0fbc97926415df8fcca3f45fa8f3831d1e1308816608d6f227f2e6f535`与本次最终成品一致，桌面PID7341在运行；截图有歌词内容，不称全部歌词或SR功能已验。import／verify实际child及PowerShell外层均0；监听27192由本采集器收尾终止，真实exit1且定点查询已退出。未读码发码、force-stop、重启、清数据或执行车辆控制，设备源AEP保留。精确raw、各级退出和边界见 `E:/muwindown/日志/桌面/261213-car1-l121-r1/结论.md`；未更新CURRENT、台账或提交设备日志。
+
+### 2026-12-13 车1音乐卡片未跟随吒友：只读确认
+
+用户授权查询当前吒友播放但卡片未切源。10:20现场media显示io.neta.music真实PLAYING《九张机》/叶炫清，卡片截图仍是蓝牙/Not Provided；喜马拉雅UID10030的会话state=null。桌面PID9393的music_follow两次实际reason9，playing1、null_uid10030，10:20:21 count599→10:23:48 count749。设备保护存储实际配置包含吒友成员，但selected_key仍为oem:bluetooth。对应Java命中原已交付generation pin，当前包smali命中expected-inputs；已确认是全局扫描遇其他会话空状态就返回的阻断，未签其余下游门全过，也未据此归因最新SR变更新增。11月20日有同类网易空状态历史记录。
+
+首get-state1后显式connect/state0；首音源配置读取1因credential user0路径不存在，原件保留，定点device-protected路径观察0。初采6ADB均0，补采3ADB0/配置1使外层1如实保留；最终小件来源核对及配置位置查询0。未改产品/配置、切歌、构建、安装、重启、广播或重复大包hash，无持续采集器/产品锁。根因、修复边界和原始退出见 `E:/muwindown/日志/桌面/261213-source-switch-r1/结论.md`，尚未实施修复。
+
+### 2026-12-13 音乐自动切源修复与L121车验准备
+
+用户授权实施并写入项目记忆，完成后上传车1实机验证。维护Java定点修改PlaybackSourceFollower、SelectedObservationOwner及FollowDiagnostics；完整扫描未知会话，唯一明确PLAYING仍过原身份/成员/token/稳定与手动门，无关未知不再全局否决；无PLAYING仅允许原绑定且状态已知的延续，选中自身未知仍拒绝恢复，多PLAYING继续拒绝。补充有界music_arbitration和既有离线导出入口，不伪造绑定或像素成功。
+
+隔离批 `E:/muwindown/.work/build/music-follow/261213-r1`：局部Java编译/D8及18类闭包成功，实际14类改变；受影响smali静态148方法、汇编回读、双版既有接口保持及旧真实日志导出通过，未新增/运行单元测试。首次导出入口缩进、第二次辅助脚本漏宿主ABI、第三次附带smali类无main失败均保留原件和真实退出；成功编译/D8不重跑，最终通过continuation-r4/result.json。L121以已接收261212-sr装配为parent，未变叶仅同文件只读链接，新类与identity独立。新包合同/验包适配沿可见独审，尚未生产。L131只做接口核验，未新出包。
+
+车1本批只读连车全部命令0；10:58:46截图明确P挡、快充中。吒友真实PLAYING《太聪明》/陈绮贞、喜马拉雅state=null，卡片仍蓝牙未连接，selected_key=oem:bluetooth。未切歌或控制车辆；本批设备证据 `E:/muwindown/日志/桌面/261213-source-follow-fix-r1`。当前完整包、导入及功能验证仍待，不沿用早上旧包成功代替本次。
+
+本批后续真实完成：可见独审两件accepted已读回接收，原完整builder PID8284于11:20:30退出0、外层0；最终同件verifier PID28628于11:24:16退出0、外层0。最终11,855类集合/分区与14变更类匹配，APK签名/运行库/全DEX及AEP create自检/独立structure通过，四件同文件归档到out/1.2.1/full，精确摘要见docs/builds/261213-follow/delivery.json。原builder封存回执期间仅等待，无重复构建或生成；producer/verifier已释放，未清理。
+
+11:25新鲜截图确认P挡充电后执行一次上传及广播，11:30:44.560车端增强成功；挂载APK SHA=e7f6c3333e4531955615bc5044477d66f49737fb193ae55a3c0fe6b7a97b7c3c匹配最终签名包，新桌面PID27097日志带本批buildId。设备四阶段runner/PowerShell及ADB均0；监听18020由本采集器终止实际1单列，本机定点收尾0匹配，无本轮持续采集。a1选源已由旧蓝牙变吒友，卡片源名为吒友但等待播放器连接，同轮吒友/喜马均无会话且无PLAYING，只有NO_PLAYING日志，不能据此签原触发场景修复验收。a1截图D挡，发现后停止后续ADB与播放动作；待驻车后继续真实绑定和同曲像素复测。收尾本地foreach直接接管道导致ParserError外层1，定点更正读取0，未设备操作/产品失败。机器边界与原raw见本批车验目录function-verification.json及结论.md；未force-stop/重启/清数据/读码发码/重发/提交推送，L131未新出包。

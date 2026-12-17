@@ -435,8 +435,6 @@ final class SelectedObservationOwner implements Runnable {
             return rejected==null?1:rejected.equals("应用签名与已核对版本不同")?5:4;
         } catch (PackageManager.NameNotFoundException | RuntimeException unavailable) { return 4; }
     }
-    /** Original global gates, in order: grant, <=64, dedup/identity, all states, global PLAYING,
-     * same-package unique token, catalog/member/signer. Only the proved bound token may pause. */
     private Scan read(boolean global, MediaSession.Token continuation) {
         if (!current()) return new Scan(10,null);
         if (!permission()) return new Scan(3,null);
@@ -459,7 +457,8 @@ final class SelectedObservationOwner implements Runnable {
             if (!found) identities.remove(i);
         }
         MediaController selected=null, playingController=null;
-        int tokens=0,playing=0;
+        int tokens=0,playing=0,unknown=0;
+        PlaybackState selectedPlayback=null;
         for (MediaController value:present) {
             Identity anchor=null;
             for (Identity known:identities) if (known.token.equals(value.getSessionToken())) { anchor=known; break; }
@@ -480,13 +479,18 @@ final class SelectedObservationOwner implements Runnable {
             if (global) {
                 if (!anchor.valid()) return new Scan(4,null);
                 PlaybackState playback=value.getPlaybackState();
-                if (playback==null) return new Scan(19,null);
-                if (playback.getState()==PlaybackState.STATE_PLAYING) { playing++; playingController=value; }
+                if (entry.packageName.equals(value.getPackageName())) selectedPlayback=playback;
+                if (playback==null) unknown++;
+                else if (playback.getState()==PlaybackState.STATE_PLAYING) { playing++; playingController=value; }
             }
         }
+        if (global && unknown>0) FollowDiagnostics.arbitration(3,present.size(),playing,unknown,
+                tokens==1 && selectedPlayback!=null && playing==1 && selected.getSessionToken().equals(playingController.getSessionToken()) ? 2
+                : tokens==1 && selectedPlayback!=null && playing==0 && continuation!=null && continuation.equals(selected.getSessionToken()) ? 3 : 0);
         if (tokens==0) return new Scan(25,null);
         if (tokens!=1) return new Scan(24,null);
         if (global && (playing>1 || playing==1 && !selected.getSessionToken().equals(playingController.getSessionToken()))) return new Scan(24,null);
+        if (global && selectedPlayback==null) return new Scan(19,null);
         if (global && playing==0 && (continuation==null || !continuation.equals(selected.getSessionToken()))) return new Scan(25,null);
         if (!current() || selectedIdentity()!=1) return new Scan(4,null);
         return new Scan(1,selected);

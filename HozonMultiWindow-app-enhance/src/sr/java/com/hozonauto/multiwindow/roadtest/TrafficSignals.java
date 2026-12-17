@@ -1,6 +1,9 @@
 package com.hozonauto.multiwindow.roadtest;
 
 import java.util.Arrays;
+import java.util.HashSet;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -8,9 +11,10 @@ import org.json.JSONTokener;
 
 public final class TrafficSignals {
     private static final long TTL = 5000;
+    private static final Pattern FIELD = Pattern.compile(
+            "[ \\t\\r\\n]*\"([a-zA-Z0-9_]+)\"[ \\t\\r\\n]*:[ \\t\\r\\n]*-?(?:0|[1-9][0-9]*)[ \\t\\r\\n]*([,}])");
     private final int[] car = new int[4];
-    private final boolean[] current = new boolean[4];
-    private final long[] freshUntil = new long[4];
+    private final boolean[] known = new boolean[4];
     private int[] map = new int[4];
     private long[] expiry = new long[4];
     private long[] countdownEnd = new long[4];
@@ -24,8 +28,23 @@ public final class TrafficSignals {
         if (type < 1 || type > 3 || color < 0 || color > 3) return;
         int slot = type == 3 ? 3 : 3 - type;
         car[slot] = -color;
-        current[slot] = true;
-        freshUntil[slot] = now + TTL;
+        known[slot] = true;
+    }
+
+    void unavailable(int type) {
+        if (type < 1 || type > 3) return;
+        int slot = type == 3 ? 3 : 3 - type;
+        car[slot] = 0;
+        known[slot] = false;
+    }
+
+    void clearMap() {
+        Arrays.fill(map, 0);
+        Arrays.fill(expiry, 0);
+        Arrays.fill(countdownEnd, 0);
+        inconsistent = 0;
+        lastStamp = streamDeadline = 0;
+        navigation = hasPoint = cleared = false;
     }
 
     public static int span(int side, int gap, boolean turn, int[] widths, boolean stacked) {
@@ -42,6 +61,34 @@ public final class TrafficSignals {
         return false;
     }
 
+    private static int skipSpace(String text, int offset) {
+        while (offset < text.length() && " \t\r\n".indexOf(text.charAt(offset)) >= 0) offset++;
+        return offset;
+    }
+
+    private static boolean validFrame(String text, int count) {
+        int cursor = skipSpace(text, 0);
+        if (!text.startsWith("[", cursor)) return false;
+        cursor = skipSpace(text, cursor + 1);
+        Matcher field = FIELD.matcher(text);
+        HashSet<String> names = new HashSet<>();
+        for (int item = 0; item < count; item++) {
+            if (item != 0) {
+                if (!text.startsWith(",", cursor)) return false;
+                cursor = skipSpace(text, cursor + 1);
+            }
+            if (!text.startsWith("{", cursor)) return false;
+            cursor++;
+            names.clear();
+            do {
+                if (!field.region(cursor, text.length()).lookingAt() || !names.add(field.group(1))) return false;
+                cursor = field.end();
+            } while (text.charAt(cursor - 1) == ',');
+            cursor = skipSpace(text, cursor);
+        }
+        return text.startsWith("]", cursor) && skipSpace(text, cursor + 1) == text.length();
+    }
+
     public boolean receive(String json, int count, boolean clear, boolean navigating, double lon, double lat,
                            long stamp, long wall, long now) {
         boolean empty = clear || count == 0;
@@ -54,6 +101,7 @@ public final class TrafficSignals {
         long arrival = now - (wall - stamp);
         if (!clear) {
             if (json == null || json.length() > 8192 || count < 0 || count > 4) return reject("size");
+            if (!validFrame(json, count)) return reject("format_or_count");
             try {
                 JSONTokener tokens = new JSONTokener(json);
                 JSONArray items = new JSONArray(tokens);
@@ -85,7 +133,6 @@ public final class TrafficSignals {
         boolean restarted = !empty && hasPoint && now >= streamDeadline;
         boolean moved = hasPoint && (lon != longitude || lat != latitude);
         boolean changed = lastStamp != 0 && (navigation != navigating || !empty && (cleared || restarted || moved));
-        if (changed) Arrays.fill(current, false);
         if (!empty) { hasPoint = true; longitude = lon; latitude = lat; }
         cleared = empty;
         reason = restarted ? "stream_restart" : changed ? "junction_reset" : empty ? "clear" : "snapshot";
@@ -110,26 +157,23 @@ public final class TrafficSignals {
     }
 
     String decision(long now) {
-        int phase = 0, stream = 0, expiredCar = 0, excludedCar = 0;
+        int phase = 0, stream = 0, knownCar = 0;
         for (int slot = 0; slot < 4; slot++) {
             int bit = 1 << slot;
             if (map[slot] != 0 && now >= expiry[slot]) {
                 if (expiry[slot] < streamDeadline) phase |= bit;
                 else stream |= bit;
             }
-            if (car[slot] != 0) {
-                if (now >= freshUntil[slot]) expiredCar |= bit;
-                else if (!current[slot]) excludedCar |= bit;
-            }
+            if (known[slot]) knownCar |= bit;
         }
         return " mismatch=" + inconsistent + " phaseEnd=" + phase + " streamEnd=" + stream
-                + " carEnd=" + expiredCar + " noFusion=" + excludedCar;
+                + " carEnd=0 noFusion=0 carPolicy=property carKnown=" + knownCar;
     }
 
     public int[] display(int mode, boolean digits, long now) {
         int[] result = new int[4];
         for (int slot = 0; slot < 4; slot++) {
-            int vehicle = mode != 2 && (mode == 3 || current[slot]) && now < freshUntil[slot] ? car[slot] : 0;
+            int vehicle = mode != 2 ? car[slot] : 0;
             int light = mode != 3 && now < expiry[slot] ? map[slot] : 0;
             if (light == 0 || mode == 1 && vehicle != 0) result[slot] = vehicle;
             else {
@@ -144,7 +188,6 @@ public final class TrafficSignals {
     long delay(long now) {
         long wake = Long.MAX_VALUE;
         for (int slot = 0; slot < 4; slot++) {
-            if (car[slot] != 0 && freshUntil[slot] > now) wake = Math.min(wake, freshUntil[slot]);
             if (expiry[slot] <= now) continue;
             wake = Math.min(wake, expiry[slot]);
             long remaining = countdownEnd[slot] - now;

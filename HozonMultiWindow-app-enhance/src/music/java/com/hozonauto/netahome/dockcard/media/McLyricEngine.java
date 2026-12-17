@@ -12,6 +12,9 @@ import java.util.concurrent.atomic.AtomicLong;
 public final class McLyricEngine {
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final long NATIVE_LEASE_MS = 30000L;
+    private static final int BLUETOOTH = 1;
+    private static BluetoothLyrics bluetooth;
+    private static boolean bluetoothMissing;
     private static volatile LyricHost host;
     private static volatile LyricProtocol.Track track;
     private static long generation, progressMs, positionAtMs, nativeAtMs, nativeLineAtMs;
@@ -41,7 +44,7 @@ public final class McLyricEngine {
             });
     private static final Runnable INVALIDATE = new Runnable() {
         @Override public void run() {
-            if (track != null && trackIngress != INGRESS.get()) clearTrack(1);
+            if (bluetooth == null && track != null && trackIngress != INGRESS.get()) clearTrack(1);
             render();
         }
     };
@@ -64,7 +67,7 @@ public final class McLyricEngine {
                     return;
                 }
                 refreshTrack();
-                if (update.identity == null || update.identity != track) {
+                if (update.identity == null || update.identity != track || bluetooth != null) {
                     LyricDiagnostics.record(LyricDiagnostics.NATIVE_REJECTED, update.diagnosticTrace); return;
                 }
                 acceptNative(update.document, update.index);
@@ -102,6 +105,7 @@ public final class McLyricEngine {
                     invalidatePausedDisplay(16);
                 confirmedPause = null; confirmedPauseSelection = null;
                 setPosition(update.positionMs + (update.playing ? age : 0L), update.playing);
+                if (bluetooth != null) bluetooth.playback();
                 captureHistorical(update.receivedMs, update.positionMs, update.playing);
                 // Metadata/progress getters alone cannot establish a real pause episode.
                 if (!update.playing && age <= 5000L && historicalSample != null
@@ -210,6 +214,7 @@ public final class McLyricEngine {
         try {
             long age = SystemClock.elapsedRealtime() - receivedMs;
             int source = ((Integer) LyricHost.call(info, "getSourceType")).intValue();
+            if (source == BLUETOOTH) return null;
             boolean active = ((Boolean) LyricHost.call(info, "isPlayState")).booleanValue();
             int newState = ((Integer) LyricHost.call(info, "getNewPlayState")).intValue();
             if (source < 1 || source > 10 || (selection.uiId != 0 && selection.uiId != source)
@@ -341,6 +346,8 @@ public final class McLyricEngine {
             nativeLineProgressMs = positionNow();
         }
         nativeWindow = next; nativeIndex = index; nativeAtMs = now;
+        OfflineMusicDiagnostics.lyrics(OfflineMusicDiagnostics.track(track),track==null?0:track.generation,
+                0,7,19,OfflineMusicDiagnostics.OK,2,next.serial(),index,0);
         metadataFallback = false;
         render();
     }
@@ -389,6 +396,11 @@ public final class McLyricEngine {
         long revision = INGRESS.get();
         int source = LyricHost.source();
         Object info = LyricHost.media(source);
+        if (source == BLUETOOTH) {
+            refreshBluetooth(info, revision);
+            return;
+        }
+        bluetoothMissing = false;
         LyricProtocol.Track next = info == null ? null : LyricHost.track(source, info, generation + 1);
         if (revision != INGRESS.get()) return;
         if (next == null) { if (track != null) clearTrack(6); return; }
@@ -413,7 +425,187 @@ public final class McLyricEngine {
         }
     }
 
+    private static void refreshBluetooth(Object info, long revision) throws ReflectiveOperationException {
+        SelectionGuard.Stamp selected = SelectionGuard.current();
+        OfflineMusicDiagnostics.lyricIdentity(host.root.getContext().getApplicationContext());
+        if (!SelectionGuard.permitsAnonymousOem() || selected.uiId != 0 && selected.uiId != BLUETOOTH) {
+            if (track != null) clearTrack(3);
+            return;
+        }
+        String title = info == null ? "" : LyricHost.text(info, "getTitle").trim();
+        String artist = info == null ? "" : LyricHost.text(info, "getArtist").trim();
+        String album = info == null ? "" : LyricHost.text(info, "getAlbum").trim();
+        int identityIssue = BluetoothLyrics.identityIssue(artist, album);
+        boolean trusted = identityIssue == 0;
+        String singer = trusted ? artist.substring(album.length() + 3).trim() : artist;
+        boolean active = info != null && ((Boolean) LyricHost.call(info, "isPlaying")).booleanValue();
+        long duration = info == null ? 0L : Math.max(0L, ((Integer) LyricHost.call(info, "getDuration")).longValue());
+        long position = info == null ? 0L : ((Integer) LyricHost.call(info, "getProgress")).longValue();
+        if (revision != INGRESS.get() || !SelectionGuard.accepts(selected)) return;
+        boolean pausedSame = !active && trusted && bluetooth != null
+                && bluetooth.trusted && bluetooth.selection == selected && track.title.equals(album) && track.artist.equals(singer);
+        if (!BluetoothLyrics.known(title) && !(title.isEmpty() && pausedSame)) {
+            if (track != null) clearTrack(6);
+            if (!bluetoothMissing) OfflineMusicDiagnostics.lyrics(OfflineMusicDiagnostics.source(BLUETOOTH), generation,
+                    0, OfflineMusicDiagnostics.BT_TITLE, 7, OfflineMusicDiagnostics.METADATA_MISSING,
+                    0, active ? 1 : 0, 0, info == null ? 1 : title.isEmpty() ? 2 : 3);
+            bluetoothMissing = true;
+            return;
+        }
+        bluetoothMissing = false;
+        if (pausedSame && duration == 0) duration = track.durationMs;
+        LyricProtocol.Track next = new LyricProtocol.Track(BLUETOOTH, "", trusted ? album : title,
+                singer, album, duration, generation + 1);
+        synchronized (McLyricEngine.class) {
+            if (revision != INGRESS.get() || !SelectionGuard.accepts(selected)) return;
+            boolean changed = bluetooth == null || bluetooth.selection != selected || bluetooth.trusted != trusted
+                    || !next.sameSong(track);
+            if (changed) {
+                clearTrack(7);
+                track = next;
+                bluetooth = new BluetoothLyrics(selected, trusted);
+                healthChanged();
+            }
+            if (trackIngress != revision) {
+                explicitPlayback = false;
+                setPosition(position, active);
+            } else if (!explicitPlayback && active != playing) setPosition(positionNow(), active);
+            trackIngress = revision;
+            bluetooth.observe(title, artist, identityIssue);
+        }
+    }
+
+    static void bluetoothDrawn(LyricFrame frame, long revision) {
+        if (bluetooth != null && frame != null && frame.track == track && frame.document == bluetooth.document
+                && frame.trace == bluetooth.trace && !frame.retired && SelectionGuard.accepts(bluetooth.selection)
+                && trackIngress == INGRESS.get()) bluetooth.drawn(revision);
+    }
+
+    private static final class BluetoothLyrics {
+        static final int UNTRUSTED = 1, STATIC = 2, WAIT_CHANGE = 3, ROLLING = 4, PAUSED = 5, CLEARED = 6;
+        final SelectionGuard.Stamp selection;
+        final boolean trusted;
+        OfflineMusicDiagnostics.Trace trace;
+        LyricDocument document;
+        String previous = "";
+        int gate, attempt, display;
+        long deadline, submittedRevision, drawnRevision;
+
+        BluetoothLyrics(SelectionGuard.Stamp stamp, boolean merged) {
+            selection = stamp;
+            trusted = merged;
+            trace = OfflineMusicDiagnostics.track(track);
+            if (trace != null) trace.lyricProvider = OfflineMusicDiagnostics.BT_TITLE;
+        }
+
+        static boolean known(String value) {
+            return !value.isEmpty() && !"unknow".equalsIgnoreCase(value) && !"unknown".equalsIgnoreCase(value)
+                    && !"<unknown>".equalsIgnoreCase(value) && !"null".equalsIgnoreCase(value)
+                    && !"未知".equals(value) && !"未知歌手".equals(value) && !"未知歌曲".equals(value)
+                    && !"未知专辑".equals(value) && !"蓝牙音乐".equals(value) && !"蓝牙未连接".equals(value)
+                    && !"蓝牙音乐未连接".equals(value) && !"未连接".equals(value);
+        }
+
+        static int identityIssue(String combined, String album) {
+            if (!known(album)) return 1;
+            if (!known(combined)) return 2;
+            if (!combined.startsWith(album + " - ")) return 3;
+            String singer = combined.substring(album.length() + 3).trim();
+            if (!known(singer)) return 4;
+            return singer.contains(" - ") ? 5 : 0;
+        }
+
+        void observe(String title, String combined, int identityIssue) {
+            if (!trusted) { metadata(UNTRUSTED, OfflineMusicDiagnostics.IDENTITY, identityIssue); return; }
+            if (!playing) { metadata(PAUSED, OfflineMusicDiagnostics.OBSERVED, 0); return; }
+            if (!known(title) || title.equalsIgnoreCase(track.title) || title.equalsIgnoreCase(track.artist)
+                    || title.equalsIgnoreCase(combined) || title.length() > LyricDocument.MAX_LINE_CHARS
+                    || title.equals("暂无歌词") || title.equals("纯音乐")) {
+                finish(OfflineMusicDiagnostics.CANCELLED, submittedRevision, STATIC);
+                previous = "";
+                document = null;
+                metadata(STATIC, OfflineMusicDiagnostics.REFUSED, 0);
+                return;
+            }
+            if (title.equalsIgnoreCase(previous)) { playback(); return; }
+            boolean first = previous.isEmpty();
+            previous = title;
+            if (first) { metadata(WAIT_CHANGE, OfflineMusicDiagnostics.OBSERVED, 0); return; }
+            LyricDocument next = LyricDocument.window(java.util.Collections.singletonList(title), 0);
+            if (next == null) {
+                finish(OfflineMusicDiagnostics.CANCELLED, submittedRevision, STATIC);
+                document = null;
+                previous = "";
+                metadata(STATIC, OfflineMusicDiagnostics.LYRIC_FORMAT, 0);
+                return;
+            }
+            finish(OfflineMusicDiagnostics.CANCELLED, submittedRevision, ROLLING);
+            document = next;
+            nativeLineProgressMs = positionNow();
+            trace = OfflineMusicDiagnostics.request(track);
+            if (attempt < Integer.MAX_VALUE) attempt++;
+            if (trace != null) {
+                trace.lyricProvider = OfflineMusicDiagnostics.BT_TITLE;
+                trace.lyricAttempt = attempt;
+            }
+            display = 0;
+            submittedRevision = drawnRevision = 0;
+            deadline = SystemClock.elapsedRealtime() + 5000L;
+            metadata(ROLLING, OfflineMusicDiagnostics.OK, 0);
+            event(0, OfflineMusicDiagnostics.OBSERVED, document.serial(), title.length(), 0, 0);
+        }
+
+        void playback() {
+            if (!trusted) return;
+            if (!playing) metadata(PAUSED, OfflineMusicDiagnostics.OBSERVED, 0);
+            else if (document != null) metadata(ROLLING, OfflineMusicDiagnostics.OK, 0);
+            else if (!previous.isEmpty()) metadata(WAIT_CHANGE, OfflineMusicDiagnostics.OBSERVED, 0);
+        }
+
+        void metadata(int state, int reason, int detail) {
+            if (state == gate) return;
+            gate = state;
+            event(7, reason, state, playing ? 1 : 0, document == null ? 0 : document.serial(), detail);
+        }
+
+        void presented(boolean accepted, int result, long revision) {
+            if (document == null || display == result && (!accepted || submittedRevision == revision)) return;
+            display = result;
+            if (accepted) submittedRevision = revision;
+            event(8, accepted ? OfflineMusicDiagnostics.OK : OfflineMusicDiagnostics.FAILED,
+                    document.serial(), result, revision, accepted ? 1 : 0);
+        }
+
+        void drawn(long revision) {
+            if (document == null || display != LyricHealth.SUBMITTED || revision != submittedRevision || revision == drawnRevision) return;
+            drawnRevision = revision;
+            if (deadline != 0 && SystemClock.elapsedRealtime() >= deadline) finish(OfflineMusicDiagnostics.TIMEOUT, revision, 0);
+            if (deadline != 0) finish(OfflineMusicDiagnostics.OK, revision, 0);
+            else event(9, OfflineMusicDiagnostics.OK, document.serial(), LyricFrame.DRAW, LyricFrame.DRAWN, revision);
+        }
+
+        void finish(int reason, long revision, int cause) {
+            if (deadline == 0) return;
+            deadline = 0;
+            event(1, reason, document.serial(), display, revision, cause);
+        }
+
+        void close(int reason) {
+            finish(OfflineMusicDiagnostics.CANCELLED, submittedRevision, CLEARED);
+            metadata(CLEARED, OfflineMusicDiagnostics.CANCELLED, reason);
+        }
+
+        void event(int phase, int reason, long first, long second, long third, long fourth) {
+            OfflineMusicDiagnostics.lyrics(trace, track.generation, attempt, OfflineMusicDiagnostics.BT_TITLE,
+                    phase, reason, first, second, third, fourth);
+        }
+    }
+
     private static void clearTrack(int diagnosticReason) {
+        if (bluetooth != null) {
+            bluetooth.close(diagnosticReason);
+            bluetooth = null;
+        }
         if(host!=null) { host.health.lastClear=diagnosticReason;host.health.display=LyricHealth.CLEARED; }
         if (track != null) OfflineMusicDiagnostics.record(23,0,OfflineMusicDiagnostics.track(track));
         generation++;
@@ -453,7 +645,7 @@ public final class McLyricEngine {
     static LyricProtocol.Session connect(String provider) {
         try { if (host != null) refreshTrack(); }
         catch (ReflectiveOperationException error) { throw new IllegalStateException("Unavailable host track", error); }
-        if (host == null || !host.root.isAttachedToWindow() || track == null)
+        if (host == null || !host.root.isAttachedToWindow() || track == null || track.source == BLUETOOTH)
             throw new IllegalStateException("No attached current track");
         synchronized (McLyricEngine.class) {
             if (trackIngress != INGRESS.get()) throw new IllegalStateException("Ingress changed");
@@ -619,6 +811,7 @@ public final class McLyricEngine {
     }
 
     private static LyricDocument displayDocument() {
+        if (bluetooth != null) return bluetooth.document;
         PausedDisplay held = retainedPause();
         return nativeWindow != null ? nativeWindow : providerDocument != null ? providerDocument
                 : held == null ? null : held.document;
@@ -644,7 +837,7 @@ public final class McLyricEngine {
                 LyricHealth.age(historicalSample.observedElapsedMs,SystemClock.elapsedRealtime());
         HISTORICAL.healthState(s);
         LyricDocument doc=displayDocument();
-        if(doc!=null) { s.document=doc==nativeWindow?1:2;s.rows=LyricHealth.bucket(doc.lines().size()); }
+        if(doc!=null) { s.document=doc==nativeWindow || bluetooth!=null?1:2;s.rows=LyricHealth.bucket(doc.lines().size()); }
     }
     static void render() {
         if (!mainThread() || host == null) return;
@@ -655,9 +848,20 @@ public final class McLyricEngine {
             return;
         }
         ExternalLyrics.stop();
-        if (track != null && trackIngress != INGRESS.get()) clearTrack(1);
+        if (bluetooth != null && !SelectionGuard.accepts(bluetooth.selection)) clearTrack(3);
+        if (track != null && trackIngress != INGRESS.get()) {
+            if (bluetooth == null) clearTrack(1);
+            else {
+                try { refreshTrack(); }
+                catch (ReflectiveOperationException | RuntimeException error) {
+                    clearTrack(9); diagnostic("bluetooth_refresh", error);
+                }
+            }
+        }
         ensureHistoricalProvider();
         long now = SystemClock.elapsedRealtime();
+        if (bluetooth != null && bluetooth.deadline != 0 && now >= bluetooth.deadline)
+            bluetooth.finish(OfflineMusicDiagnostics.TIMEOUT, bluetooth.submittedRevision, 0);
         if (session != null && now - session.lastReceivedMs >= LyricProtocol.LEASE_MS) {
             session.closed = true; session = null; providerDocument = null;
             providerDocumentPresented = false;
@@ -671,17 +875,18 @@ public final class McLyricEngine {
             invalidatePausedDisplay(10);
         }
         LyricDocument selected = displayDocument();
+        boolean window = bluetooth != null || selected == nativeWindow;
         boolean plain = selected != null && selected.plain();
         long lyricPosition = plain ? 0L : held != null && selected == held.document ? held.positionMs : documentPositionNow();
-        int index = selected == null ? -1 : selected == nativeWindow ? nativeIndex : plain ? 0 : selected.indexAt(lyricPosition);
-        long duration = plain ? 0L : selected == nativeWindow ? nativeDurationMs
+        int index = selected == null ? -1 : bluetooth != null ? 0 : window ? nativeIndex : plain ? 0 : selected.indexAt(lyricPosition);
+        long duration = plain ? 0L : window ? nativeDurationMs
                 : selected == null ? 8000L : selected.lineDuration(index, track == null ? 0 : track.durationMs);
-        long elapsed = plain ? 0L : selected == nativeWindow ? Math.max(0, positionNow() - nativeLineProgressMs)
+        long elapsed = plain ? 0L : window ? Math.max(0, positionNow() - nativeLineProgressMs)
                 : selected == null ? 0 : selected.elapsedInLine(index, lyricPosition);
         synchronized (McLyricEngine.class) {
             boolean current = track != null && trackIngress == INGRESS.get();
             LyricFrame frame=host.frame(current?selected:null,
-                    selected==nativeWindow?selected:held!=null && selected==held.document?held:session,track);
+                    window?selected:held!=null && selected==held.document?held:session,track);
             if (plain) frame.stopMotion();
             else {
                 frame.clock(progressMs,lyricPosition,positionAtMs<=0?-1:now-positionAtMs,playing?1f:0f,playing);
@@ -690,6 +895,10 @@ public final class McLyricEngine {
             }
             boolean presented = host.present(current ? selected : null, current ? index : -1, duration, elapsed, playing && !plain,
                     generation, metadataFallback || !current, track,frame);
+            if (bluetooth != null && current) {
+                bluetooth.presented(presented, host.health.display, host.view.healthRevision());
+                if (host.health.display == LyricHealth.EMPTY_UI) clearTrack(4);
+            }
             providerDocumentPresented = presented && current && selected != null && selected == providerDocument
                     && session != null && !session.closed;
         }
@@ -702,6 +911,7 @@ public final class McLyricEngine {
     private static void scheduleExpiry() {
         MAIN.removeCallbacks(EXPIRY);
         long now = SystemClock.elapsedRealtime(), deadline = Long.MAX_VALUE;
+        if (bluetooth != null && bluetooth.deadline != 0) deadline = bluetooth.deadline;
         if (session != null) deadline = Math.min(deadline, session.lastReceivedMs + LyricProtocol.LEASE_MS);
         if (nativeWindow != null) deadline = Math.min(deadline, nativeAtMs + NATIVE_LEASE_MS);
         if (playing && nativeWindow == null && providerDocument != null && !providerDocument.plain()) {
@@ -712,7 +922,7 @@ public final class McLyricEngine {
     }
 
     private static void captureHistorical(long observed, long position, boolean active) {
-        if (track == null || trackIngress != INGRESS.get() || historicalObservation == Long.MAX_VALUE
+        if (track == null || track.source == BLUETOOTH || trackIngress != INGRESS.get() || historicalObservation == Long.MAX_VALUE
                 || observed < 0 || position < 0 || position > Integer.MAX_VALUE
                 || (track.durationMs > 0 && position > track.durationMs)) return;
         historicalSample = new HistoricalLyricProvider.Sample(track, ++historicalObservation, observed,
@@ -720,7 +930,7 @@ public final class McLyricEngine {
     }
 
     private static void ensureHistoricalProvider() {
-        if (host == null || !host.root.isAttachedToWindow() || track == null || historicalAwaitProgress
+        if (host == null || !host.root.isAttachedToWindow() || track == null || track.source == BLUETOOTH || historicalAwaitProgress
                 || trackIngress != INGRESS.get() || historicalSample == null
                 || retainedPause() != null
                 || HISTORICAL.runningFor(track) || (session != null && !session.closed)

@@ -89,9 +89,10 @@ public class RoadTestLog {
             long wall, long mono, long eventSequence, long tid, long javaThread) {
         try {
             String raw = message == null ? "unknown" : message;
+            long seq = SYSTEM_SEQUENCE.incrementAndGet();
             // All valid 16 KiB collector records fit intact. Oversize records are rejected, never silently cut.
             if (raw.length() > MAX_RECORD_CHARS) { SYSTEM_DROPPED.incrementAndGet(); return false; }
-            try { Archive.offer(module, event, raw, wall, mono, priority); }
+            try { Archive.offer(module, event, raw, wall, mono, priority, seq, eventSequence); }
             catch (RuntimeException ignored) { sLogFailures++; }
             String escaped = systemEscape(raw);
             int parts = 0, offset = 0;
@@ -113,7 +114,6 @@ public class RoadTestLog {
             if (SYSTEM_FIRST.compareAndSet(false, true)) android.util.Log.println(android.util.Log.INFO, SYSTEM_TAG,
                     "module=core event=system_log_start sink=logcat " + systemIdentity + " pid=" + PID + " session=" + SESSION_NS
                     + " seq=" + SYSTEM_SEQUENCE.incrementAndGet() + " part=1 parts=1 durable=false payload_limit_bytes=3000 fragment_encoding=backslash");
-            long seq = SYSTEM_SEQUENCE.incrementAndGet();
             String prefix = "module=" + systemToken(module, 16) + " event=" + systemToken(event, 96)
                     + " sink=logcat " + systemIdentity + " pid=" + PID + " session=" + SESSION_NS + " seq=" + seq
                     + " event_seq=" + eventSequence + " wall_ms=" + wall + " mono_ns=" + mono
@@ -176,6 +176,8 @@ public class RoadTestLog {
     // wall ms, monotonic ns, ordinal, kernel tid, Java thread id, memory charge.
     private static final long[][] QUEUE_META = new long[QUEUE_CAPACITY][6];
     private static int queueHead, queueSize, queueBytes, rateCount;
+    private static int criticalRateCount;
+    private static final AtomicLong CRITICAL_REJECTED = new AtomicLong();
     private static long rateWindow;
     private static final java.util.concurrent.atomic.AtomicLong OFFERS = new java.util.concurrent.atomic.AtomicLong();
     private static final java.util.concurrent.atomic.AtomicLong ACCEPTED = new java.util.concurrent.atomic.AtomicLong();
@@ -307,60 +309,118 @@ public class RoadTestLog {
         private static final AtomicLong missed = new AtomicLong();
         private static final AtomicLong failed = new AtomicLong();
         private static final AtomicLong sampled = new AtomicLong();
+        private static final AtomicLong offers = new AtomicLong(), queued = new AtomicLong(), written = new AtomicLong();
+        private static final AtomicLong missedTotal = new AtomicLong(), failedTotal = new AtomicLong(), sampledTotal = new AtomicLong();
+        private static final AtomicLong unavailable = new AtomicLong(), rotations = new AtomicLong(), evicted = new AtomicLong();
+        private static final AtomicLong filtered = new AtomicLong(), clipped = new AtomicLong();
+        private static final AtomicLong criticalMissed = new AtomicLong();
+        private static volatile long deepStartedWall, deepDeadlineWall;
         private static final java.util.concurrent.ThreadPoolExecutor writer = new java.util.concurrent.ThreadPoolExecutor(
                 1, 1, 30, java.util.concurrent.TimeUnit.SECONDS, new java.util.concurrent.ArrayBlockingQueue<Runnable>(128));
         private static final Map<String,Long> ticks = new HashMap<>();
+        private static final Map<String,String> states = new HashMap<>();
         private static final java.util.regex.Pattern SAFE = java.util.regex.Pattern.compile(
-                "(?:^|\\s)(event|phase|stage|result|reason|state|status|action|source|mode|success|enabled|saved|observed|outcome|count|request|operation|seq|generation|visible|drop_full|drop_rate|drop_busy|failures|latency_ms|duration_ms|width|height|points|lanes|pilot|lcc|nnp|nnpIcon|override|requested_adas|requested|collection)=([a-z_]{1,48}|-?[0-9]{1,16})(?=\\s|$)");
+                "(?:^|\\s)(event|phase|stage|result|reason|state|status|action|source|mode|success|enabled|saved|observed|outcome|count|request|operation|seq|generation|visible|drop_full|drop_rate|drop_busy|failures|latency_ms|duration_ms|width|height|points|lanes|pilot|lcc|nnp|nnpIcon|override|requested_adas|requested|collection"
+                + "|provider|attempt|selection|connection|flow|track_epoch|event_seq|http_status|business_status|score|threshold|candidate_count|detail_a|detail_b|detail_c|detail_d"
+                + "|gear|raw|property_id|area_id|property_status|read_ms|age_ms|drive_window|drive_eligible|retries|permission|queue_dropped|recovered_drops|legacy_queue_dropped"
+                + "|store_budget_dropped|store_queue_rejected|store_worker_failures|api_accepted_before|api_rejected_before|journal_dropped|journal_failed|sink_api|durable"
+                + "|system_dropped_records|system_failures|offered|accepted|dispatched|written|drop_error|truncated|started_wall_ms|deadline_wall_ms|remaining_ms|scope|period)=([A-Za-z0-9_.:+-]{1,128})(?=\\s|$)");
         private static final String[] GROUPS = {"完整性", "SR与采集", "红绿灯与读秒", "音乐与歌词", "设置", "异常"};
         private static File active;
         private static long nextTrim;
 
-        public static long remaining() { return Math.max(0, until - android.os.SystemClock.elapsedRealtime()); }
-        public static void deep(boolean enabled) {
+        public static synchronized long remaining() {
+            long left = until - android.os.SystemClock.elapsedRealtime();
+            if (until != 0 && left <= 0) {
+                until = 0;
+                ssLog("diagnostic", "phase=mode_end enabled=false reason=expired started_wall_ms=" + deepStartedWall
+                        + " deadline_wall_ms=" + deepDeadlineWall + " remaining_ms=0");
+            }
+            return Math.max(0, left);
+        }
+        public static synchronized void deep(boolean enabled) {
+            deepStartedWall = enabled ? System.currentTimeMillis() : deepStartedWall;
+            deepDeadlineWall = enabled ? deepStartedWall + 1800000 : deepDeadlineWall;
             until = enabled ? android.os.SystemClock.elapsedRealtime() + 1800000 : 0;
-            ssLog("diagnostic", "enabled=" + enabled);
+            ssLog("diagnostic", "phase=" + (enabled ? "mode_start" : "mode_end") + " enabled=" + enabled
+                    + " reason=" + (enabled ? "user_start" : "user_stop") + " started_wall_ms=" + deepStartedWall
+                    + " deadline_wall_ms=" + deepDeadlineWall + " remaining_ms=" + (enabled ? 1800000 : 0));
         }
 
-        private static void offer(String module, String tag, String raw, long wall, long mono, int priority) {
-            if (context == null || tag == null || tag.length() > 64) return;
+        private static void offer(String module, String tag, String raw, long wall, long mono, int priority, long sequence, long eventSequence) {
+            offers.incrementAndGet();
+            if (context == null || tag == null || !tag.matches("[a-zA-Z_][a-zA-Z_0-9]{0,63}")) { unavailable.incrementAndGet(); return; }
             boolean detail = remaining() > 0;
-            String data = raw.substring(0, Math.min(raw.length(), 2048));
+            long startedWall = deepStartedWall, deadlineWall = deepDeadlineWall;
+            String data = raw;
             try {
+                boolean critical = criticalEvent(tag, raw);
+                if (!critical && writer.getQueue().remainingCapacity() <= 16) { missed.incrementAndGet(); missedTotal.incrementAndGet(); return; }
                 writer.execute(() -> {
                     try {
-                        if (!tag.matches("[a-zA-Z_][a-zA-Z_0-9]{0,63}")) return;
                         boolean lights = tag.equals("sr_lights");
-                        boolean sr = "sr".equals(module) || "nav".equals(module) || tag.startsWith("lane")
+                        boolean sr = "sr".equals(module) || "nav".equals(module) || tag.equals("nav_collection") || tag.startsWith("lane")
                                 || tag.equals("icons") || tag.equals("switch") || tag.equals("naming") || tag.equals("swap");
                         int group = lights ? 2 : "music".equals(module) || tag.equals("neta_control") ? 3 : sr ? 1 : 0;
                         boolean fault = priority >= 5 || data.contains("failed") || data.contains("reject=") || data.contains("saved=false");
-                        if (!lights && !fault && !data.contains("request=") && !tag.equals("diagnostic")) {
-                            Long last = ticks.get(tag);
-                            if (last != null && mono >= last && mono - last < (detail ? 100000000L : 2000000000L)) {
-                                sampled.incrementAndGet(); return;
-                            }
-                            if (ticks.size() >= 256) ticks.clear();
-                            ticks.put(tag, mono);
+                        JSONObject fields = new JSONObject();
+                        if (!lights) {
+                            java.util.regex.Matcher match = SAFE.matcher(data);
+                            while (match.find()) fields.put(match.group(1), match.group(2));
+                            if (fields.length() == 0) filtered.incrementAndGet();
                         }
+                        String phase = fields.optString("phase");
+                        String stateKey = tag + ":" + phase + ":" + fields.optString("source");
+                        String state = fields.optString("state") + ":" + fields.optString("status") + ":"
+                                + fields.optString("success") + ":" + fields.optString("enabled") + ":" + fields.optString("reason");
+                        boolean changed = !state.equals(states.get(stateKey));
+                        boolean permission = phase.equals("powertrain_permission");
+                        boolean terminal = phase.contains("terminal") || phase.endsWith("_end") || phase.endsWith("_start")
+                                || phase.equals("start") || phase.equals("terminal") || tag.equals("switch") || tag.equals("naming");
+                        if (!lights && !terminal && !tag.equals("diagnostic") && !changed
+                                && (permission || !fault && !data.contains("request="))) {
+                            Long last = ticks.get(stateKey);
+                            long interval = permission ? (detail ? 2000000000L : 30000000000L) : (detail ? 100000000L : 2000000000L);
+                            if (last != null && mono >= last && mono - last < interval) {
+                                sampled.incrementAndGet(); sampledTotal.incrementAndGet(); return;
+                            }
+                        }
+                        if (ticks.size() >= 256) { ticks.clear(); states.clear(); }
+                        ticks.put(stateKey, mono);
+                        states.put(stateKey, state);
                         JSONObject entry = new JSONObject().put("wall_ms", wall).put("mono_ns", mono).put("process_session", SESSION_NS)
+                                .put("diagnostic_seq", sequence).put("event_seq", eventSequence).put("schema", 2)
                                 .put("version", systemIdentity).put("group", group).put("event", tag).put("deep", detail)
+                                .put("input_chars", data.length()).put("deep_started_wall_ms", startedWall).put("deep_deadline_wall_ms", deadlineWall)
                                 .put("fault", fault).put("setting", tag.equals("diagnostic") || tag.equals("switch") || lights &&
                                         (data.contains("change=") || data.contains("saved=") || data.contains("collection") || data.contains("open mode=")));
-                        if (lights) entry.put("trace", data);
-                        else {
-                            java.util.regex.Matcher match = SAFE.matcher(data);
-                            JSONObject fields = new JSONObject();
-                            while (match.find()) fields.put(match.group(1), match.group(2));
-                            entry.put("fields", fields);
+                        if (lights) {
+                            boolean cut = data.contains("[truncated_at_enqueue]");
+                            if (cut) clipped.incrementAndGet();
+                            entry.put("trace", data).put("trace_truncated", cut).put("trace_limit_chars", MAX_RECORD_CHARS);
                         }
+                        else entry.put("fields", fields).put("field_policy", "causal_allowlist_v2");
+                        entry.put("retention_process", counters());
                         long dropped = missed.get(), errors = failed.get(), skipped = sampled.get();
                         if (dropped + errors + skipped > 0) entry.put("lost", dropped).put("recovered_errors", errors).put("sampled", skipped);
                         append(folder(), entry.toString(), wall);
+                        written.incrementAndGet();
                         missed.addAndGet(-dropped); failed.addAndGet(-errors); sampled.addAndGet(-skipped);
-                    } catch (Exception failure) { failed.incrementAndGet(); }
+                    } catch (Exception failure) { failed.incrementAndGet(); failedTotal.incrementAndGet(); }
                 });
-            } catch (java.util.concurrent.RejectedExecutionException busy) { missed.incrementAndGet(); }
+                queued.incrementAndGet();
+            } catch (java.util.concurrent.RejectedExecutionException busy) {
+                missed.incrementAndGet(); missedTotal.incrementAndGet();
+                if (criticalEvent(tag, raw)) criticalMissed.incrementAndGet();
+            }
+        }
+
+        private static JSONObject counters() throws org.json.JSONException {
+            return new JSONObject().put("scope", "process_non_atomic_before_write").put("offered", offers.get()).put("queued", queued.get())
+                    .put("written", written.get()).put("queue_dropped", missedTotal.get()).put("write_failed", failedTotal.get())
+                    .put("sampled", sampledTotal.get()).put("unavailable", unavailable.get()).put("rotations", rotations.get())
+                    .put("critical_queue_dropped", criticalMissed.get())
+                    .put("files_evicted", evicted.get()).put("fields_empty", filtered.get()).put("trace_truncated", clipped.get());
         }
 
         private static File folder() throws IOException {
@@ -372,7 +432,7 @@ public class RoadTestLog {
         private static File[] records(File dir) throws IOException {
             File[] files = dir.listFiles((parent, name) -> name.startsWith("events-") && name.endsWith(".jsonl"));
             if (files == null) throw new IOException();
-            java.util.Arrays.sort(files, java.util.Comparator.comparingLong(File::lastModified).reversed());
+            java.util.Arrays.sort(files, java.util.Comparator.comparingLong(File::lastModified).reversed().thenComparing(File::getName));
             return files;
         }
 
@@ -382,11 +442,15 @@ public class RoadTestLog {
             if (rotate || now >= nextTrim) {
                 if (rotate) {
                     active = File.createTempFile("events-", ".jsonl", dir);
+                    rotations.incrementAndGet();
                 }
                 int keep = 9;
                 for (File item : records(dir)) {
                     if (item.equals(active)) continue;
-                    if ((now - item.lastModified() > 86400000L || keep-- <= 0) && !item.delete() && item.exists()) throw new IOException();
+                    if (now - item.lastModified() > 86400000L || keep-- <= 0) {
+                        if (!item.delete() && item.exists()) throw new IOException();
+                        evicted.incrementAndGet();
+                    }
                 }
                 nextTrim = now + 60000;
             }
@@ -408,7 +472,10 @@ public class RoadTestLog {
             long since = now - new long[]{1800000, 7200000, 86400000}[period];
             StringBuilder inventory = new StringBuilder("条目\t记录数\n");
             File[] files = records(dir);
+            inventory.append("保留源目录 desktop-diagnostic，发现文件 ").append(files.length)
+                    .append("；合计目标最多10文件（含活动文件）、每文件2MiB、24小时淘汰，容量可能先淘汰。\n");
             int rejected = 0, total = 0;
+            long historyLost = 0, historyFailed = 0, historySampled = 0;
             try (ZipOutputStream zip = new ZipOutputStream(new BufferedOutputStream(destination))) {
                 for (int group = 0; group < GROUPS.length; group++) {
                     if (scope != 0 && group > 0 && group < 4 && scope != group) continue;
@@ -430,6 +497,11 @@ public class RoadTestLog {
                                 int kind = entry.optInt("group", -1);
                                 if (scope != 0 && kind != scope && kind != 0) continue;
                                 if (group == 4 ? !entry.optBoolean("setting") : group == 5 ? !entry.optBoolean("fault") : kind != group) continue;
+                                if (group < 4) {
+                                    historyLost += entry.optLong("lost", 0);
+                                    historyFailed += entry.optLong("recovered_errors", 0);
+                                    historySampled += entry.optLong("sampled", 0);
+                                }
                                 zip.write((line + "\n").getBytes(StandardCharsets.UTF_8));
                                 count++;
                             }
@@ -437,6 +509,17 @@ public class RoadTestLog {
                     }
                     inventory.append(name).append('\t').append(count).append('\n');
                     if (group < 4) total += count;
+                }
+                if (scope == 0 || scope == 1) {
+                    zip.putNextEntry(new ZipEntry("DRIVE.jsonl"));
+                    int[] rows = com.hozonauto.multiwindow.collection.NavLogStore.exportDrive(context, zip, period == 2 ? 0 : since, now);
+                    inventory.append("DRIVE.jsonl\t").append(rows[0] + rows[1]).append(" 环境帧 ").append(rows[0])
+                            .append(" 产点回调 ").append(rows[1]).append(" 跳过损坏行 ").append(rows[2]).append('\n');
+                    inventory.append("DRIVE请求 ").append(request).append(' ')
+                            .append(com.hozonauto.multiwindow.collection.NavLogStore.exportHealth()).append('\n');
+                    total += rows[0] + rows[1];
+                    rejected += rows[2];
+                    ssLog("nav_collection", "request=" + request + " phase=drive_export count=" + (rows[0] + rows[1]) + " failures=" + rows[2]);
                 }
                 zip.putNextEntry(new ZipEntry("版本.txt"));
                 zip.write(version.getBytes(StandardCharsets.UTF_8));
@@ -446,7 +529,17 @@ public class RoadTestLog {
                 zip.write(("L EP32  导出请求 " + request + "\n" + version + "\n范围 " + (scope == 0 ? "全部功能" : GROUPS[scope])
                         + "  时间(ms) " + since + " 至 " + now + "\n记录 " + total + " 条，损坏行 " + rejected
                         + "，待报告丢弃 " + missed + "，写入失败 " + failed + "\n" + inventory
-                        + "零条表示当前范围无保留记录。设置与异常是分类记录的子集。draw 表示控件绘制，实际屏幕效果需现场确认。")
+                        + "所选保留记录中的历史汇总：队列丢弃 " + historyLost + "，写失败 " + historyFailed + "，采样抑制 " + historySampled
+                        + "\n导出时未汇总余量：采样 " + sampled + "。余量为0不代表历史无丢弃。历史汇总可能跨筛选边界，已轮转/未产生/未进入记录器的事件不可恢复。"
+                        + "\n本进程累计快照（非原子、全部功能）：" + counters()
+                        + "\n上游入队累计：busy=" + DROP_BUSY + " full=" + DROP_FULL + " rate=" + DROP_RATE + " error=" + DROP_ERROR
+                        + " truncated=" + TRUNCATED + "；logcat累计拒绝=" + SYSTEM_DROPPED + " 写失败=" + SYSTEM_FAILURES
+                        + " 关键入队拒绝=" + CRITICAL_REJECTED + "（关键事件预留64条/秒、16队列槽和128KiB；仍可能因锁竞争、预算或队列满拒绝，不保证无损）"
+                        + "\n当前模式 " + (remaining() > 0 ? "深度" : "普通") + "，深度剩余ms " + remaining()
+                        + "，最近深度开始/截止wall_ms " + deepStartedWall + "/" + deepDeadlineWall
+                        + "\n普通持续保留关键生命周期、终态、失败和状态变化；深度30分钟增加细节频率，可提前停止，进程重启恢复普通。两模式均有采样、队列和容量边界，不改变环境采集。"
+                        + "\n本地单文件2MiB、目标最多10文件、24小时筛选；logcat供实时关联，本地JSONL用diagnostic_seq关联logcat seq。"
+                        + "\n零条表示当前范围无保留记录。设置与异常是分类记录的子集。draw 表示控件绘制，实际屏幕效果需现场确认。")
                         .getBytes(StandardCharsets.UTF_8));
             }
         }
@@ -587,33 +680,43 @@ public class RoadTestLog {
     public static void ssLog(String tag, String msg) {
         long started = android.os.SystemClock.elapsedRealtimeNanos();
         long ordinal = OFFERS.incrementAndGet();
+        boolean critical = criticalEvent(tag, msg);
         try {
-            if (!writerReady) { DROP_ERROR.incrementAndGet(); return; }
-            if (!QUEUE_LOCK.tryLock()) { DROP_BUSY.incrementAndGet(); return; }
+            if (!writerReady) { DROP_ERROR.incrementAndGet(); if (critical) CRITICAL_REJECTED.incrementAndGet(); return; }
+            if (!QUEUE_LOCK.tryLock()) { DROP_BUSY.incrementAndGet(); if (critical) CRITICAL_REJECTED.incrementAndGet(); return; }
             try {
                 long now = android.os.SystemClock.elapsedRealtimeNanos();
-                if (now - rateWindow >= 1000000000L) { rateWindow = now; rateCount = 0; }
-                if (rateCount >= MAX_RECORDS_PER_SECOND) { DROP_RATE.incrementAndGet(); return; }
+                if (now - rateWindow >= 1000000000L) { rateWindow = now; rateCount = 0; criticalRateCount = 0; }
+                if (critical ? criticalRateCount >= 64 : rateCount >= MAX_RECORDS_PER_SECOND - 64) {
+                    DROP_RATE.incrementAndGet(); if (critical) CRITICAL_REJECTED.incrementAndGet(); return;
+                }
                 String safeTag = tag == null ? "unknown" : tag;
                 String safeMsg = msg == null ? "unknown" : msg;
                 boolean cut = safeTag.length() > 128 || safeMsg.length() > MAX_RECORD_CHARS;
                 safeTag = safeTag.substring(0, Math.min(128, safeTag.length()));
-                safeMsg = safeMsg.substring(0, Math.min(MAX_RECORD_CHARS, safeMsg.length()));
+                safeMsg = safeMsg.substring(0, Math.min(MAX_RECORD_CHARS - (cut ? 23 : 0), safeMsg.length()));
                 if (cut) { safeMsg += " [truncated_at_enqueue]"; TRUNCATED.incrementAndGet(); }
                 int charge = 2 * (safeTag.length() + safeMsg.length()) + 128;
-                if (queueSize == QUEUE_CAPACITY || charge > QUEUE_MEMORY_BYTES - queueBytes) {
-                    DROP_FULL.incrementAndGet(); return;
+                if (queueSize >= QUEUE_CAPACITY - (critical ? 0 : 16) || charge > QUEUE_MEMORY_BYTES - queueBytes - (critical ? 0 : 131072)) {
+                    DROP_FULL.incrementAndGet(); if (critical) CRITICAL_REJECTED.incrementAndGet(); return;
                 }
                 int index = (queueHead + queueSize) % QUEUE_CAPACITY;
                 QUEUE_TAGS[index] = safeTag; QUEUE_MESSAGES[index] = safeMsg;
                 long[] meta = QUEUE_META[index];
                 meta[0] = System.currentTimeMillis(); meta[1] = started; meta[2] = ordinal;
                 meta[3] = android.os.Process.myTid(); meta[4] = Thread.currentThread().getId(); meta[5] = charge;
-                queueSize++; queueBytes += charge; rateCount++; ACCEPTED.incrementAndGet();
+                queueSize++; queueBytes += charge; if (critical) criticalRateCount++; else rateCount++; ACCEPTED.incrementAndGet();
             } finally { QUEUE_LOCK.unlock(); }
             java.util.concurrent.locks.LockSupport.unpark(LOG_WRITER);
         } catch (Throwable failure) { DROP_ERROR.incrementAndGet(); }
         finally { perfRecord(0, started, android.os.SystemClock.elapsedRealtimeNanos(), ordinal); }
+    }
+
+    private static boolean criticalEvent(String tag, String message) {
+        if (tag == null || message == null) return false;
+        return tag.equals("diagnostic") || tag.equals("diagnostic_export") || tag.equals("switch") || tag.equals("naming")
+                || message.contains("phase=gear_") || message.contains("terminal") || message.contains("result=failed")
+                || message.contains("phase=start ") || message.contains("phase=cancel");
     }
 
     private static void writerLoop() {

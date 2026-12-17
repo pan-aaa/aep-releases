@@ -90,24 +90,28 @@ public final class ExternalLyrics {
     }
 
     private static final class Song {
-        final String id, title, artist, album;
+        final String id, title, artist, album, sodaId;
         final long duration;
-        Song(MediaMetadata metadata) {
-            this(metadata, text(metadata, MediaMetadata.METADATA_KEY_ARTIST));
+        Song(MediaMetadata metadata, boolean soda) {
+            this(metadata, text(metadata, MediaMetadata.METADATA_KEY_ARTIST), soda);
         }
         Song(MediaMetadata metadata, String originalArtist) {
+            this(metadata, originalArtist, false);
+        }
+        Song(MediaMetadata metadata, String originalArtist, boolean soda) {
             id = text(metadata, MediaMetadata.METADATA_KEY_MEDIA_ID);
+            sodaId = soda ? HistoricalLyricsClient.sodaHint(metadata, id) : "";
             title = text(metadata, MediaMetadata.METADATA_KEY_TITLE);
             artist = originalArtist;
             album = text(metadata, MediaMetadata.METADATA_KEY_ALBUM);
             duration = metadata.getLong(MediaMetadata.METADATA_KEY_DURATION);
         }
         boolean same(Song other) {
-            return other != null && id.equals(other.id) && title.equals(other.title) && artist.equals(other.artist)
+            return other != null && id.equals(other.id) && sodaId.equals(other.sodaId) && title.equals(other.title) && artist.equals(other.artist)
                     && album.equals(other.album) && duration == other.duration;
         }
         boolean sameBase(Song other) {
-            return other != null && id.equals(other.id) && title.equals(other.title)
+            return other != null && id.equals(other.id) && sodaId.equals(other.sodaId) && title.equals(other.title)
                     && album.equals(other.album) && duration == other.duration;
         }
     }
@@ -187,17 +191,20 @@ public final class ExternalLyrics {
                 // Header/metadata reads fence observed changes; they are not a source-atomic transaction.
                 MediaMetadata first = controller.getMetadata();
                 boolean neta = NetaSessionLyrics.PACKAGE.equals(entry.packageName);
+                boolean soda = "com.luna.music.car".equals(entry.packageName);
                 NetaSessionLyrics.Input before = null, afterExtras = null;
+                if (!neta) before = NetaSessionLyrics.fromPlayer(first);
                 if (neta) try { before = NetaSessionLyrics.read(entry.packageName, first, controller.getExtras()); }
                 catch (RuntimeException unavailable) { before = null; }
                 PlaybackState state = controller.getPlaybackState();
                 MediaMetadata second = controller.getMetadata();
+                if (!neta) afterExtras = NetaSessionLyrics.fromPlayer(second);
                 if (neta) try { afterExtras = NetaSessionLyrics.read(entry.packageName, second, controller.getExtras()); }
                 catch (RuntimeException unavailable) { afterExtras = null; }
                 NetaSessionLyrics.Input previousProjection = projection;
                 NetaSessionLyrics.Input source = NetaSessionLyrics.fence(before, afterExtras);
-                Song candidate = first == null ? null : neta ? new Song(first, source == null ? "" : source.artist) : new Song(first);
-                Song after = second == null ? null : neta ? new Song(second, source == null ? "" : source.artist) : new Song(second);
+                Song candidate = first == null ? null : neta ? new Song(first, source == null ? "" : source.artist) : new Song(first, soda);
+                Song after = second == null ? null : neta ? new Song(second, source == null ? "" : source.artist) : new Song(second, soda);
                 if (candidate == null || !candidate.same(after)) {
                     PlaybackFollowDiagnostics.record(followLane,trace,PlaybackFollowDiagnostics.LYRIC_GATE,diagnosticLink,
                             sample,state,-1,candidate==null?0:candidate.duration,awaitUpdate,3,(search?1:0)|(diagnosticDirect?16:0),0,0,0,0,diagnosticTrackEpoch);
@@ -205,7 +212,7 @@ public final class ExternalLyrics {
                     cancel(); clearProjection(); song = null; playback = null; SourceCapabilities.lyrics(stamp, "没有稳定的曲目信息");
                     metadataStableAt=0;metadataObservation(3,candidate);
                 } else {
-                    if (source == null) { clearProjection(); clearInspection(); } else projection(source);
+                    if (source == null) { clearProjection(); clearInspection(); } else if (neta) projection(source);
                     long now = SystemClock.elapsedRealtime();
                     boolean changed = !candidate.same(song);
                     boolean replay = state != null && playback != null
@@ -241,22 +248,31 @@ public final class ExternalLyrics {
                         if (source != null) {
                             if (inspected == null || !inspected.same(source) || !candidate.same(inspectedSong)) {
                                 inspected = source; inspectedSong = candidate; inspectedDocument = source.document(first);
+                                OfflineMusicDiagnostics.lyrics(trace,diagnosticTrackEpoch,0,7,19,
+                                        inspectedDocument == null ? OfflineMusicDiagnostics.REFUSED : OfflineMusicDiagnostics.OK,1,0,0,0);
                             }
                             source = inspected;
-                            projection(source);
+                            if (neta) projection(source);
                         }
                         LyricDocument sourceDocument = source == null ? null : inspectedDocument;
-                        if (sourceDocument != null) {
+                        if (sourceDocument != null && sourceDocument.timed()) {
                             if (request == null || request.sessionInput != source) {
                                 retireRequest();
                                 LyricProtocol.Track track = track(candidate);
                                 request = new Request(this, track, source);
+                                OfflineMusicDiagnostics.lyrics(request.trace,track.generation,0,7,19,OfflineMusicDiagnostics.OK,1,0,0,0);
                                 request.accept(sourceDocument);
                             }
                         } else {
                             if (request != null && request.sessionInput != null) retireRequest();
+                            if (sourceDocument!=null && sourceDocument.plain() && request!=null && request.document==null) {
+                                request.provider=7;
+                                if(request.trace!=null) request.trace.lyricProvider=7;
+                                OfflineMusicDiagnostics.lyrics(request.trace,request.track.generation,request.attempt,7,19,OfflineMusicDiagnostics.LYRIC_PLAIN,0,0,0,0);
+                                request.accept(sourceDocument);
+                            }
                             boolean loading = source != null && "loading".equals(source.state) && now < loadingUntil;
-                            if (neta && (source == null || !source.hasArtist() || loading)) {
+                            if (neta && loading) {
                                 retireRequest();
                                 SourceCapabilities.sessionLyrics(stamp, loading ? "等待源应用完整歌词" : "暂不可用，显示媒体信息");
                             } else if (search && request != null && request.retryAt > 0
@@ -279,14 +295,20 @@ public final class ExternalLyrics {
                                 LyricProtocol.Track track = track(candidate);
                                 if (!HistoricalLyricsClient.eligible(track)) {
                                     OfflineMusicDiagnostics.record(29, 18, trace);
-                                    SourceCapabilities.lyrics(stamp, "缺少曲名／歌手／时长，显示媒体信息");
-                                } else if(retainedDocument!=null) {
+                                    SourceCapabilities.lyrics(stamp, "曲目信息不可用，显示媒体信息");
+                                } else if(retainedDocument!=null && retainedDocument.timed()) {
                                     request=new Request(this,track);request.provider=retainedProvider;
                                     if(request.trace!=null) request.trace.lyricProvider=retainedProvider;
                                     OfflineMusicDiagnostics.lyrics(request.trace,track.generation,searchAttempts,retainedProvider,6,OfflineMusicDiagnostics.OK,1,0,0,0);
                                     request.accept(retainedDocument);
                                 } else if(now-metadataStableAt>=750L && searchAttempts<3 && !deterministicHeld) {
                                     request = new Request(this, track);
+                                    if(sourceDocument!=null && sourceDocument.plain()) {
+                                        request.provider=7;
+                                        if(request.trace!=null) request.trace.lyricProvider=7;
+                                        OfflineMusicDiagnostics.lyrics(request.trace,track.generation,searchAttempts+1,7,19,OfflineMusicDiagnostics.LYRIC_PLAIN,0,0,0,0);
+                                        request.accept(sourceDocument);
+                                    }
                                     OfflineMusicDiagnostics.record(29, 1, request.trace);
                                     OfflineMusicDiagnostics.record(30, 1, request.trace);
                                     request.start();
@@ -322,7 +344,10 @@ public final class ExternalLyrics {
         LyricProtocol.Track track(Song candidate) {
             long epoch = ++generations;
             // A missing ID remains only a local search key, never an upstream identity claim.
-            return new LyricProtocol.Track(stamp.uiId, candidate.id.isEmpty() ? "session-metadata-" + epoch : candidate.id,
+            String identity = candidate.sodaId.isEmpty() ? candidate.id : candidate.sodaId;
+            if(NetaSessionLyrics.PACKAGE.equals(entry.packageName) && (projection==null || !identity.equals(projection.id)))
+                identity="unverified:"+identity;
+            return new LyricProtocol.Track(stamp.uiId, identity.isEmpty() ? "session-metadata-" + epoch : identity,
                     candidate.title, candidate.artist, candidate.album, candidate.duration, epoch);
         }
         void retireRequest() { if (request != null) { Request old = request; request = null; old.close(); } }
@@ -331,11 +356,11 @@ public final class ExternalLyrics {
         void close() { closed = true; MAIN.removeCallbacks(this); scheduled = false; cancel(); clearProjection(); playback = null; song = null; retainedDocument=null;loadingBase = null; loadingUntil = 0L; }
     }
     private static boolean validState(PlaybackState state, long now, long duration) {
-        if (state == null || duration <= 0 || duration > Integer.MAX_VALUE || state.getPosition() < 0
-                || state.getPosition() > duration || state.getLastPositionUpdateTime() <= 0
+        if (state == null || duration > Integer.MAX_VALUE || state.getPosition() < 0
+                || state.getPosition() > (duration>0?duration:Integer.MAX_VALUE) || state.getLastPositionUpdateTime() <= 0
                 || state.getLastPositionUpdateTime() > now) return false;
         int kind = state.getState(); float speed = state.getPlaybackSpeed();
-        if (kind == PlaybackState.STATE_PLAYING && state.getPosition()
+        if (duration>0 && kind == PlaybackState.STATE_PLAYING && state.getPosition()
                 + (now - state.getLastPositionUpdateTime()) * (double) speed > duration + 5000L) return false;
         return (kind == PlaybackState.STATE_PAUSED || kind == PlaybackState.STATE_PLAYING)
                 && !Float.isNaN(speed) && !Float.isInfinite(speed)
@@ -345,7 +370,7 @@ public final class ExternalLyrics {
         double value = state.getPosition();
         if (state.getState() == PlaybackState.STATE_PLAYING)
             value += Math.max(0L, at - state.getLastPositionUpdateTime()) * (double) state.getPlaybackSpeed();
-        return Math.max(0L, Math.min(duration, (long) value));
+        return Math.max(0L, Math.min(duration>0?duration:Integer.MAX_VALUE, (long) value));
     }
     private static final class Request {
         final Binding binding;
@@ -368,7 +393,7 @@ public final class ExternalLyrics {
         }
         Request(Binding captured, LyricProtocol.Track identity, NetaSessionLyrics.Input source) {
             binding = captured; track = identity; sessionInput = source;
-            trace = source == null ? OfflineMusicDiagnostics.request(track) : OfflineMusicDiagnostics.track(track);
+            trace = OfflineMusicDiagnostics.request(track);
             provider=source==null?0:7;
             if(source!=null && trace!=null) trace.lyricProvider=7;
             McLyricEngine.healthChanged();
@@ -395,7 +420,7 @@ public final class ExternalLyrics {
             task = new FutureTask<Void>(new java.util.concurrent.Callable<Void>() {
                 @Override public Void call() {
                     HistoricalLyricsClient.Document result = null; String failure = null; int diagnostic = 0; boolean retryable = false; long retryNotBefore=0L;
-                    try { result = new HistoricalLyricsClient().fetch(track, cancellation, trace,attempt); }
+                    try { result = new HistoricalLyricsClient(binding.context, binding.entry.packageName).fetch(track, cancellation, trace,attempt); }
                     catch (IOException | RuntimeException error) { failure = failure(error); diagnostic = HistoricalLyricsClient.failureReason(error); retryable = transientFailure(error); retryNotBefore=HistoricalLyricsClient.retryNotBefore(error); }
                     final HistoricalLyricsClient.Document answer = result; final String reason = failure;
                     final int resultReason = diagnostic;
@@ -407,6 +432,7 @@ public final class ExternalLyrics {
                             delivery = null;
                             if (!live()) { OfflineMusicDiagnostics.record(22, 10, trace); OfflineMusicDiagnostics.lyrics(trace,track.generation,attempt,provider,8,OfflineMusicDiagnostics.STALE,0,0,0,0);return; }
                             if (SystemClock.elapsedRealtime() >= deadline) {
+                                OfflineMusicDiagnostics.lyrics(trace,track.generation,attempt,provider,8,OfflineMusicDiagnostics.TIMEOUT,0,0,0,0);
                                 failed(answer != null || recoverable,recoveryAt);
                                  SourceCapabilities.lyrics(binding.stamp, document!=null && document.plain()
                                          ? "文字歌词暂无法同步" : retryAt > 0 ? "检索超时，稍后自动重试" : "检索超时，显示媒体信息");
@@ -415,13 +441,21 @@ public final class ExternalLyrics {
                             binding.refresh(); // Actual selected token, immutable metadata and original playback clock rechecked.
                             if (!live()) { OfflineMusicDiagnostics.record(22, 10, trace); OfflineMusicDiagnostics.lyrics(trace,track.generation,attempt,provider,8,OfflineMusicDiagnostics.STALE,1,0,0,0);return; }
                             if (answer == null) {
+                                OfflineMusicDiagnostics.lyrics(trace,track.generation,attempt,provider,8,resultReason==0?OfflineMusicDiagnostics.FAILED:resultReason,document==null?0:document.serial(),0,0,0);
                                 failed(recoverable,recoveryAt);
                                  SourceCapabilities.lyrics(binding.stamp, document!=null && document.plain()
                                          ? "文字歌词暂无法同步" : retryAt > 0 ? "检索暂时不可用，稍后自动重试" : reason == null ? "未匹配，显示媒体信息" : reason);
                                 OfflineMusicDiagnostics.record(6, resultReason == 0 ? 15 : resultReason, trace); return;
                             }
                              LyricDocument accepted = LyricDocument.parseHistorical(answer.lrc);
+                             if(accepted!=null && accepted.plain() && document!=null && document.plain() && provider==7) {
+                                 if(trace!=null) trace.lyricProvider=7;
+                                 OfflineMusicDiagnostics.lyrics(trace,track.generation,attempt,7,8,OfflineMusicDiagnostics.LYRIC_PLAIN,document.serial(),1,0,0);
+                                 SourceCapabilities.lyrics(binding.stamp,"保留播放器文字歌词");
+                                 return;
+                             }
                              if (accepted == null) {
+                                OfflineMusicDiagnostics.lyrics(trace,track.generation,attempt,provider,8,OfflineMusicDiagnostics.LYRIC_FORMAT,0,0,0,0);
                                 healthStatus=2;
                                 SourceCapabilities.lyrics(binding.stamp, "无可用歌词，显示媒体信息");
                                 OfflineMusicDiagnostics.record(9, 14, trace); return;
@@ -430,7 +464,7 @@ public final class ExternalLyrics {
                              document=accepted;
                             frame=new LyricFrame(document,Request.this,track,binding.stamp,trace);
                             provider=answer.provider;if(trace!=null) trace.lyricProvider=provider;
-                            binding.retainedDocument=document;binding.retainedProvider=provider;
+                            binding.retainedDocument=answer.primary?document:null;binding.retainedProvider=provider;
                             frame.event(LyricFrame.DOCUMENT,LyricFrame.ACCEPTED,LyricFrame.NONE,0,-1,false);
                              healthStatus=3; retryAt=0L;
                              if(!document.plain()) binding.retriesForSong=0;
@@ -526,16 +560,16 @@ public final class ExternalLyrics {
         Song song=value.song;if(song==null) return 12;
         PlaybackState state=value.playback;if(state==null) return 2;
         long duration=song.duration;
-        if(duration<=0 || duration>Integer.MAX_VALUE) return 6;
+        if(duration>Integer.MAX_VALUE) return 6;
         int kind=state.getState();
         if(kind==PlaybackState.STATE_STOPPED) return 3;
         if(kind==PlaybackState.STATE_BUFFERING) return 4;
         if(kind!=PlaybackState.STATE_PAUSED && kind!=PlaybackState.STATE_PLAYING) return 5;
-        if(state.getPosition()<0 || state.getPosition()>duration) return 7;
+        if(state.getPosition()<0 || state.getPosition()>(duration>0?duration:Integer.MAX_VALUE)) return 7;
         if(state.getLastPositionUpdateTime()<=0 || state.getLastPositionUpdateTime()>now) return 8;
         float speed=state.getPlaybackSpeed();
         if(Float.isNaN(speed) || Float.isInfinite(speed) || kind==PlaybackState.STATE_PLAYING && (speed<=0 || speed>4f)) return 9;
-        if(kind==PlaybackState.STATE_PLAYING && state.getPosition()+(now-state.getLastPositionUpdateTime())*(double)speed>duration+5000L) return 10;
+        if(duration>0 && kind==PlaybackState.STATE_PLAYING && state.getPosition()+(now-state.getLastPositionUpdateTime())*(double)speed>duration+5000L) return 10;
         return 1;
     }
     static void healthState(LyricHealth.State s) {
@@ -547,7 +581,7 @@ public final class ExternalLyrics {
         }
         Song song=value.song;Request request=value.request;
         s.trace=request==null?value.trace:request.trace;
-        s.metadata=song==null?1:song.title.isEmpty() || song.artist.isEmpty() || song.duration<=0 || song.duration>Integer.MAX_VALUE?2:3;
+        s.metadata=song==null?1:song.title.isEmpty() || song.duration>Integer.MAX_VALUE?2:3;
         PlaybackState playback=value.playback;
         long at=SystemClock.elapsedRealtime();s.playbackGate=healthGate(value,at);
         s.playback=playback==null?1:playback.getState()==PlaybackState.STATE_PLAYING?3:

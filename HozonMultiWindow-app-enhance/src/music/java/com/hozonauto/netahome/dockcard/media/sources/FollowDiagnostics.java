@@ -26,12 +26,33 @@ final class FollowDiagnostics {
             ROUTE_META_DELIVERY=9, ROUTE_META_REPLAY=10, ROUTE_INFO_GATE=11,
             ROUTE_HOLDER_GATE=12, ROUTE_SNAPSHOT=13;
     private static final AtomicLong DROPPED=new AtomicLong();
+    private static final long[] ARBITRATION_LAST=new long[4], ARBITRATION_COUNTS=new long[4];
+    private static final int[] ARBITRATION_STATE=new int[4];
+    private static final long[] ARBITRATION_SELECTION=new long[4], ARBITRATION_CONNECTION=new long[4];
     private static final ThreadPoolExecutor QUEUE=new ThreadPoolExecutor(1,1,30L,TimeUnit.SECONDS,
             new ArrayBlockingQueue<Runnable>(16),new ThreadFactory() {
                 @Override public Thread newThread(Runnable task) { Thread t=new Thread(task,"MusicSourceFollowDiagnostics"); t.setDaemon(true); return t; }
             },new ThreadPoolExecutor.AbortPolicy());
     static { QUEUE.allowCoreThreadTimeOut(true); }
     private FollowDiagnostics() { }
+    static synchronized void arbitration(int origin,int sessions,int playing,int unknown,int candidate) {
+        try {
+            if(origin<1 || origin>3 || sessions<1 || sessions>64 || playing<0 || unknown<1
+                    || playing+unknown>sessions || candidate<0 || candidate>3) return;
+            SelectionGuard.Stamp stamp=SelectionGuard.current();long now=SystemClock.elapsedRealtime();
+            if(ARBITRATION_COUNTS[origin]<Long.MAX_VALUE) ARBITRATION_COUNTS[origin]++;
+            int state=((sessions*65+playing)*65+unknown)*4+candidate;
+            if(ARBITRATION_LAST[origin]!=0 && now-ARBITRATION_LAST[origin]<5000L
+                    && ARBITRATION_STATE[origin]==state && ARBITRATION_SELECTION[origin]==stamp.selectionEpoch
+                    && ARBITRATION_CONNECTION[origin]==stamp.connectionEpoch) return;
+            ARBITRATION_LAST[origin]=now;ARBITRATION_STATE[origin]=state;
+            ARBITRATION_SELECTION[origin]=stamp.selectionEpoch;ARBITRATION_CONNECTION[origin]=stamp.connectionEpoch;
+            append("music_arbitration","v=1 pid="+android.os.Process.myPid()+" mono_ms="+now
+                    +" origin="+origin+" selected="+stamp.uiId+" selection="+stamp.selectionEpoch+" connection="+stamp.connectionEpoch
+                    +" sessions="+sessions+" playing="+playing+" unknown="+unknown+" candidate="+candidate
+                    +" count="+ARBITRATION_COUNTS[origin]+" dropped="+DROPPED.get());
+        } catch(Throwable ignored) { DROPPED.incrementAndGet(); }
+    }
     static synchronized void record(final int reason,final int source,final int sessions,final int playing,final int tokens) {
         enqueue(reason,source,sessions,playing,tokens,0,0,-1,-1,-1L,null,0L);
     }

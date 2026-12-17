@@ -21,7 +21,7 @@ from ledger_xml import Ledger
 from ledger_paths import relocate
 from storage import Store, DEFAULT_STORAGE, identity, legacy_files, code_bytes, code_key, publish, plain, version_label
 
-from product_catalog import Catalog, definitions
+from product_catalog import Catalog, definitions, vehicle_check
 
 
 def configured_products():
@@ -37,7 +37,7 @@ def configured_products():
 PRODUCTS=configured_products()
 PROFILES={key:(p['label'],p['enhancementId']) for key,p in PRODUCTS.items() if p['stableIdentity']}
 
-from settings import defaults
+from settings import defaults, alias_required
 _DEFAULTS = defaults()
 DEFAULT_ROOT = _DEFAULTS['root']
 DEFAULT_LEDGER = _DEFAULTS['ledger']
@@ -246,12 +246,17 @@ class Service:
         author_profile=load(self.root/'.local/aep/author-profile.json')
         author=digest(self.backend.protocol.b64(author_profile['author']['publicKey'],'author.publicKey'))
         inventory=Inventory(self);result=inventory.query(vin)
-        matches=[r for r in result['records'] if r['enhancementId']==definition['enhancementId'] and r['author']==author]
-        if len(matches)!=1:
+        vehicle=inventory.config['software'][definition['softwareId']]['vehicle']
+        status,reason=vehicle_check(inventory.config,vehicle,result)
+        if status=='blocked':raise ValueError(reason)
+        matches=[r for r in result['records'] if r['enhancementId']==definition['enhancementId']]
+        if len(matches)!=1 or matches[0]['author']!=author:
             raise ValueError('未找到此VIN、包型及原作者的唯一已有授权文件；本操作不会补发或新签。')
         record=matches[0]
+        if record.get('corrected'):raise ValueError('此包已标记为车型误发，请先核对历史记录。')
         if record['state']=='conflict':raise ValueError('原授权资料存在冲突，请先核对；未复制、补发或新签。')
-        files=[f for f in inventory.files if (f['payload']['vin'],f['payload']['enhancementId'],f['payload']['authorKeyFingerprint'])==
+        files=[f for f in inventory.files if f['source'].parent!=self.store.archive and
+            (f['payload']['vin'],f['payload']['enhancementId'],f['payload']['authorKeyFingerprint'])==
             (vin,definition['enhancementId'],author)]
         if not files:raise ValueError('已有授权登记，但本机未找到可读取的原码文件；请恢复原文件，本操作不会补发。')
         files.sort(key=lambda f:(inventory.file_version(f['source'])!=version,not f['source'].is_relative_to(self.store.root),str(f['source'])))
@@ -272,6 +277,55 @@ class Service:
         current=self.existing_authorization(preview['vin'],preview['product'],preview['version'])
         if current!=preview:raise ValueError('原授权资料在预览后变化，请重新查询并预览；未复制或打开目录。')
         return current
+
+    def pending_view(self):
+        from authorization_lookup import Inventory
+        return Inventory(self).pending_view()
+
+    def link_pending(self,index,snapshot):
+        from authorization_lookup import Inventory
+        with file_guard(self.ledger.with_suffix('.offline-license.lock')),workbook_guard(self.ledger):
+            inventory=Inventory(self)
+            if inventory.snapshot!=snapshot or not 0<=index<len(inventory.pending):
+                raise ValueError('关联资料已变化，请刷新后重新选择。')
+            match=inventory.pending[index]
+            if match['state']!='matched':raise ValueError(match['reason'])
+            data=inventory.index_data;data['items'][index]['association']=match
+            if Inventory(self).snapshot!=snapshot:raise ValueError('原文件或台账已变化，请刷新。')
+            if load(inventory.index)!=data:save(inventory.index,data)
+            result=Inventory(self).pending_view()
+            if result['items'][index]['state']!='linked':raise ValueError('关联结果未能确认，请刷新核对。')
+            return result
+
+    def correct_vehicle(self,vin,vehicle,scope,snapshot,*,restore=False,archive_only=False):
+        from authorization_lookup import Inventory
+        from vehicle_archive import VehicleArchive
+        from version_migration import VersionMigration
+        vin=self.backend.normalize(vin)
+        with VersionMigration(self).guards():
+            if any(self.store.transaction.iterdir()):raise ValueError('请先完成进行中的事务，再处理错发包。')
+            inventory=Inventory(self);lookup=inventory.query(vin)
+            if vehicle not in inventory.config['vehicles'] or snapshot!=lookup['snapshot']:
+                raise ValueError('车型或授权记录已变化，请重新查询。')
+            row=next((record for record in lookup['records'] if record['scope']==scope),None)
+            if not row or not row['editable']:raise ValueError('未找到对应的唯一授权行和已完成回执，请核对原资料。')
+            if archive_only:
+                if restore or row['corrected']!=vehicle or row['archived']:
+                    raise ValueError('仅可补归档已标记且尚未归档的错发包。')
+            elif restore:
+                if not row['corrected']:raise ValueError('这笔授权没有误发标记。')
+            elif row['vehicle']==vehicle or row['corrected']:
+                raise ValueError('只能清除其他车型的有效授权记录。')
+            elif any(entry['corrected'] and entry['corrected']!=vehicle for entry in lookup['records']):
+                raise ValueError('此 VIN 已有不同的车型更正，请先恢复原标记再核对。')
+            action='archive' if archive_only else ('restore' if restore else 'exclude')
+            return VehicleArchive(self).apply(inventory,vin,row,vehicle,action,snapshot)
+
+    def resume_vehicle(self,vin):
+        from vehicle_archive import VehicleArchive
+        from version_migration import VersionMigration
+        with VersionMigration(self).guards():
+            return VehicleArchive(self).resume(self.backend.normalize(vin))
 
     def sync_pending(self):
         """Only updates correspondence in the original index; never edits a code or ledger."""
@@ -331,7 +385,7 @@ class Service:
                 h['compatibility']!=item['compatibility']): raise ValueError('所选制品签名身份或底包不符。')
         return selected
 
-    def preview(self, vin, profiles, alias='', note='', version='', builds=None):
+    def preview(self, vin, profiles, alias='', note='', version='', builds=None, *, vehicle=None):
         version=version_label(version.strip())
         self.phase('检查输入及台账占用…')
         self.require_signable(profiles)
@@ -343,9 +397,25 @@ class Service:
             inventory=self.lookup_vin(vin)
         items=[catalog[p] for p in dict.fromkeys(profiles)]
         from authorization_lookup import decision
+        data=definitions()
+        models={data['software'][data['products'][key]['softwareId']]['vehicle'] for key in profiles}
+        if len(models)!=1 or (vehicle is not None and vehicle not in models):raise ValueError('所选车型与软件不一致，请重新选择。')
+        vehicle=models.pop()
+        if len({item['enhancementId'] for item in items})!=len(items):
+            raise ValueError('所选包型共用同一增强 ID，只需办理一份授权。')
+        check,reason=vehicle_check(data,vehicle,inventory)
+        plans={};recovering=self.recovering(vin,items)
+        for item in items:
+            plan=decision(inventory,item)
+            if not item.get('signable'):plan=dict(action='blocked',reason=item.get('admissionReason','所选制品尚未获得VIN签发准入；本次仅只读预览，禁止签发。'))
+            elif check=='blocked':plan=dict(action='blocked',reason=reason)
+            elif recovering and self.can_resume(vin,item,inventory):plan=dict(action='reuse',reason='继续原未完成事务，保留原始资料。')
+            plans[item['profile']]=plan
+        required=alias_required()
+        needs_alias=required and not recovering and any(plan['action']=='new' for plan in plans.values())
         return dict(vin=vin,alias=alias.strip(),note=note.strip(),version=version,items=items,
-            authorization={i['profile']:(decision(inventory,i) if i['signable'] else
-                dict(action='blocked',reason='所选制品尚未获得VIN签发准入；本次仅只读预览，禁止签发。')) for i in items},
+            authorization=plans,vehicle=vehicle,vehicleLabel=data['vehicles'][vehicle]['label'],vehicleStatus=check,
+            vehicleReason=reason,needsAlias=needs_alias,required=required,recovering=recovering,
             authorizationSnapshot=inventory['snapshot'],vinLookup=inventory,
             outputs={i['profile']:str(self.store.code(i['profile'],vin,alias,version)) for i in items})
 
@@ -356,13 +426,23 @@ class Service:
             try: payload=self.backend.decode(row['N'])
             except ValueError:
                 raise ValueError('同包已有台账码格式异常，请修复原记录后再发码。') from None
-            if payload.get('vin')==vin and payload.get('authorKeyFingerprint')==item['author']:
+            if payload.get('vin')==vin:
+                if payload.get('enhancementId')!=item['enhancementId']:
+                    raise ValueError('台账包型与原码的增强 ID 不一致，请先核对原记录。')
+                if payload.get('authorKeyFingerprint')!=item['author']:
+                    raise ValueError('这个 VIN 和增强 ID 已有另一作者的授权；同 VIN + 同 ID 只能签一次。')
                 matches.append((n,row,payload))
-        if len(matches)>1: raise ValueError('同作者/增强ID/VIN 已有多条授权，需先核对重复记录。')
+        if len(matches)>1: raise ValueError('同VIN + 增强ID 已有多条授权；先核对重复或误选记录。')
         if matches: return matches[0]
         return None
 
-    def execute(self, preview):
+    def recovering(self,vin,items):
+        path=self.store.transaction/'active.json'
+        if not path.exists() or len(items)!=1:return False
+        active=load(path);item=items[0]
+        return active.get('kind')=='issue' and active.get('scope')==identity(item['author'],item['enhancementId'],vin)
+
+    def execute(self, preview, *, vehicle_confirmed=False):
         """Only called after explicit GUI/terminal confirmation. One durable transaction per scope."""
         self.require_signable([i['profile'] for i in preview['items']])
         if any(not item.get('signable') for item in preview['items']):
@@ -379,13 +459,36 @@ class Service:
             inventory=self.lookup_vin(preview['vin'])
             if inventory['snapshot']!=preview.get('authorizationSnapshot'):
                 raise ValueError('授权台账或目录在预览后发生变化，请重新预览。')
+            data=definitions();required=alias_required()
+            recovering=self.recovering(preview['vin'],preview['items'])
+            if required!=preview.get('required') or recovering!=preview.get('recovering'):
+                raise ValueError('使用人设置或恢复状态已变化，请重新预览。')
+            if len({item['enhancementId'] for item in preview['items']})!=len(preview['items']):
+                raise ValueError('同一 VIN 不能重复办理同一增强 ID。')
+            check,reason=vehicle_check(data,preview['vehicle'],inventory)
+            if check=='blocked':raise ValueError(reason)
             for item in preview['items']:
+                vehicle=data['software'][data['products'][item['profile']]['softwareId']]['vehicle']
+                if vehicle!=preview.get('vehicle'):raise ValueError('车型与预览不一致，请重新选择。')
                 plan=decision(inventory,item)
-                if plan['action']=='blocked':raise ValueError(plan['reason'])
+                if plan['action']=='blocked' and not (recovering and self.can_resume(preview['vin'],item,inventory)):
+                    raise ValueError(plan['reason'])
+                if plan['action']=='new' and not recovering:
+                    if required and not preview['alias'].strip():raise ValueError('首次签发请填写使用人。')
+                    if check=='unknown' and not vehicle_confirmed:raise ValueError('请先人工核对车型和车机版本。')
             for item in preview['items']:
                 self.phase('处理 '+item['label']+' 授权…')
                 results.append(self._one(item,preview))
         return results
+
+    def can_resume(self,vin,item,inventory):
+        scope=identity(item['author'],item['enhancementId'],vin)
+        matching=[record for record in inventory['records'] if record['enhancementId']==item['enhancementId']]
+        if (inventory['warnings'] or len(matching)!=1 or matching[0]['scope']!=scope or matching[0]['state']!='directory-only'
+                or matching[0]['pendingCount'] or matching[0]['fileCount']!=1 or not self.store.record(scope).is_file()):return False
+        receipt=load(self.store.record(scope));active=load(self.store.transaction/'active.json')
+        return (receipt.get('state')=='ledger-prepared' and active['licenseId']==receipt['licenseId']
+                and active['target']==receipt['targetFile'] and Path(active['target']).is_file())
 
     def _one(self,item,request):
         vin=request['vin']; before=self.ledger.read_bytes(); book=Ledger(before)
@@ -405,6 +508,8 @@ class Service:
             raise ValueError('存储迁移尚待恢复，请先继续原迁移。')
         self.phase('查找已有授权及恢复记录…')
         found=self._find(book,item,vin)
+        if found and found[1].get('B') and not request['alias'] and not active.exists():
+            raise ValueError('已有使用人，请只读取回原码。修改使用人请用历史维护。')
         if active.exists() and not journal.exists():
             raise ValueError('活动事务的回执缺失，请恢复原回执，不能新建授权。')
         if journal.exists():
@@ -520,8 +625,9 @@ class Service:
 
 
 def preview_text(p, technical=False):
-    lines=['VIN：'+p['vin'],'车机系统：'+p['version']]
-    if p['alias']:lines.append('使用人：'+p['alias'])
+    lines=[p.get('vehicleLabel','车型待核对')+'  /  车机系统 '+p['version'],p.get('vehicleReason',''),'VIN：'+p['vin']]
+    lines.append('使用人：'+(p['alias'] or '未填写'))
+    if p.get('needsAlias') and not p['alias']:lines.append('签发前请补填使用人。')
     if p['note']:lines.append('备注：'+p['note'])
     for i in p['items']:
         lines+=['',i['label'],p.get('authorization',{}).get(i['profile'],{}).get('reason','尚未查询授权记录'),
@@ -546,7 +652,7 @@ def terminal(service):
     while True:
         try:
             c=Catalog(root=service.root)
-            software=choose('选择软件或查询入口',dict({k:s['label'] for k,s in c.selectable_software.items()},
+            software=choose('选择车型、软件或查询入口',dict({k:c.data['vehicles'][s['vehicle']]['label']+' / '+s['label'] for k,s in c.selectable_software.items()},
                 __vin__='查询VIN已有包型（只读、不发码）',__pending__='同步历史资料关联（只更新原清单）'))
             if software=='__vin__':
                 print(query_text(service.lookup_vin(input('查询VIN：'))));continue
@@ -565,10 +671,13 @@ def terminal(service):
                 c.validate_preview(item);os.startfile(str(Path(item['aep']).parent))
             elif action=='a':
                 if not item['signable']: raise ValueError('未正式VIN发行，禁止签发。')
-                vin=input('VIN：');alias=input('使用人（可空）：');note=input('备注（可空）：')
-                preview=service.preview(vin,[product],alias,note,version,{product:build});print(preview_text(preview))
-                if input('输入“确认发码”才处理原授权事务：')!='确认发码': continue
-                for result in service.execute(preview):
+                vin=input('VIN：');alias=input('使用人（首次签发必填）：' if alias_required() else '使用人（可空）：');note=input('备注（可空）：')
+                preview=service.preview(vin,[product],alias,note,version,{product:build},vehicle=c.software[software]['vehicle']);print(preview_text(preview))
+                if preview['authorization'][product]['action']=='reuse' and not preview['recovering']:
+                    print('此包已有授权，使用人维护请从图形界面进入。');continue
+                if preview['needsAlias'] and not preview['alias']:continue
+                if input('已核对车型和车机版本，输入“确认发码”才处理原授权事务：')!='确认发码': continue
+                for result in service.execute(preview,vehicle_confirmed=True):
                     print(result['label'],result['ledgerStatus'],'文件：'+result['file'])
         except EOFError: return
         except Exception as error: print(safe_error(error))

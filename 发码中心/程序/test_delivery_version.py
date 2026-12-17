@@ -31,9 +31,10 @@ class NamingTests(unittest.TestCase):
                 service=Service(root,ledger,backend,root/'codes')
             item=dict(profile='music',label='音乐增强',enhancementId='com.hozonauto.multiwindow.music-enhancement',author='author',aep='unused',buildId='fixed',sha256='fixed')
             service.catalog=lambda profiles=None, **selection: {'music':item}
-            first=service.preview(VIN,['music'],version='1.2.1')
+            item['signable']=True
+            first=service.preview(VIN,['music'],alias='原姓名',version='1.2.1')
             self.assertIn('1.2.1', first['outputs']['music'])
-            result=service.execute(first)[0]; old=Path(result['file']); raw=old.read_bytes()
+            result=service.execute(first,vehicle_confirmed=True)[0]; old=Path(result['file']); raw=old.read_bytes()
             rows=Ledger(ledger.read_bytes()).auth
             second=service.preview(VIN,['music'],alias='新名字',version='1.3.1')
             with patch('app.commit_workbook',side_effect=OSError('interrupted')):
@@ -64,7 +65,8 @@ class MigrationTests(unittest.TestCase):
                 service=Service(root,ledger,backend,root/'codes')
             item=dict(profile='music',label='音乐增强',enhancementId='com.hozonauto.multiwindow.music-enhancement',author='author',aep='unused',buildId='fixed',sha256='fixed')
             service.catalog=lambda profiles=None, **selection: {'music':item}
-            result=service.execute(service.preview(VIN,['music'],version='1.3.1'))[0]
+            item['signable']=True
+            result=service.execute(service.preview(VIN,['music'],alias='原姓名',version='1.3.1'),vehicle_confirmed=True)[0]
             old=Path(result['file']); raw=old.read_bytes()
             receipt=json.loads(Path(result['receipt']).read_text('utf8')); row=receipt['ledgerRow']
             migration=VersionMigration(service)
@@ -110,7 +112,9 @@ class ProductTests(unittest.TestCase):
                 service=Service(root,ledger,Backend(),root/'codes')
             item=dict(profile='music',label='音乐增强',enhancementId='com.hozonauto.multiwindow.music-enhancement',author='author',aep='unused',buildId='fixed',sha256='fixed')
             service.catalog=lambda profiles=None, **selection:{'music':item}
-            result=service.execute(service.preview(VIN,['music'],version='1.2.1'))[0]
+            item['signable']=True
+            with patch('app.alias_required',return_value=False):
+                result=service.execute(service.preview(VIN,['music'],version='1.2.1'),vehicle_confirmed=True)[0]
             receiptpath=Path(result['receipt']);r=json.loads(receiptpath.read_text('utf8'));old=Path(result['file']);raw=old.read_bytes()
             legacy=old.with_name('TESTVIN0000000001_1.2.1.txt');old.rename(legacy);r['codeFile']=r['targetFile']=str(legacy);receiptpath.write_text(json.dumps(r),encoding='utf8')
             audit=service.store.records/'文件名版本迁移.json';audit.write_text('{"frozen":true}',encoding='utf8');frozen=audit.read_bytes()

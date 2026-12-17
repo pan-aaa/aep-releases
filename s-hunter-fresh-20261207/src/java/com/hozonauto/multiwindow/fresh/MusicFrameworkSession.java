@@ -48,6 +48,7 @@ public final class MusicFrameworkSession {
     };
     private final MediaController.Callback callback = new MediaController.Callback() {
         @Override public void onMetadataChanged(MediaMetadata metadata) { if (!closed) publish(); }
+        @Override public void onExtrasChanged(android.os.Bundle extras) { if (!closed) publish(); }
         @Override public void onPlaybackStateChanged(PlaybackState state) { if (!closed) publish(); }
         @Override public void onSessionDestroyed() { if (!closed) fail("播放会话已关闭，请重新连接", Reason.remote_disconnected); }
     };
@@ -68,6 +69,16 @@ public final class MusicFrameworkSession {
             log(Event.remote_request, Result.requested, Reason.none, 0);
             observer.changed(empty("正在连接所选应用的媒体服务"));
             if (candidate.origin == MusicDiscovery.Origin.system) { fallback(); return; }
+            if (context.checkSelfPermission("android.permission.MEDIA_CONTENT_CONTROL") == PackageManager.PERMISSION_GRANTED) {
+                MediaController active = null;
+                try { active = unique(); }
+                catch (RuntimeException unavailable) { log(Event.follow_gate, Result.failed, Reason.remote_exception, 0); }
+                if (active != null) {
+                    publicSession = true;
+                    attach(active);
+                    return;
+                }
+            }
             browser = new MediaBrowser(context, new ComponentName(candidate.packageName, candidate.service),
                     new MediaBrowser.ConnectionCallback() {
                         @Override public void onConnected() {
@@ -155,26 +166,98 @@ public final class MusicFrameworkSession {
             String id = metadata == null ? "" : text(metadata.getString(MediaMetadata.METADATA_KEY_MEDIA_ID));
             long duration = metadata == null ? 0 : Math.max(0, metadata.getLong(MediaMetadata.METADATA_KEY_DURATION));
             long position = state == null ? 0 : Math.max(0, state.getPosition());
+            if (playing && state.getPosition() >= 0 && state.getLastPositionUpdateTime() > 0) {
+                long elapsed = android.os.SystemClock.elapsedRealtime() - state.getLastPositionUpdateTime();
+                float speed = state.getPlaybackSpeed();
+                if (elapsed > 0 && speed > 0 && speed <= 8) position += (long) (speed * elapsed);
+            }
+            if (duration > 0) position = Math.min(position, duration);
             MusicPlayback.Snapshot snapshot = new MusicPlayback.Snapshot(state == null ? "会话已连接，等待播放状态" : "已连接所选应用媒体会话",
                     title, artist, true, playing, supported(actions, playing ? PlaybackState.ACTION_PAUSE : PlaybackState.ACTION_PLAY)
                     || supported(actions, PlaybackState.ACTION_PLAY_PAUSE), supported(actions, PlaybackState.ACTION_SKIP_TO_PREVIOUS),
                     supported(actions, PlaybackState.ACTION_SKIP_TO_NEXT), duration > 0 && supported(actions, PlaybackState.ACTION_SEEK_TO),
                     position, duration);
             if (metadata != null) {
+                snapshot.album = text(metadata.getString(MediaMetadata.METADATA_KEY_ALBUM));
+                snapshot.mediaId = id;
+                snapshot.playerPackage = candidate.packageName;
+                snapshot.qishui = "com.luna.music.car".equals(candidate.packageName);
+                snapshot.lyrics = lyrics(metadata);
+                if (!snapshot.lyrics.isEmpty()) snapshot.lyricInput = 1;
+                try {
+                    if (metadata.getLong("android.media.metadata.IS_LIVE") == 1 || "1".equals(metadata.getString("live"))) {
+                        snapshot.lyricInput |= 128;
+                    }
+                } catch (RuntimeException unavailable) { snapshot.lyricInput |= 64; }
+                if (snapshot.qishui) {
+                    readSodaIdentity(metadata, snapshot);
+                } else if ("io.neta.music".equals(candidate.packageName)) {
+                    readSessionLyrics(snapshot);
+                }
+                snapshot.actions = MusicActions.available(controller, state, metadata);
                 snapshot.artwork = metadata.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
                 if (snapshot.artwork == null) snapshot.artwork = metadata.getBitmap(MediaMetadata.METADATA_KEY_ART);
             }
             observer.changed(snapshot);
+            if (extraAction != null && snapshot.actions != null && extraTrack.equals(snapshot.actions.track)
+                    && snapshot.actions.collect != null && extraIsCollect
+                    && snapshot.actions.collect.heart != extraAction.heart) {
+                logExtra(Result.observed, Reason.none);
+                extraAction = null;
+                main.removeCallbacks(extraTimeout);
+            }
             String track = id + "\n" + title + "\n" + artist;
             if (pending >= 0 && (pending == 0 && state != null
                     && (requestedPlaying ? state.getState() == PlaybackState.STATE_PLAYING : state.getState() == PlaybackState.STATE_PAUSED)
                     || (pending == 1 || pending == 2) && !track.equals(previousTrack)
-                    || pending == 3 && state != null && Math.abs(position - requestedPosition) < 1500)) {
+                    || pending == 3 && state != null && Math.abs(state.getPosition() - requestedPosition) < 1500)) {
                 log(Event.remote_observation, Result.observed, Reason.none, pending);
                 pending = -1; main.removeCallbacks(pendingTimeout);
             }
         } catch (RuntimeException failure) { fail("媒体状态读取失败", Reason.remote_exception); }
     }
+
+    private MusicActions.Choice extraAction;
+    private String extraTrack;
+    private boolean extraIsCollect;
+    private long extraOperation;
+    private final Runnable extraTimeout = new Runnable() {
+        public void run() {
+            if (extraAction != null) logExtra(Result.unknown, Reason.submitted_unobserved);
+            extraAction = null;
+        }
+    };
+
+    private void logExtra(Result result, Reason reason) {
+        Diagnostic.music(result == Result.requested ? Event.remote_request : Event.remote_observation,
+                result, reason, extraIsCollect ? 4 : 5, generation, extraOperation);
+    }
+
+    void extra(MusicActions expected, MusicActions.Choice choice) {
+        if (closed || controller == null || extraAction != null) return;
+        try {
+            MediaController current = publicSession ? unique() : controller;
+            if (current == null || !identity() || !expected.session.equals(current.getSessionToken())
+                    || !controller.getSessionToken().equals(current.getSessionToken())) {
+                log(Event.remote_result, Result.skipped, Reason.identity_changed, 4); return;
+            }
+            MusicActions available = MusicActions.available(current, current.getPlaybackState(), current.getMetadata());
+            if (available == null || !expected.track.equals(available.track) || !available.supports(choice)) {
+                log(Event.remote_result, Result.skipped, Reason.stale_card, 4); return;
+            }
+            extraAction = choice; extraTrack = expected.track; extraIsCollect = choice == expected.collect;
+            extraOperation = ++extraSequence;
+            logExtra(Result.requested, Reason.submitted_unobserved);
+            if (choice.action.isEmpty()) current.getTransportControls().setRating(android.media.Rating.newHeartRating(choice.heart));
+            else current.getTransportControls().sendCustomAction(choice.action, null);
+            main.postDelayed(extraTimeout, 5000);
+        } catch (RuntimeException failed) {
+            if (extraAction != null) logExtra(Result.failed, Reason.remote_exception);
+            extraAction = null;
+        }
+    }
+
+    private long extraSequence = 1000000;
 
     public void command(int action, long position) {
         if (closed || controller == null) return;
@@ -214,6 +297,60 @@ public final class MusicFrameworkSession {
         } catch (RuntimeException failure) { fail("媒体控制请求失败", Reason.remote_exception); }
     }
 
+    private static void readSodaIdentity(MediaMetadata metadata, MusicPlayback.Snapshot snapshot) {
+        try {
+            String uri = LyricSearch.shareId(metadata.getString(MediaMetadata.METADATA_KEY_MEDIA_URI));
+            String shared = LyricSearch.shareId(snapshot.mediaId);
+            String track = metadata.getString("track_id");
+            if (track == null && metadata.containsKey("track_id")) track = Long.toString(metadata.getLong("track_id"));
+            String hint = track != null && track.matches("[0-9]{6,24}") ? track : "";
+            String selected = uri.isEmpty() ? shared : uri;
+            if ((!uri.isEmpty() && !shared.isEmpty() && !uri.equals(shared))
+                    || (!hint.isEmpty() && !selected.isEmpty() && !hint.equals(selected))) {
+                snapshot.lyricInput |= 16;
+                return;
+            }
+            snapshot.qishuiTrack = selected.isEmpty() ? hint : selected;
+            if (!selected.isEmpty()) snapshot.lyricInput |= 4;
+            else if (!hint.isEmpty()) snapshot.lyricInput |= 8;
+            else if (snapshot.mediaId.matches("[0-9]{19}")) snapshot.lyricInput |= 32;
+        } catch (RuntimeException unavailable) { snapshot.lyricInput |= 64; }
+    }
+
+    private void readSessionLyrics(MusicPlayback.Snapshot snapshot) {
+        try {
+            android.os.Bundle extras = controller.getExtras();
+            String prefix = "io.neta.music.lyrics.";
+            if (extras == null || extras.getLong(prefix + "VERSION", 0L) != 1L
+                    || snapshot.mediaId.isEmpty() || !snapshot.mediaId.equals(extras.getString(prefix + "MEDIA_ID"))) return;
+            String artist = extras.getString(prefix + "ARTIST");
+            if (artist != null && !artist.trim().isEmpty() && artist.length() <= 256) snapshot.lyricArtist = artist;
+            if (!"ready".equals(extras.getString(prefix + "STATE"))) return;
+            String supplied = extras.getString("android.media.metadata.LYRIC");
+            if (supplied != null && supplied.length() <= 65536 && (LyricSearch.hasTimedLyrics(supplied)
+                    || !LyricSearch.hasTimedLyrics(snapshot.lyrics) && !LyricSearch.isPlaceholder(supplied))) {
+                snapshot.lyrics = supplied;
+                snapshot.lyricInput |= 2;
+            }
+        } catch (RuntimeException unavailable) { snapshot.lyricInput |= 64; }
+    }
+
+    private static final String[] LYRIC_KEYS = { "android.media.metadata.LYRICS", "android.media.metadata.LYRIC", "lyrics", "lyric", "lrc" };
+    private static String lyrics(MediaMetadata metadata) {
+        String fallback = "";
+        for (String key : LYRIC_KEYS) {
+            if (!metadata.containsKey(key)) continue;
+            try {
+                CharSequence value = metadata.getText(key);
+                if (value == null || value.length() == 0 || value.length() > 65536) continue;
+                String text = value.toString();
+                if (text.indexOf('[') >= 0 && LyricSearch.hasTimedLyrics(text)) return text;
+                if (fallback.isEmpty() && !LyricSearch.isPlaceholder(text)) fallback = text;
+            } catch (RuntimeException ignored) { }
+        }
+        return fallback;
+    }
+
     private static boolean supported(long actions, long flag) { return (actions & flag) != 0; }
     private static String text(String value) { return value == null ? "" : value.length() > 256 ? value.substring(0, 256) : value; }
     private static MusicPlayback.Snapshot empty(String message) {
@@ -228,6 +365,9 @@ public final class MusicFrameworkSession {
         close(); observer.changed(empty(message));
     }
     public void close() {
+        main.removeCallbacks(extraTimeout);
+        if (extraAction != null) logExtra(Result.skipped, Reason.superseded);
+        extraAction = null;
         closed = true; pending = -1;
         main.removeCallbacks(timeout); main.removeCallbacks(tick); main.removeCallbacks(pendingTimeout);
         if (controller != null) { try { controller.unregisterCallback(callback); } catch (RuntimeException ignored) {} controller = null; }

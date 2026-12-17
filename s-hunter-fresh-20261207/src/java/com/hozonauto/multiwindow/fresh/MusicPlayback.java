@@ -12,6 +12,13 @@ public final class MusicPlayback {
 
     public static final class Snapshot {
         public android.graphics.Bitmap artwork;
+        public String album = "", lyrics = "", mediaId = "";
+        boolean qishui;
+        String qishuiTrack = "";
+        String playerPackage = "", lyricArtist = "";
+        int lyricInput;
+        public int oemSource = -1;
+        MusicActions actions;
         public final String state, title, artist;
         public final boolean connected, playing, playPause, previous, next, seek;
         public final long position, duration;
@@ -116,13 +123,21 @@ public final class MusicPlayback {
             boolean playing = bool(invoke(info, "isPlaying"));
             String title = text(invoke(info, "getTitle"));
             String artist = text(invoke(info, "getArtist"));
-            observer.changed(new Snapshot("原厂音源状态已读取（播放结果待观察）", title,
+            Snapshot snapshot = new Snapshot("原厂音源状态已读取（播放结果待观察）", title,
                     artist, true, playing, true, true, true,
-                    duration > 0, position, duration));
+                    duration > 0, position, duration);
+            snapshot.oemSource = source;
+            try { snapshot.album = text(invoke(info, "getAlbum")); }
+            catch (Exception ignored) { }
+            observer.changed(snapshot);
             if (pendingAction != -1) observe(position, playing, title + "\n" + artist);
         } catch (Throwable failure) {
             fail("原厂媒体状态读取失败", Reason.remote_exception);
         }
+    }
+
+    void extra(MusicActions expected, MusicActions.Choice choice) {
+        if (framework != null) framework.extra(expected, choice);
     }
 
     public void command(int action, long position) {

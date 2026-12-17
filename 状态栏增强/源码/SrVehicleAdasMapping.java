@@ -23,8 +23,21 @@ final class SrVehicleAdasMapping {
         final Icon[] icons;
         final long arrowUntil;
         final boolean accCcConflict;
-        Frame(Icon[] icons, long arrowUntil, boolean accCcConflict) {
+        final boolean noSpeedSign;
+        Frame(Icon[] icons, long arrowUntil, boolean accCcConflict, boolean noSpeedSign) {
             this.icons = icons; this.arrowUntil = arrowUntil; this.accCcConflict = accCcConflict;
+            this.noSpeedSign = noSpeedSign;
+        }
+
+        Frame withRoadLimit(int speed) {
+            if (!noSpeedSign || speed <= 0) return this;
+            Icon[] merged = icons.clone();
+            for (int index = 0; index < merged.length; index++) {
+                String type = merged[index].type;
+                if ("type_speedlimit".equals(type)) merged[index] = new Icon(type, "sl1;c=u;e=u", speed, true);
+                if ("container".equals(type)) merged[index] = new Icon(type, null, -1, true);
+            }
+            return new Frame(merged, arrowUntil, accCcConflict, false);
         }
     }
 
@@ -119,7 +132,7 @@ final class SrVehicleAdasMapping {
         boolean needed = acc.visible || cc.visible || lateral.visible || fault.visible || tsr.visible || limit.visible;
         // One lateral message only: pilot and NNP share the same OEM ImageView.
         return new Frame(new Icon[]{cc, acc, lateral, fault, direction, tsr, limit,
-                new Icon("container", null, -1, needed)}, arrowVisible ? arrowUntil : 0, conflict);
+                new Icon("container", null, -1, needed)}, arrowVisible ? arrowUntil : 0, conflict, raw[LIMIT] == 0);
     }
 
     static Frame empty() {

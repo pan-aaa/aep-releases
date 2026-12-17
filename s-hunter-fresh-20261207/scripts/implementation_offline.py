@@ -48,6 +48,12 @@ def patch_host(batch):
     if data.count(old) != 1:
         raise RuntimeError("updateNnpState context count differs")
     target.write_bytes(data.replace(old, new, 1))
+    data = target.read_bytes()
+    old = b".method public updatePilotState(I)V\r\n    .locals 2\r\n"
+    new = old + (b"\r\n    invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->observePilotState(I)V\r\n")
+    if data.count(old) != 1:
+        raise RuntimeError("updatePilotState context count differs")
+    target.write_bytes(data.replace(old, new, 1))
     target = ROOT / "target/decoded" / LAYOUT
     data = target.read_bytes()
     anchor = b'                    <com.hozonauto.widget.btn.ContainerButton android:gravity="center" android:layout_gravity="center|bottom"'

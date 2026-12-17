@@ -8,6 +8,7 @@ No device access. Exit 0=complete reading, 3=incomplete, 2=invalid invocation.
 Quality findings never establish Unity consumption or screen rendering.
 """
 import argparse
+import base64
 from collections import Counter
 from contextlib import ExitStack
 import hashlib
@@ -19,6 +20,7 @@ import re
 import sqlite3
 import sys
 import zipfile
+import zlib
 
 MAX_FILES = 6
 MAX_FILE_BYTES = 200_000_000
@@ -27,10 +29,14 @@ MAX_LINES = 10_000_000
 LINE_BYTES = 32_768
 INDEX_BYTES = 256 * 1024 * 1024
 OUTPUT_BYTES = 64 * 1024 * 1024
+DRIVE_LINE_BYTES = 16384
+DRIVE_VOLUME = re.compile(r'sr-drive-[0-3]\.jsonl')
 MAX_SESSIONS = 100_000
 LEGACY = re.compile(r'navcollect-[0-9a-f]{32}-[0-9]{8}\.jsonl')
 V2 = re.compile(r'navcollect-v2-[0-9a-f]{32}-[0-9]{20}\.jsonl')
-ENV_REVISIONS = ('sr-environment-20261212-r1', 'sr-environment-20261213-r2')
+ENV_REVISIONS = ('sr-environment-20261212-r1', 'sr-environment-20261213-r2', 'sr-environment-20261214-r3')
+RIBBON_REVISION = 'sr-ribbon-20261214-r1'
+OBSERVE_REVISION = 'sr-drive-observe-20261215-r1'
 GROUP_WIDTHS = {'lanes':14, 'decision':3, 'dynamic':10, 'static':5}
 LOG_HEADER = re.compile(rb'\bmodule=(nav event=navcollect|sr event=geom_decision_pts) sink=logcat ')
 LOG_ESCAPES = {'n':'\n','r':'\r','t':'\t','0':'\0','\\':'\\'}
@@ -60,6 +66,61 @@ def tri(value):
 
 def integer(value):
     return type(value) is int and 0 <= value <= 9_223_372_036_854_775_807
+
+def unpack_drive(envelope, previous):
+    codec = envelope.get('codec')
+    if (set(envelope) != {'drive_log','codec','data'} or type(envelope['drive_log']) is not int
+            or envelope['drive_log'] != 1 or codec not in ('zlib1','zlib1-prev')
+            or not isinstance(envelope['data'], str)):
+        raise ValueError('drive envelope')
+    paired = codec == 'zlib1-prev'
+    if paired and previous is None:
+        raise ValueError('missing preceding environment')
+    packed = base64.b64decode(envelope['data'], validate=True)
+    decoder = zlib.decompressobj(zdict=previous[1]) if paired else zlib.decompressobj()
+    raw = decoder.decompress(packed, DRIVE_LINE_BYTES + 1)
+    if (not decoder.eof or decoder.unused_data or decoder.unconsumed_tail or len(raw) > DRIVE_LINE_BYTES
+            or not raw.endswith(b'}\n') or raw.count(b'\n') != 1 or b'\r' in raw):
+        raise ValueError('invalid drive line')
+    row = parse(raw.decode('utf-8'))
+    if not isinstance(row,dict) or row.get('drive_log') != 1 or 'codec' in row:
+        raise ValueError('invalid drive body')
+    if paired:
+        environment = previous[0]
+        if (row.get('kind') not in (None,'sample') or row.get('environment_seq') != environment.get('seq')
+                or any(row.get(key) != environment.get(key) for key in
+                       ('session','generation','drive_window','callback_ms','input','buildId','versionProfile','packageProfile'))):
+            raise ValueError('drive pair mismatch')
+    return row, raw
+
+def drive_observation(obj):
+    gear = obj.get('gear')
+    callback = obj.get('callback_ms')
+    window = obj.get('drive_window')
+    if (not isinstance(gear, dict) or not integer(gear.get('property_id')) or gear['property_id'] != 289408000
+            or not integer(callback) or not integer(window) or window == 0):
+        return None
+    read = gear.get('read_ms')
+    if (not integer(read) or not 0 <= callback - read < 2200 or gear.get('state') != 'drive'
+            or not integer(gear.get('raw')) or gear['raw'] != 8 or not integer(gear.get('drive_eligible'))
+            or gear['drive_eligible'] != 1 or obj.get('drive_eligible') is not True):
+        return None
+    if obj.get('kind') == 'environment':
+        capture = obj.get('capture')
+        if (not isinstance(capture, dict) or capture.get('save_pending') is not False
+                or any(capture.get(name) is not True for name in ('loaded','intent','accepting'))):
+            return None
+    elif obj.get('kind') not in (None, 'sample') or not integer(obj.get('environment_seq')):
+        return None
+    result = {'gear':{name:gear[name] for name in ('property_id','state','raw','read_ms')},
+              'drive_eligible':True, 'drive_window':window}
+    if 'drive_log' in obj:
+        keys = ('buildId','versionProfile','packageProfile')
+        if type(obj['drive_log']) is not int or obj['drive_log'] != 1 or not all(bounded_string(obj.get(name)) for name in keys):
+            return None
+        result.update({name:obj[name] for name in keys})
+        result['drive_log'] = 1
+    return result
 
 def bounded_string(value, maximum=128):
     return isinstance(value, str) and 0 < len(value) <= maximum
@@ -102,11 +163,13 @@ def group_quality(group, part):
             'nonzero_rows':nonzero if complete else None}
 
 class Report:
-    def __init__(self, output, locations=False, ribbon=None, environment=False):
+    def __init__(self, output, locations=False, ribbon=None, environment=False, restore_drive=False, output_budget=OUTPUT_BYTES):
         self.output = output
         self.ribbon = ribbon
         self.ribbon_stream = (output/'RIBBON.jsonl').open('xb') if ribbon else None
         self.environment_stream = (output/'ENVIRONMENT.jsonl').open('xb') if environment else None
+        self.drive_stream = (output/'DRIVE.jsonl').open('xb') if restore_drive else None
+        self.output_budget = output_budget
         self.counts = Counter()
         self.examples = {}
         self.lengths = {'sample': Counter(), 'health': Counter()}
@@ -178,7 +241,10 @@ class Report:
 
     def write_record(self, stream, value):
         data = (json.dumps(value, ensure_ascii=False, separators=(',', ':'))+'\n').encode('utf-8')
-        if self.output_bytes + len(data) > OUTPUT_BYTES - 2*1024*1024:
+        self.write_bytes(stream, data)
+
+    def write_bytes(self, stream, data):
+        if self.output_bytes + len(data) > self.output_budget - 2*1024*1024:
             self.finding('output_budget', {'bytes': self.output_bytes}, True)
             raise OverflowError('output_budget')
         stream.write(data)
@@ -391,6 +457,18 @@ class Report:
             self.finding('non_object', location)
             return
         kind = obj.get('kind')
+        if obj.get('revision') in (ENV_REVISIONS[-1], RIBBON_REVISION, OBSERVE_REVISION) or 'drive_log' in obj:
+            drive = drive_observation(obj)
+            revisions = (ENV_REVISIONS[-1],) if kind == 'environment' else (RIBBON_REVISION, OBSERVE_REVISION)
+            if drive is None or obj.get('revision') not in revisions:
+                self.finding('drive_contract_invalid', location)
+                return
+            self.counts['drive_eligible_' + tri(drive['drive_eligible'])] += 1
+            if 'drive_log' in drive:
+                self.counts['drive_file_records'] += 1
+                if self.drive_stream:
+                    self.write_bytes(self.drive_stream, raw)
+            location = {**location, **drive}
         if kind == 'vehicle_properties_diag':
             self.property_record(obj, raw, namespace, location)
             return
@@ -442,14 +520,16 @@ class Report:
             return
         if kind == 'collection_state':
             keys = ('ok','requested','loaded','intent','save_pending','accepting','entry_ready')
-            if (schema != 1 or len(raw) > 1024 or obj.get('action') not in ('load','save')
+            if (schema != 1 or len(raw) > 1024 or obj.get('action') not in ('load','save','gear')
                     or not bounded_string(obj.get('session')) or any(type(obj.get(key)) is not bool for key in keys)
                     or not all(integer(obj.get(key)) for key in ('generation','current_generation','elapsed_ms'))):
                 self.finding('collection_state_invalid',location)
                 return
             self.counts['collection_' + obj['action'] + '_ok_' + tri(obj['ok'])] += 1
             self.emit({**location, 'kind':kind, **{key:obj[key] for key in keys + ('session','generation',
-                       'current_generation','elapsed_ms','action')}})
+                       'current_generation','elapsed_ms','action','channel','from_default','default_on',
+                       'gear','drive_window','drive_written_ms',
+                       'drive_cancelled','drive_failures','gear_skipped','control_log_failures') if key in obj}})
             return
         if kind == 'environment':
             self.counts['environment'] += 1
@@ -482,7 +562,7 @@ class Report:
                 quality = group_quality(group, part)
                 groups[group] = quality
                 self.counts['environment_' + group + '_quality_' + quality['quality']] += 1
-                if quality['quality'] == 'invalid' or (obj['revision'] == ENV_REVISIONS[1] and
+                if quality['quality'] == 'invalid' or (obj['revision'] in ENV_REVISIONS[1:] and
                         (not isinstance(part,dict) or part.get('quality') != quality['quality'])):
                     self.finding('environment_group_invalid', {**location, 'group':group})
             source_status = obj.get('source_status')
@@ -492,7 +572,7 @@ class Report:
             self.counts['environment_source_' + (source_status or 'unspecified')] += 1
             capture = obj.get('capture') if isinstance(obj.get('capture'),dict) else {}
             switches = ('loaded','intent','accepting','save_pending','entry_ready')
-            if obj['revision'] == ENV_REVISIONS[1]:
+            if obj['revision'] in ENV_REVISIONS[1:]:
                 if (not all(type(capture.get(name)) is bool for name in switches) or not source_status
                         or obj.get('source_advanced') is not (source_status == 'advanced')
                         or (capture.get('interval_ms') is not None and not integer(capture['interval_ms']))):
@@ -515,7 +595,8 @@ class Report:
                            'revision':obj['revision'], 'source_time':source if integer(source) else None, 'source_time_unit':'unknown',
                            'source_status':source_status, 'groups':groups, 'sha256':digest,
                            'capture':{name:capture.get(name) for name in switches + ('interval_ms','callbacks',
-                               'throttled','backoff_skipped','busy_skipped','previous_write_seq','previous_write_ms','control_log_failures')},
+                               'throttled','backoff_skipped','gear_skipped','busy_skipped','previous_write_seq','previous_write_ms','control_log_failures',
+                               'drive_written_ms','drive_cancelled','drive_failures','system_skipped')},
                            'state':{name:state.get(name) for name in ('atomic','observed_ms','sPilotState','sNnpState',
                                'sLccBandOn','sNnpIconOn','sAdasAlwaysOn','sNamingMode')},
                            **{name:obj.get(name) for name in ('source_advanced','input_valid','input_stable_copy','dropped','failures')},
@@ -534,7 +615,7 @@ class Report:
             kind, limit = 'health', 512
         elif kind == 'health':
             kind, limit = 'health', 512
-        elif kind is None and 'seq' in obj and 'revision' in obj and 'input' in obj and 'output' in obj:
+        elif kind in (None,'sample') and 'seq' in obj and 'revision' in obj and 'input' in obj and 'output' in obj:
             kind, limit = 'sample', 16384
         else:
             self.finding('kind_unknown', location)
@@ -622,6 +703,19 @@ class Report:
                 (namespace,session,seq,revision,obj['generation'],queued,time))
             location = {**location, 'kind':kind, 'namespace':namespace, 'session':session,'generation':obj['generation'],'seq':seq,'sha256':digest,
                         'environment_seq':obj.get('environment_seq')}
+            if revision == RIBBON_REVISION:
+                score = obj.get('ribbon_score')
+                if isinstance(score, dict) and score.get('v') == 1 and score.get('winner') in ('none','left','right','pair'):
+                    self.counts['score_' + score['winner']] += 1
+                    location['ribbon_score'] = score
+                else:
+                    self.finding('ribbon_score_missing_or_invalid', location)
+            if revision in (RIBBON_REVISION, OBSERVE_REVISION):
+                if self.ribbon_stream:
+                    self.write_record(self.ribbon_stream, {**location,'schema':'nav-ribbon-sample-v1',
+                        'callback_ms':time,'selection':obj.get('selection'),'output':obj.get('output'),
+                        'valid':obj.get('valid'),'send_returned':obj.get('send_returned'),
+                        'unity_ack':None,'rendered':'unknown'})
             receipt = tuple(obj.get(k) for k in ('previous_write_seq','previous_write_start_ms','previous_write_complete_ms'))
             if all(integer(v) for v in receipt) and receipt[0] > 0 and receipt[2] >= receipt[1]:
                 self.db.execute('INSERT OR IGNORE INTO receipts VALUES (?,?,?,?,?,?)', (namespace,session,*receipt,receipt[2]-receipt[1]))
@@ -635,7 +729,7 @@ class Report:
         logcat = item.get('format') == 'logcat'
         info = {'id':item['id'],'path':str(path),'scope':item['scope'],'bytes':0,'lines':0,'sha256':None,
                 'format':item.get('format','jsonl'),'zip_member':item.get('zip_member'),
-                'volume_format':'v2' if V2.fullmatch(path.name) else 'legacy' if LEGACY.fullmatch(path.name) else 'unknown',
+                'volume_format':'drive' if DRIVE_VOLUME.fullmatch(path.name) else 'v2' if V2.fullmatch(path.name) else 'legacy' if LEGACY.fullmatch(path.name) else 'unknown',
                 'storage_state':item.get('storage_state','unknown'),
                 'storage_state_authority':'manifest assertion only; filename never proves a sealed or active role'}
         self.files.append(info)
@@ -657,10 +751,12 @@ class Report:
                     stream = stack.enter_context(archive.open(members[0]))
                 else:
                     stream = stack.enter_context(path.open('rb'))
+                previous_environment = None
                 while True:
                     raw = stream.readline(LINE_BYTES+1)
                     if not raw:
                         break
+                    previous, previous_environment = previous_environment, None
                     location = {'input':item['id'],'line':info['lines']+1,'offset':info['bytes']}
                     totals['lines'] += 1
                     info['lines'] += 1
@@ -677,19 +773,36 @@ class Report:
                             if not raw: break
                             h.update(raw); info['bytes'] += len(raw); totals['bytes'] += len(raw)
                             if totals['bytes'] > MAX_TOTAL_BYTES or info['bytes'] > MAX_FILE_BYTES: raise OverflowError('read_budget')
-                        self.finding('overlong_line', location)
+                        self.finding('overlong_line', location, info['volume_format'] == 'drive')
                         continue
                     if logcat:
                         self.fragment(raw,namespace,location)
                         continue
                     if not raw.endswith(b'\n'):
-                        self.finding('unterminated_tail', location)
+                        self.finding('unterminated_tail', location, info['volume_format'] == 'drive')
                         continue
                     try:
                         obj = parse(raw.decode('utf-8',errors='strict'))
                     except (ValueError, UnicodeError, RecursionError):
-                        self.finding('json_invalid', location)
+                        self.finding('json_invalid', location, info['volume_format'] == 'drive')
                         continue
+                    if isinstance(obj,dict) and 'codec' in obj and 'drive_log' in obj:
+                        codec, stored = obj['codec'], len(raw)
+                        try:
+                            if stored > DRIVE_LINE_BYTES:
+                                raise ValueError('oversize drive envelope')
+                            obj, raw = unpack_drive(obj, previous)
+                        except (ValueError, RecursionError, zlib.error):
+                            self.finding('drive_decode_invalid', location, True)
+                            continue
+                        self.counts['drive_compressed'] += 1
+                        self.counts['drive_paired'] += int(codec == 'zlib1-prev')
+                        self.counts['drive_saved_bytes'] += len(raw) - stored
+                        location = {**location,'codec':codec,'stored_bytes':stored,'decoded_bytes':len(raw)}
+                    if (isinstance(obj,dict) and obj.get('drive_log') == 1 and obj.get('kind') == 'environment'
+                            and len(raw) <= DRIVE_LINE_BYTES and obj.get('revision') == ENV_REVISIONS[-1]
+                            and drive_observation(obj) is not None):
+                        previous_environment = obj, raw
                     self.record(obj, raw, namespace, location)
                     if info['lines'] % 1024 == 0:
                         self.db.commit()
@@ -798,7 +911,7 @@ class Report:
                 data = (json.dumps(dict(zip(('namespace','session','samples','health','min_callback_ms','max_callback_ms',
                     'min_health_ms','max_health_ms','max_cumulative_dropped','max_cumulative_failures',
                     'max_cumulative_diag_records_omitted','max_cumulative_diag_overwritten','max_cumulative_diag_slot_overflow'),row)),separators=(',',':'))+'\n').encode()
-                if self.output_bytes + len(data) > OUTPUT_BYTES - 2*1024*1024:
+                if self.output_bytes + len(data) > self.output_budget - 2*1024*1024:
                     self.finding('output_budget',{},True); break
                 stream.write(data); self.output_bytes += len(data)
         # SQL cursor order keeps exact gap detection on disk. Never turn unobserved seq into lost frames.
@@ -837,13 +950,15 @@ class Report:
                     'min_received_wall_ms','max_received_wall_ms','min_usable_raw','max_usable_raw',
                     'last_received_elapsed_ms','last_raw_json','last_status','min_snapshot_elapsed_ms','max_snapshot_elapsed_ms','health_records'),row))
                 data=(json.dumps(item,ensure_ascii=False,separators=(',',':'))+'\n').encode('utf8')
-                if self.output_bytes+len(data)>OUTPUT_BYTES-2*1024*1024:
+                if self.output_bytes+len(data)>self.output_budget-2*1024*1024:
                     self.finding('output_budget',{},True); break
                 stream.write(data); self.output_bytes+=len(data)
         if self.ribbon_stream:
             self.ribbon_stream.close()
         if self.environment_stream:
             self.environment_stream.close()
+        if self.drive_stream:
+            self.drive_stream.close()
         self.db.close()
         (self.output/'index.sqlite').unlink() # Temporary exact index is never a required deliverable.
         result = {'schema':'nav-collection-report-v2','complete':not self.incomplete,'counts':dict(self.counts),
@@ -856,7 +971,7 @@ class Report:
                   'callback_gap_cause':'unknown; separate from seq gaps, cumulative producer drops, tool budgets and input row truncation',
                   'previous_sample_write_receipts':{'count':receipt_count,'whole_append_ms':durations,'last_missing_receipt':'not failure evidence'},
                   'budgets':{'files':MAX_FILES,'file_bytes':MAX_FILE_BYTES,'total_bytes':MAX_TOTAL_BYTES,'lines':MAX_LINES,
-                    'line_bytes':LINE_BYTES,'sqlite_bytes':INDEX_BYTES,'sqlite_cache_bytes':8*1024*1024,'output_bytes':OUTPUT_BYTES,
+                    'line_bytes':LINE_BYTES,'sqlite_bytes':INDEX_BYTES,'sqlite_cache_bytes':8*1024*1024,'output_bytes':self.output_budget,
                     'sessions':MAX_SESSIONS,'examples_per_category':8},
                   'property_windows':self.property_window_count,
                   'property_scope':'callback observations; no claim of complete events or rendered state; windows separated by namespace/session/generation/connection epoch',
@@ -870,8 +985,12 @@ def main():
     parser.add_argument('--output',required=True,type=Path)
     parser.add_argument('--ribbon',action='store_true',help='Export offline color mapping from complete generated geom_decision_pts records')
     parser.add_argument('--environment',action='store_true',help='Export original environment rows with provenance and per-group quality')
+    parser.add_argument('--restore-drive',action='store_true',help='Restore uncompressed drive records in manifest order to DRIVE.jsonl')
+    parser.add_argument('--output-mib',type=int,default=64,help='Maximum report output in MiB (64 to 4096)')
     parser.add_argument('--locations',action='store_true',help='Stream every accepted record location; output budget may stop a large health-only export')
     args = parser.parse_args()
+    if not 64 <= args.output_mib <= 4096:
+        raise ValueError('output budget must be 64 to 4096 MiB')
     if args.manifest.stat().st_size > 32768:
         raise ValueError('manifest budget')
     manifest = parse(args.manifest.read_text(encoding='utf-8-sig'))
@@ -905,7 +1024,7 @@ def main():
     if args.ribbon:
         import nav_ribbon_replay as ribbon
     args.output.mkdir(parents=True,exist_ok=False)
-    report = Report(args.output,args.locations,ribbon,args.environment)
+    report = Report(args.output,args.locations,ribbon,args.environment,args.restore_drive,args.output_mib * 1024 * 1024)
     try:
         if len(inputs)>MAX_FILES or sum(item['bytes'] for item in inputs)>MAX_TOTAL_BYTES or any(item['bytes']>MAX_FILE_BYTES for item in inputs):
             report.finding('manifest_payload_budget',{},True)

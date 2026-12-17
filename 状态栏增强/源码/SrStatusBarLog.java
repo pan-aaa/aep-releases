@@ -51,7 +51,8 @@ public final class SrStatusBarLog {
     }
 
     private static final String SYSTEM_TAG = "MWEnhance";
-    private static final String SYSTEM_IDENTITY = "versionProfile=unknown buildId=" + BUILD + " sourceRevision=systemui-delivery-20261203";
+    private static final String REVISION = "systemui-signs-20261213";
+    private static final String SYSTEM_IDENTITY = "versionProfile=systemui-ep32-v121 buildId=" + BUILD + " sourceRevision=" + REVISION;
     private static final int SYSTEM_PAYLOAD_BYTES = 3000;
     private static final int SYSTEM_FRAGMENT_BYTES = 1800;
     private static final int SYSTEM_PARTS_PER_SECOND = 128;
@@ -152,6 +153,7 @@ public final class SrStatusBarLog {
             String prefix = "module=" + systemToken(module, 16) + " event=" + systemToken(event, 96)
                     + " sink=logcat " + SYSTEM_IDENTITY + " pid=" + PID + " session=" + SESSION_NS + " seq=" + seq
                     + " event_seq=" + eventSequence + " wall_ms=" + wall + " mono_ns=" + mono
+                    + " droppedTotal=" + SYSTEM_DROPPED.get() + " writeFailuresTotal=" + SYSTEM_FAILURES.get()
                     + " tid=" + tid + " java_thread=" + javaThread + " chars=" + raw.length()
                     + " escaped_chars=" + escaped.length() + " encoding=backslash parts=" + parts;
             offset = 0;
@@ -283,7 +285,9 @@ public final class SrStatusBarLog {
 
     private static String token(String value) {
         if (value == null) return "null";
-        if (value.equals("type_speedlimit") || value.equals("type_accarrow") || value.equals("sl1;c=u;e=u")
+        if (value.equals("type_speedlimit") || value.equals("type_accarrow") || value.equals("type_tsrprohibit")
+                || (value.length() == 11 && value.matches("sl1;c=[01u];e=[01u]"))
+                || (value.length() == 8 && value.matches("tsr1;v=[u0-8]"))
                 || value.equals("accarrow_up") || value.equals("accarrow_down")) return value;
         if (value.equals("container") || value.equals("type_acc") || value.equals("type_cc")
                 || value.equals("type_pilot") || value.equals("type_nnp") || value.equals("type_adas")
@@ -325,7 +329,7 @@ public final class SrStatusBarLog {
                 + " packageVersion=" + packageVersion);
         try { event("application.attach", "runtimeInjectorReturned=true package=" + context.getPackageName()
                 + " loggerLoader=" + SrStatusBarLog.class.getClassLoader()
-                + " loadedSource=systemui-delivery-20261203 refreshPolicy=external-explicit-only"); }
+                + " loadedSource=" + REVISION + " refreshPolicy=external-explicit-only"); }
         catch (Throwable ignored) {}
     }
 

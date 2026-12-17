@@ -14,6 +14,7 @@ public final class SrSpeedLimitView extends ImageView {
     int limitSpeed = -1;
     int camera = -1, exceed = -1;
     boolean requestedVisible;
+    private boolean drawPending;
     private final Paint digits = new Paint(Paint.ANTI_ALIAS_FLAG);
     private AnimationDrawable frames;
     private Drawable normal, cameraOverlay;
@@ -39,6 +40,7 @@ public final class SrSpeedLimitView extends ImageView {
         camera = nextCamera;
         exceed = nextExceed;
         requestedVisible = visible.booleanValue();
+        drawPending = requestedVisible && limitSpeed > 0;
         projectVisibility();
         invalidate();
         return true;
@@ -67,6 +69,7 @@ public final class SrSpeedLimitView extends ImageView {
         for (int index = 0; index < 47; index++)
             if (frames.getDuration(index) != 33) throw new IllegalStateException("invalid speed frame duration");
         setImageDrawable(null);
+        drawPending = requestedVisible && limitSpeed > 0;
         projectVisibility();
         invalidate();
     }
@@ -100,6 +103,10 @@ public final class SrSpeedLimitView extends ImageView {
                 cameraOverlay.draw(canvas);
             }
         } finally { canvas.restoreToCount(saved); }
+        if (drawPending) {
+            drawPending = false;
+            SrStatusBarViews.signDrawn(this, "speedlimit", limitSpeed);
+        }
     }
 
     @Override protected void onVisibilityChanged(android.view.View changed, int visibility) {

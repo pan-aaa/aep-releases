@@ -115,9 +115,9 @@ public final class NavCollectionButton extends TextView implements Runnable, Vie
             setContentDescription("SR 设置，红绿灯与环境采集，仅驻车操作");
             if (collection != null) {
                 collection.setChecked(NavCollector.collectionRequested());
-                collection.setText("环境采集 · " + state[0] + "\n" + state[1]);
+                collection.setText("环境采集 · " + state[3] + " · " + state[0] + "\n" + state[1]);
             }
-            setTextColor("异常".equals(state[0]) ? 0xffffad66 : ("进行中".equals(state[0]) ? 0xff7fe0b0 : 0xff90bde6));
+            setTextColor("异常".equals(state[0]) || "已暂停".equals(state[0]) ? 0xffffad66 : ("采集中".equals(state[0]) ? 0xff7fe0b0 : 0xff90bde6));
             boolean fits = locate(false);
             NavCollector.entryAvailable(fits);
             boolean visible = fits && locate(true);
@@ -213,7 +213,12 @@ public final class NavCollectionButton extends TextView implements Runnable, Vie
         countdown.setChecked(store.getBoolean("seconds", true));
         countdown.setOnClickListener(button -> save(store.edit().putBoolean("seconds", countdown.isChecked()),
                 "seconds=" + countdown.isChecked()));
-        panel.addView(countdown);
+        addSwitchRow(panel, countdown);
+        Switch lcc = new Switch(host);
+        lcc.setText("LCC 可切换 NNP（仅换标）");
+        lcc.setChecked(com.hozonauto.multiwindow.roadtest.SrNamingMode.enabled());
+        lcc.setOnClickListener(button -> com.hozonauto.multiwindow.roadtest.SrNamingMode.setEnabled(host, lcc.isChecked()));
+        addSwitchRow(panel, lcc);
         collection = new Switch(host);
         collection.setOnClickListener(button -> {
             NavCollector.toggle();
@@ -221,7 +226,7 @@ public final class NavCollectionButton extends TextView implements Runnable, Vie
             removeCallbacks(this);
             run();
         });
-        panel.addView(collection);
+        addSwitchRow(panel, collection);
         TextView preview = new TextView(host);
         preview.setText("驻车后长按查看轨迹预览");
         preview.setPadding(0, 20, 0, 20);
@@ -236,6 +241,16 @@ public final class NavCollectionButton extends TextView implements Runnable, Vie
         settingsDialog.setOnDismissListener(dialog -> { settingsDialog = null; collection = null; });
         try { settingsDialog.show(); }
         catch (RuntimeException failure) { settingsDialog = null; collection = null; TrafficPanel.record("settings_failed"); }
+    }
+
+    private static void addSwitchRow(LinearLayout panel, Switch control) {
+        float density = panel.getResources().getDisplayMetrics().density;
+        int margin = Math.round(4 * density);
+        control.setMinimumHeight(Math.max(control.getMinimumHeight(), Math.round(48 * density)));
+        LinearLayout.LayoutParams row = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        row.setMargins(0, margin, 0, margin);
+        panel.addView(control, row);
     }
 
     private void save(SharedPreferences.Editor editor, String value) {
@@ -289,7 +304,7 @@ public final class NavCollectionButton extends TextView implements Runnable, Vie
             body.addView(storage);
             depth = button("深度诊断", view -> { Archive.deep(Archive.remaining() == 0); refresh(); });
             status = new TextView(host);
-            status.setText("基础诊断持续记录，深度诊断不改变环境采集。导出为一个 ZIP 文件。");
+            status.setText("普通模式持续记录关键状态与结果；深度模式30分钟增采细节，可提前停止，进程重启恢复普通。两种模式均受采样和容量限制，不改变环境采集。可选最近30分钟、2小时或最多24小时的保留功能日志，较早记录可能因容量提前淘汰。导出为一个ZIP文件。");
             body.addView(status);
             action = button("开始导出", view -> { if (worker == null) start(); else worker.interrupt(); });
             open = button("打开目录", view -> {
@@ -350,8 +365,11 @@ public final class NavCollectionButton extends TextView implements Runnable, Vie
             long request = android.os.SystemClock.elapsedRealtimeNanos();
             int kind = scope.getSelectedItemPosition(), time = period.getSelectedItemPosition();
             String state = NavCollector.status()[0];
-            String collection = "进行中".equals(state) ? "active" : "异常".equals(state) ? "failed" : "关闭".equals(state) ? "off" : "waiting";
+            String collection = "采集中".equals(state) ? "active" : "异常".equals(state) ? "failed" : "已停止".equals(state) ? "off" : "waiting";
             RoadTestLog.ssLog("nav_collection", "request=" + request + " collection=" + collection);
+            DriveGearProbe.diagnostic("export_snapshot", request);
+            RoadTestLog.ssLog("diagnostic_export", "request=" + request + " phase=export_start result=requested mode="
+                    + (Archive.remaining() > 0 ? "deep" : "normal") + " scope=" + kind + " period=" + time);
             TrafficPanel.record("request=" + request + " export_requested scope=" + kind + " period=" + time + " usb=" + removable);
             status.setText("正在写入，请保持存储设备连接");
             action.setText("取消导出"); open.setVisibility(View.GONE);
@@ -372,6 +390,9 @@ public final class NavCollectionButton extends TextView implements Runnable, Vie
         }
 
         private void finish(long request, String disk, String text) {
+            RoadTestLog.ssLog("diagnostic_export", "request=" + request + " phase=export_terminal result="
+                    + (disk != null ? "verified" : text.startsWith("已取消") ? "cancelled" : "failed")
+                    + " reason=" + (disk != null ? "sha256_readback" : text.startsWith("已取消") ? "interrupted" : "storage_or_verify"));
             TrafficPanel.record("request=" + request + (disk != null ? " export_verified" : text.startsWith("已取消") ? " export_cancelled" : " export_failed"));
             host.runOnUiThread(() -> {
                 worker = null;

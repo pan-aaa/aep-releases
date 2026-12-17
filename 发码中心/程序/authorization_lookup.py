@@ -8,7 +8,7 @@ import json
 import re
 from pathlib import Path
 from ledger_xml import Ledger
-from storage import bounded, code_bytes, code_key, identity, legacy_files, plain, version_label
+from storage import REMOVED_FOLDER, bounded, code_bytes, code_key, identity, legacy_files, plain, version_label
 from product_catalog import definitions
 
 
@@ -38,7 +38,7 @@ class Inventory:
         self.stamps[str(index)]=digest(self.index_bytes) if self.index_bytes is not None else None
         sources=set()
         # Managed product folders, the original bounded legacy root, and indexed originals.
-        for folder in set(service.store.folders.values()):
+        for folder in set(service.store.folders.values())|{REMOVED_FOLDER}:
             directory=plain(service.store.root/folder)
             if directory.exists():sources.update(p for p in bounded(directory) if p.is_file() and p.suffix.lower()=='.txt')
         legacy,_=legacy_files(service.root/'.local/aep/licenses');sources.update(legacy)
@@ -88,21 +88,62 @@ class Inventory:
         return dict(total=len(self.pending),matched=matched,unresolved=len(self.pending)-matched,
                     conflicts=sum(a['state']=='conflict' for a in self.pending))
 
-    def delivery_version(self,scope,payload,stamps):
+    def product_key(self,enhancement_id,source=None,label=''):
+        candidates=[key for key,product in self.products.items() if product['enhancementId']==enhancement_id]
+        if len(candidates)>1 and source:
+            folder=Path(source).parent
+            matches=[key for key in candidates if folder==self.service.store.root/self.service.store.folders[key]]
+            if len(matches)==1:return matches[0]
+        if len(candidates)>1:
+            for key in candidates:
+                product=self.products[key]
+                if label==product['label'] or label in product.get('aliases',[]):return key
+            candidates=[key for key in candidates if not self.config['software'][self.products[key]['softwareId']].get('retired')]
+        return candidates[0] if len(candidates)==1 else None
+
+    def pending_view(self):
+        items=[]
+        for index,(item,match) in enumerate(zip(self.index_data.get('items',[]),self.pending)):
+            source=self.file_map.get(item.get('source',''))
+            payload=source['payload'] if source else {}
+            product=self.products.get(self.product_key(payload.get('enhancementId'),item.get('source')))
+            software=self.config['software'][product['softwareId']] if product else {}
+            vehicle=self.config['vehicles'].get(software.get('vehicle'),{}).get('label','未知车型')
+            number=match.get('ledgerRow');state=match['state'];reason=match['reason']
+            if state=='matched':
+                saved=item.get('association',{})
+                state='linked' if all(saved.get(key)==match.get(key) for key in ('state','scope','ledgerRow','ledger')) else 'ready'
+                reason=f'授权编号和原码均与台账第 {number} 行一致。'+('已保存关联。' if state=='linked' else '可点击「关联所选记录」。')
+            elif state=='unresolved':
+                others={self.product_key(entry['payload']['enhancementId'],label=entry['values'].get('C',''))
+                        for entry in self.rows if entry['consistent'] and entry['payload']['vin']==payload.get('vin')}
+                names=[product['label'] for key,product in self.products.items() if key in others]
+                reason='找不到同一授权的台账行。'+('同车另有'+ '、'.join(names)+'，不能代替这笔授权。' if names else '')+'请核对原始登记资料，恢复对应行后再刷新。'
+            items.append(dict(index=index,tail=payload.get('vin','')[-6:] or '无法读取',vehicle=vehicle,
+                label=product['label'] if product else '未识别包型',version=item.get('deliveryVersion') or '未记录',
+                state=state,reason=reason,row=number,alias=self.book.auth.get(number,{}).get('B','')))
+        return dict(items=items,snapshot=self.snapshot,summary=self.pending_summary())
+
+    def committed_receipt(self,scope,payload,stamps):
         # Delivery metadata is display context, never a new authorization identity.
         record=self.service.store.record(scope)
         try:
             if not record.exists():
                 stamps[str(record)]=None
-                return ''
-            if record.stat().st_size>1024*1024:return ''
+                return None
+            if record.stat().st_size>1024*1024:return None
             raw=record.read_bytes();stamps[str(record)]=digest(raw)
             receipt=json.loads(raw.decode('utf-8-sig'))
             if receipt.get('state')!='committed' or any(receipt.get(k)!=v for k,v in (
                 ('vin',payload['vin']),('author',payload['authorKeyFingerprint']),
-                ('enhancementId',payload['enhancementId']),('licenseId',payload['licenseId']))):return ''
-            return version_label(receipt.get('deliveryVersion'))
-        except (OSError,ValueError,TypeError,AttributeError):return ''
+                ('enhancementId',payload['enhancementId']),('licenseId',payload['licenseId']))):return None
+            return receipt
+        except (OSError,ValueError,TypeError,AttributeError):return None
+
+    @staticmethod
+    def receipt_version(receipt):
+        try:return version_label(receipt.get('deliveryVersion')) if receipt else ''
+        except ValueError:return ''
 
     @staticmethod
     def file_version(source):
@@ -125,18 +166,36 @@ class Inventory:
         result=[];stamps=dict(self.stamps)
         for scope,g in groups.items():
             p=g['payload'];rows=g['rows'];files=g['files']
-            product=next((k for k,v in self.products.items() if v['enhancementId']==p['enhancementId']),None)
             keys={r['key'] for r in rows}|{f['key'] for f in files}
             conflict=len(rows)>1 or len(keys)>1 or any(not r['consistent'] for r in rows)
             pending=[a for a in self.pending if a.get('scope')==scope]
             if any(a['state']=='conflict' for a in pending):conflict=True
             state='conflict' if conflict else ('registered' if rows else 'directory-only')
             values=rows[0]['values'] if len(rows)==1 else {}
+            receipt=self.committed_receipt(scope,p,stamps)
+            correction=(receipt or {}).get('wrongVehicle')
+            original=correction.get('originalFile') if isinstance(correction,dict) else None
+            source=original or (receipt or {}).get('codeFile') or (files[0]['source'] if len(files)==1 else None)
+            product=self.product_key(p['enhancementId'],source,values.get('C',''))
+            software=self.config['software'][self.products[product]['softwareId']] if product else {}
+            vehicle=software.get('vehicle','')
+            editable=bool(state=='registered' and vehicle and receipt and receipt.get('ledgerRow')==rows[0]['row']
+                          and values.get('K')==str(self.service.store.record(scope)))
+            corrected=correction.get('actual','') if editable and isinstance(correction,dict) and correction.get('original')==vehicle else ''
+            if corrected not in self.config['vehicles'] or corrected==vehicle:corrected=''
+            archived_files=[file for file in files if file['source'].parent==self.service.store.archive]
+            archived=bool(corrected and original and len(archived_files)==1
+                          and str(archived_files[0]['source'])==receipt.get('codeFile')
+                          and archived_files[0]['sha']==correction.get('fileSha256'))
+            if archived_files and not corrected and len(archived_files)==len(files):
+                state='conflict';editable=False
             result.append(dict(scope=scope,product=product,label=self.products[product]['label'] if product else '历史未配置包型',
+                vehicle=vehicle,vehicleLabel=self.config['vehicles'].get(vehicle,{}).get('label','未知车型'),
+                editable=editable,archived=archived,corrected=corrected,correctedLabel=self.config['vehicles'].get(corrected,{}).get('label',''),
                 enhancementId=p['enhancementId'],author=p['authorKeyFingerprint'],state=state,
-                ledgerRows=[r['row'] for r in rows],fileCount=len(files),
+                ledgerRows=[r['row'] for r in rows],fileCount=len(files),alias=values.get('B',''),
                 fileVersions=sorted({self.file_version(f['source']) for f in files}-{''}),
-                deliveryVersion=self.delivery_version(scope,p,stamps),
+                deliveryVersion=self.receipt_version(receipt),
                 issueStatus=values.get('F','未登记'),activationStatus=values.get('H','未知，不能由码文件推断'),
                 pendingCount=sum(a['state']!='matched' for a in pending)))
         snapshot=digest(json.dumps(dict(ledger=self.ledger_sha,files=stamps,config=self.config),sort_keys=True,ensure_ascii=False).encode())
@@ -145,34 +204,52 @@ class Inventory:
 
 
 def decision(result,item):
-    matches=[r for r in result['records'] if r['enhancementId']==item['enhancementId'] and r['author']==item['author']]
+    matches=[r for r in result['records'] if r['enhancementId']==item['enhancementId']]
     if result['warnings']:return dict(action='blocked',reason='授权资料存在缺失或无法识别项，先核对历史资料，不能认定尚未发码。')
-    if not matches:return dict(action='new',reason='未找到此VIN、作者与包型的已有授权；确认后才允许首次签发。')
+    if not matches:return dict(action='new',reason='此 VIN 尚未登记这个增强 ID，核对后可首次签发。')
     if len(matches)!=1 or matches[0]['state']=='conflict':
         return dict(action='blocked',reason='该VIN包型的授权记录存在冲突，需先核对关联，禁止重复签发。')
+    if matches[0]['author']!=item['author']:
+        return dict(action='blocked',reason='这个 VIN 的增强 ID 已由另一作者签发；同 VIN + 同 ID 只能保留一份授权。')
     if matches[0]['state']=='directory-only':
         return dict(action='blocked',reason='该VIN包型已有历史码，尚未关联正式台账；先处理关联，禁止重复签发。')
+    if matches[0].get('corrected'):
+        return dict(action='blocked',reason='这笔授权已标为车型误发，恢复后才能取回。')
     return dict(action='reuse',reason='该VIN已登记此包型，将沿用原授权，不新签；车端激活状态：'+matches[0]['activationStatus'])
 
 
+def query_summary(result):
+    count=sum(not row.get('corrected') for row in result['records'])
+    if result['warnings']:
+        return 'incomplete','资料不完整，请核对历史记录'
+    if count:return 'found',f'查到 {count} 条记录'
+    if result['records']:return 'removed','仅有已移出的误发记录'
+    return 'empty','未查到授权记录'
+
+
 def query_text(result, technical=False, selection=''):
-    lines=[result['vehicle']+' · 已有包型','']
+    state,summary=query_summary(result)
+    lines=[f"{summary} · {result['vehicle']} · 按完整 17 位 VIN 查询",'']
     if selection:lines.insert(1,'当前选择：'+selection)
-    if not result['records']:lines.append('未找到记录；如持有历史码，请先核对。')
+    if state=='empty':lines.append('台账和本地码文件均无匹配项。如持有历史码，请先核对 VIN 和原文件。')
+    cleared=[row for row in result['records'] if row.get('corrected')]
     for r in result['records']:
+        if r.get('corrected'):continue
         status={'registered':'已发码 · 沿用原码','directory-only':'已有历史码，待关联 · 禁止签发','conflict':'记录冲突 · 禁止签发'}[r['state']]
         if r['state']=='registered' and r['issueStatus'] not in ('已签发',''):
             status=r['issueStatus']+' · 已登记'
-        lines.append(r['label']+'  |  最近交付版本：'+(r.get('deliveryVersion') or '未记录')+'  |  '+status+'  |  激活：'+r['activationStatus'])
-        lines.append('本地原码文件标注版本：'+('、'.join(r.get('fileVersions',[])) or '未标注')+'；文件：'+str(r['fileCount'])+'份。')
-    if selection and result['records']:
-        lines.append('交付版本不代表车端已验证；同一包型的稳定ID授权可沿用原码。')
-    if result['records']:
-        lines.append('原码文件版本仅说明本机已有资料，不代表各版本软件包通用或已实车通过。')
+        prefix=r.get('vehicleLabel','')
+        lines.append((prefix+' · ' if prefix else '')+r['label']+'  |  使用人：'+(r.get('alias') or '未填写')+'  |  最近交付版本：'+(r.get('deliveryVersion') or '未记录')+'  |  '+status+'  |  激活：'+r['activationStatus'])
+    if cleared:
+        archived=sum(bool(row.get('archived')) for row in cleared)
+        lines.append(f'已移出 {len(cleared)} 笔误发记录，{archived} 份原码已归档至「{REMOVED_FOLDER}」。可在「清除错发包」中恢复。')
+    if len(result['records'])>len(cleared):
+        lines.append('交付记录不能证明不同版本的软件包通用或已实车通过。')
     lines+=list(dict.fromkeys(result['warnings']))
     if technical:
-        lines+=['','—— 技术详情 ——','按VIN＋增强ID＋作者身份匹配；本次只读解析，未重新验码。']
+        lines+=['','—— 技术详情 ——','按 VIN 和增强ID 查重，取回时核对原作者。查询未重新验码。']
         for r in result['records']:
             lines += [r['label'],'增强ID：'+r['enhancementId'],'作者指纹：'+r['author'],
-                '台账行：'+('、'.join(map(str,r['ledgerRows'])) or '无')+'；码文件：'+str(r['fileCount'])+'份']
+                '台账行：'+('、'.join(map(str,r['ledgerRows'])) or '无')+'；码文件：'+str(r['fileCount'])+'份',
+                '本地原码文件标注版本：'+('、'.join(r.get('fileVersions',[])) or '未标注')]
     return '\n'.join(lines)

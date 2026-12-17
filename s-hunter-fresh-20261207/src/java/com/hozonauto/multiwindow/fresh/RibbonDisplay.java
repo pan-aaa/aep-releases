@@ -10,21 +10,27 @@ public final class RibbonDisplay {
     static final int NNP = 1, HOLD = 2, LCC = 4, SAMPLE = 8;
     private static final int DEFAULTS = NNP | (Diagnostic.TEST_BUILD ? SAMPLE : 0);
     private static boolean projectedActive;
-    private static final String SAMPLE_KEY = Diagnostic.TEST_BUILD ? "sample_test" : "sample_release";
-    private static volatile int flags = DEFAULTS;
+    private static final String SAMPLE_KEY = "enabled_intent";
+    private static volatile int flags = NNP;
+    private static volatile boolean conflict, saveFailed;
+    private static long previewWindow;
     private static SharedPreferences settings;
     private static int waitingOptions;
     private static boolean saving;
     private static long sampledAt;
     private static volatile float[] preview;
+    private static long observationGeneration, pilotTime, nnpTime, savedAt;
+    private static String preferenceSource = "not_loaded", saveResult = "unknown";
 
     private RibbonDisplay() {}
 
     public static synchronized void pilot(int value) {
+        pilotTime = SystemClock.elapsedRealtime();
         if (pilot != value) { pilot = value; requestedAt = 0; }
     }
 
     public static synchronized void nnp(int value) {
+        nnpTime = SystemClock.elapsedRealtime();
         if (nnp != value) { nnp = value; requestedAt = 0; }
     }
 
@@ -32,9 +38,40 @@ public final class RibbonDisplay {
         if (settings != null) return;
         SharedPreferences storage = context.getSharedPreferences("fresh_sr_display_v1", Context.MODE_PRIVATE);
         int restored = storage.getInt("options", DEFAULTS) & (NNP | HOLD | LCC);
-        flags = restored | (storage.getBoolean(SAMPLE_KEY, Diagnostic.TEST_BUILD) ? SAMPLE : 0);
+        boolean sample = false;
+        boolean migrate = !storage.contains(SAMPLE_KEY);
+        preferenceSource = migrate ? "default_or_legacy" : "enabled_intent";
+        try {
+            if (!migrate) sample = storage.getBoolean(SAMPLE_KEY, false);
+            else {
+                boolean test = storage.contains("sample_test"), release = storage.contains("sample_release");
+                sample = test ? storage.getBoolean("sample_test", false)
+                        : storage.getBoolean("sample_release", Diagnostic.TEST_BUILD);
+                conflict = test && release && storage.getBoolean("sample_release", false) != sample;
+            }
+        } catch (ClassCastException corrupt) { conflict = true; }
+        flags = restored | (sample && !conflict ? SAMPLE : 0);
+        observationGeneration++;
         settings = storage;
         requestedAt = 0;
+        if (migrate && !conflict) save(SAMPLE);
+        DriveGear.configure(context, enabled(SAMPLE));
+    }
+
+    static String collectionLabel() {
+        return "D 挡环境采集 · " + (conflict ? "旧设置冲突，已暂停" : saveFailed ? "保存失败"
+                : !enabled(SAMPLE) ? "已关闭" : DriveGear.status());
+    }
+
+    static synchronized int[] signals() { return new int[] {pilot, nnp, flags}; }
+    static synchronized long observationGeneration() { return observationGeneration; }
+    static synchronized org.json.JSONObject observation() throws Exception {
+        return new org.json.JSONObject().put("pilot_raw", pilot).put("nnp_raw", nnp)
+                .put("pilot_source", "DrivingStatusHelper.updatePilotState").put("nnp_source", "DrivingStatusHelper.updateNnpState_or_project")
+                .put("pilot_event_ms", pilotTime).put("nnp_event_ms", nnpTime).put("state_ttl", "event_driven_no_poll_ttl")
+                .put("options", flags).put("enabled", enabled(SAMPLE)).put("preference_source", preferenceSource)
+                .put("save_result", saveResult).put("saved_ms", savedAt).put("conflict", conflict)
+                .put("page_visibility", "unknown").put("normalized_pilot", "unknown").put("normalized_nnp", "unknown");
     }
 
     static boolean enabled(int option) { return (flags & option) != 0; }
@@ -43,15 +80,25 @@ public final class RibbonDisplay {
     static synchronized int toggle(Context context, int option) {
         load(context);
         int next = flags ^ option;
+        save(option);
+        flags = next;
+        requestedAt = 0;
+        if (option == SAMPLE) {
+            observationGeneration++;
+            conflict = false;
+            preview = null;
+            sampledAt = 0;
+            DriveGear.configure(context, enabled(SAMPLE));
+        }
+        return next;
+    }
+
+    private static void save(int option) {
         if (!saving) {
             new Thread(new Runnable() { public void run() { persist(); } }, "FreshRibbonSave").start();
             saving = true;
         }
         waitingOptions |= option;
-        flags = next;
-        requestedAt = 0;
-        if (option == SAMPLE) { preview = null; sampledAt = 0; }
-        return next;
     }
 
     private static void persist() {
@@ -68,9 +115,14 @@ public final class RibbonDisplay {
                 SharedPreferences.Editor edit = settings.edit();
                 if ((changed & SAMPLE) != 0) edit.putBoolean(SAMPLE_KEY, (value & SAMPLE) != 0);
                 if ((changed & ~SAMPLE) != 0) edit.putInt("options", value & ~SAMPLE);
-                saved = edit.commit() && settings.getInt("options", NNP) == (value & ~SAMPLE)
-                        && settings.getBoolean(SAMPLE_KEY, Diagnostic.TEST_BUILD) == ((value & SAMPLE) != 0);
+                saved = edit.commit() && ((changed & ~SAMPLE) == 0 || settings.getInt("options", NNP) == (value & ~SAMPLE))
+                        && ((changed & SAMPLE) == 0 || settings.getBoolean(SAMPLE_KEY, (value & SAMPLE) == 0) == ((value & SAMPLE) != 0));
             } catch (RuntimeException ignored) { }
+            if ((changed & SAMPLE) != 0) saveFailed = !saved;
+            synchronized (RibbonDisplay.class) {
+                saveResult = saved ? "saved" : "failed";
+                savedAt = SystemClock.elapsedRealtime();
+            }
             Diagnostic.option(changed, value, saved ? Diagnostic.Result.saved : Diagnostic.Result.failed);
         }
     }
@@ -108,11 +160,12 @@ public final class RibbonDisplay {
     }
 
     public static void sample(float[] offsets, float[] slopes, float[] curves, float[] rates, byte[] states) {
-        if (!enabled(SAMPLE)) return;
+        long window = DriveGear.window();
+        if (window == 0 || !DriveObservation.active()) return;
         long now = SystemClock.elapsedRealtime();
         int options, rawPilot, rawNnp;
         synchronized (RibbonDisplay.class) {
-            if (!enabled(SAMPLE) || now - sampledAt < 1000) return;
+            if (!enabled(SAMPLE) || DriveGear.window() != window) return;
             sampledAt = now;
             options = flags; rawPilot = pilot; rawNnp = nnp;
         }
@@ -131,7 +184,8 @@ public final class RibbonDisplay {
         }
         float[] lane = best < 0 ? null : new float[] { offsets[best], slopes[best], curves[best], rates[best] };
         synchronized (RibbonDisplay.class) {
-            if (!enabled(SAMPLE) || sampledAt != now) return;
+            if (!enabled(SAMPLE) || sampledAt != now || DriveGear.window() != window) return;
+            previewWindow = window;
             preview = nonzero == 0 ? null : lane;
         }
         Diagnostic.environment(new int[] { options, rawPilot, rawNnp, count, valid, best, truncated ? 1 : 0,
@@ -140,6 +194,7 @@ public final class RibbonDisplay {
     }
 
     static synchronized float[] recentLane() {
-        return enabled(SAMPLE) && SystemClock.elapsedRealtime() - sampledAt < 5000 ? preview : null;
+        return enabled(SAMPLE) && previewWindow != 0 && previewWindow == DriveGear.window()
+                && SystemClock.elapsedRealtime() - sampledAt < 5000 ? preview : null;
     }
 }

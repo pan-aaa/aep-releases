@@ -134,7 +134,7 @@ public final class SrVehicleAdasProducer {
                 note("legacy-display.reject", "uid=" + uid + " reason=not-system-shared-uid-group");
                 return;
             }
-            LegacyDisplay.request(service, visible ? 1 : 0);
+            LegacyDisplay.request(service, visible ? 1 : 0, android.os.Binder.getCallingPid());
         } catch (Throwable error) { legacyFailure("LEGACY_DISPLAY_REQUEST", error); }
     }
 
@@ -148,12 +148,94 @@ public final class SrVehicleAdasProducer {
         static Object owner;
         static long revision;
         static int desired = -1;
+        static final long ROAD_MAX_AGE_MS = 15000L;
+        static int senderPid, roadSpeed;
+        static long roadRevision, roadDeadline, selectedRevision;
+        static final Runnable EXPIRE_ROAD = LegacyDisplay::expireRoad;
+
+        static void resetRoadLocked(String reason) {
+            if (roadSpeed > 0) note("road-limit.clear", "revision=" + roadRevision + " reason=" + reason);
+            roadSpeed = 0;
+            roadDeadline = 0;
+            ++roadRevision;
+            MAIN.removeCallbacks(EXPIRE_ROAD);
+        }
+
+        static void expireRoad() {
+            synchronized (LOCK) {
+                if (roadSpeed == 0 || SystemClock.elapsedRealtime() < roadDeadline) return;
+                resetRoadLocked("snapshot-expired");
+            }
+            replayRoad();
+        }
+
+        static void replayRoad() {
+            try {
+                if (sourceFrame != null) send(sourceFrame);
+            } catch (Throwable error) { legacyFailure("ROAD_LIMIT_REPLAY", error); }
+        }
+
+        static void receiveRoad(int pid, String status, int speed, Boolean visible) {
+            synchronized (LOCK) {
+                if (owner == null || pid <= 0 || pid != senderPid || desired < 0) {
+                    note("road-limit.reject", "reason=no-current-display-sender");
+                    return;
+                }
+                if (status == null || status.length() != 11 || !status.matches("sl1;c=[01u];e=[01u]")
+                        || visible == null || speed < -1 || visible.booleanValue() != (speed > 0)) {
+                    note("road-limit.reject", "reason=invalid-snapshot");
+                    return;
+                }
+                int next = speed > 0 && speed <= 120 && status.charAt(6) != 'u' ? speed : 0;
+                if (roadSpeed == next) {
+                    note("road-limit.unchanged", "revision=" + roadRevision + " speed=" + next
+                            + " reason=" + (next > 0 ? "same-no-extension" : speed <= 0 ? "clear" : "unsupported"));
+                    return;
+                }
+                resetRoadLocked("superseded");
+                if (next > 0) {
+                    roadDeadline = SystemClock.elapsedRealtime() + ROAD_MAX_AGE_MS;
+                    if (MAIN.postDelayed(EXPIRE_ROAD, ROAD_MAX_AGE_MS)) roadSpeed = next;
+                    else note("road-limit.reject", "reason=expiry-queue-failed revision=" + roadRevision);
+                }
+                long expected = roadRevision;
+                note("road-limit.input", "revision=" + expected + " speed=" + roadSpeed + " requested=" + desired
+                        + " reason=" + (next > 0 ? "road-snapshot" : speed <= 0 ? "clear" : "unsupported"));
+                if (desired == 1 && !MAIN.post(() -> {
+                    synchronized (LOCK) {
+                        if (roadRevision != expected || desired != 1 || legacyDisplayRequested != 1) {
+                            note("road-limit.cancel", "revision=" + expected + " reason=stale-or-withdrawn");
+                            return;
+                        }
+                    }
+                    replayRoad();
+                })) {
+                    resetRoadLocked("queue-failed");
+                    note("road-limit.reject", "reason=queue-failed revision=" + expected);
+                }
+            }
+        }
+
+        static int roadForFrame(boolean noSpeedSign, boolean show) {
+            synchronized (LOCK) {
+                selectedRevision = roadRevision;
+                if (roadSpeed == 0) return 0;
+                if (!noSpeedSign || userDisplayPermission == 0 || SystemClock.elapsedRealtime() >= roadDeadline) {
+                    resetRoadLocked(!noSpeedSign ? "vehicle-positive-or-unknown" : userDisplayPermission == 0
+                            ? "permission-denied" : "snapshot-expired");
+                    return 0;
+                }
+                return show && desired == 1 && legacyDisplayRequested == 1 ? roadSpeed : 0;
+            }
+        }
 
         static void create(Object service) {
             if (service == null) return;
             synchronized (LOCK) {
                 if (owner == service) return;
                 owner = service;
+                senderPid = 0;
+                resetRoadLocked("service-create");
                 desired = -1;
                 // New generation invalidates every old service/request runnable, including on post failure.
                 ++revision;
@@ -162,7 +244,7 @@ public final class SrVehicleAdasProducer {
             }
         }
 
-        static void request(Object service, int value) {
+        static void request(Object service, int value, int pid) {
             synchronized (LOCK) {
                 if (service == null || owner != service) {
                     note("legacy-display.reject", "reason=stale-or-unregistered-service");
@@ -173,7 +255,10 @@ public final class SrVehicleAdasProducer {
                 if (!postLocked(service, value, "code6")) {
                     desired = before;
                     note("legacy-display.queue-failed", "reason=code6 request-not-applied");
+                    return;
                 }
+                if (pid != senderPid || value == 0) resetRoadLocked(pid != senderPid ? "sender-changed" : "display-off");
+                senderPid = pid;
             }
         }
 
@@ -199,7 +284,7 @@ public final class SrVehicleAdasProducer {
                 if (old != value) {
                     try { replayDisplayPermission(); }
                     catch (Throwable error) { legacyFailure("LEGACY_DISPLAY_REPLAY", error); }
-                }
+                } else replayRoad();
             });
             if (!queued) revision = before;
             return queued;
@@ -209,6 +294,8 @@ public final class SrVehicleAdasProducer {
             synchronized (LOCK) {
                 if (service == null || owner != service) return;
                 owner = null;
+                senderPid = 0;
+                resetRoadLocked("service-destroy");
                 desired = -1;
                 ++revision; // Old pending requests stay invalid even if the MAIN handler rejects clear.
                 if (!postLocked(null, -1, "service-destroy"))
@@ -552,6 +639,7 @@ public final class SrVehicleAdasProducer {
 
     private static void stop() {
         ++generation; latest = null; sourceFrame = null;
+        synchronized (LegacyDisplay.LOCK) { LegacyDisplay.resetRoadLocked("session-stop"); }
         Session old = running; running = null;
         if (old != null) { note("session", "stop generation=" + old.token); old.close(); }
     }
@@ -569,17 +657,46 @@ public final class SrVehicleAdasProducer {
         });
     }
 
+    static void observeRoadLimit(ViewGroup root, String type, String status, int speed, Boolean visible) {
+        if (!"type_speedlimit".equals(type) || ORIGIN.get() != null) return;
+        try {
+            int pid = android.os.Binder.getCallingPid();
+            if (android.os.Binder.getCallingUid() != 1000 || pid == android.os.Process.myPid()) {
+                note("road-limit.reject", "reason=not-system-peer");
+                return;
+            }
+            synchronized (ROOT_LOCK) {
+                Binding binding = ROOTS.get(root);
+                if (binding == null || !binding.attached) {
+                    note("road-limit.reject", "reason=no-attached-root");
+                    return;
+                }
+            }
+            LegacyDisplay.receiveRoad(pid, status, speed, visible);
+        } catch (Throwable error) { legacyFailure("ROAD_LIMIT_RECEIVE", error); }
+    }
+
+    static long currentVersion() {
+        Delivery current = EXECUTING.get();
+        return current == null ? -1 : current.version;
+    }
+
     private static void send(SrVehicleAdasMapping.Frame frame) {
         sourceFrame = frame;
         boolean show = effectiveAdasVisible(primaryCommand);
+        int road = LegacyDisplay.roadForFrame(frame.noSpeedSign && running != null, show);
+        long roadRevision = LegacyDisplay.selectedRevision;
         if (!show) frame = SrVehicleAdasMapping.empty();
+        else if (road > 0) frame = frame.withRoadLimit(road);
         if (controller == null || !hasAttachedRoot()) return;
         Delivery delivery = new Delivery(generation, ++version, frame); latest = delivery;
         ORIGIN.set(delivery);
         try {
             if (frame.accCcConflict) note("conflict", "acc-cc both requested; withdraw both until priority is proven");
             for (SrVehicleAdasMapping.Icon icon : frame.icons) {
-                note("mapped:" + icon.type, "source=CarProperty mappedType=" + icon.type + " status=" + icon.status
+                String source = road > 0 && "type_speedlimit".equals(icon.type) ? "SR-road" : "CarProperty";
+                note("mapped:" + icon.type, "source=" + source + " mappedType=" + icon.type + " status=" + icon.status
+                        + ("type_speedlimit".equals(icon.type) ? " roadRevision=" + roadRevision : "")
                         + " number=" + icon.number + " command=" + primaryCommand + " userPermission=" + userDisplayPermission
                         + " legacyDisplayRequested=" + legacyDisplayRequested
                         + " effectiveShow=" + show + " visible=" + icon.visible
@@ -606,8 +723,14 @@ public final class SrVehicleAdasProducer {
         long uiEpoch = binding.epoch;
         return () -> {
             if (!binding.attached || binding.epoch != uiEpoch || latest != delivery
-                    || delivery.generation != generation || !root.isAttachedToWindow()) return;
-            if (!SrStatusBarViews.isIndependentUiReady(root)) return;
+                    || delivery.generation != generation || !root.isAttachedToWindow()
+                    || !SrStatusBarViews.isIndependentUiReady(root)) {
+                if ("type_tsrprohibit".equals(type) || "type_speedlimit".equals(type)) {
+                    note("sign.cancel:" + type, "version=" + delivery.version + " generation=" + delivery.generation
+                            + " reason=" + (latest != delivery ? "superseded" : "inactive-ui-or-generation"));
+                }
+                return;
+            }
             if ("type_accarrow".equals(type) && delivery.frame.arrowUntil != 0
                     && SystemClock.elapsedRealtime() >= delivery.frame.arrowUntil) return;
             Delivery previous = EXECUTING.get(); EXECUTING.set(delivery);

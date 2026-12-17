@@ -1,5 +1,97 @@
 # APK 增强工作记录
 
+## 2026-12-16 11:41 本轮离线成品接收
+
+icon-r3 package/readback r4的probe、runner、wrapper、builder及类/权限子进程均0。主线实读final-readback/receipt.json摘要7824138ed84473c299a2ab9847532eea5b68cc2c75ec1b41c720e23e3dbb5d85，73类规范化一致，创建自检true、锁释放true；最终APK有CAR_POWERTRAIN。四件在out/1.0.0/test-261216-01，AEP尾号1216-1130，摘要f3dad77e94164441759ab4d772384caf8ad45260034a0c06ff8b85f81ee8ce96。独立检查边界structure-signature-only/envelopeVerified=false，未安装或验证网络、歌词、触控、Toast和实际像素，runtimeVerified=false。统一交付/公告沿根三包接入记录，不修改CURRENT、台账或正式发码。
+
+## 2026-12-16 三包歌词完整公开主流程接入
+
+10:50 续接：最新 icon-r3 八源包含歌词、三开关48dp行高及4dp上下留白、第五档按钮改为单行居中，保留图标外Toast、无障碍及真实分支。r3因固定lyrics-pins文件摘要未更新止于预检，单digest修正后的r4 Java/D8/prepare均通过，assemble待原入口续执行；已授权只执行该阶段并交件，不重复生成。旧panel-r2不再先行装配/出包，误建261216-01-r2保留原三脚本不使用。导出异常另交只读会话，不与本写窗混用。新整包、设备运行和网络效果尚未验证，统一状态沿根[三包接入记录](../../docs/三包歌词接入-261216.md)。
+
+用户授权以固定提交 7cd0d4c0bfbbaf28c9d143a89d622dfde83bc1d5 的完整搜词流程为主，旧方案仅在其终态未命中后串行兜底。EP41 执行写窗为 src/java 必要歌词/诊断与 .work/build/s/261216-01，基于 261215-03 实际装配保留 SR、第五档、采集、歌词布局及只读权限。责任、接受规则、包内状态和实车观察项见[三包接入记录](../../docs/三包歌词接入-261216.md)。EP40 与彩虹独立树均排除；本节接收时尚未运行本轮整包、安装或实车观察。
+
+## 2026-12-16 EP41 套餐一联合测试包
+
+已完成本地构建和回读。版本为 `s-hunter-v1.0.0-test-261215-03`，输出在 `out/1.0.0/test-261215-03/`。相对上一正式版的功能、修复及实车待验项见[三版联合测试说明](../../docs/三版桌面联合测试-261215.md)。本批不安装、不发布、不更新 CURRENT。
+
+原入口 `.work/build/s/261215-03/launch.ps1` 的 java、dex、prepare、assemble、package、readback 均为 r1，探针、执行器与外层均退出 0。20 个维护源生成 121 类。原包两处数据接入由 `scripts/project_drive_hosts.py` 投影到 `.work/build/s/drive15/hosts`。装配基线 02 的 15,519 个输入核实后得到 15,529 项，详见该批 `aep/staging-delta.json`。70 个变化类与签名 APK 读回一致。APK 最低 API 28、目标 API 30，声明 CAR_POWERTRAIN。AEP 创建自检通过，独立检查限于结构与签名，未验证完整信封。四件摘要及锁释放见 `.work/build/s/261215-03/final-readback/receipt.json`，SHA-256 为 `e8d4d5ef5f9a8b6bdf4b962e782c3d599afb1ba59d597dbbf07846c4c550bf7f`。
+
+以编译后的 DriveGear、DriveObservation 和 RibbonDisplay 配合模拟时钟和诊断接收器回放，12 项通过，见 `.work/build/s/drive15/replay/run1/run.stdout`。覆盖开关、挡位时效、跨窗口丢弃、点列质量、状态归一和提交观察。尚未验证实车授权及实际 ZIP。猎装的 sr_drive_frame 以 operation 关联同帧，decisionInfo.data 每项为 XYZ，laneData 为 ID、状态和 C0 至 C3，动静目标为 ID、类型和局部 XYZ。before 和 after 分别保留增强前后 n_x、n_y、n_z。
+
+## 2026-12-15 EP41 车 4 行车观察与下批采集范围
+
+实车 APK 匹配 `test-261215-02`。已观察到两段 LCC、主屏蓝色带及单曲搜词失败。HUD 绿色直行箭头与 05 符合交通灯读秒，智驾图标的绘制来源和原厂轨迹供点仍未确认。见 [现场记录](../../日志/猎装/261215-car4-1641/现场记录.md)。
+
+已接收下批「完整环境收集＋原车信号诊断」需求，本轮仅记录范围，尚未实施或构建。
+
+- 将 `RibbonDisplay` 的 `sample_test`、`sample_release` 收敛为同一车机的 `enabled_intent`。已有新值优先。仅有一个旧值或旧值相同则保留，冲突时沿用可证实的最近生效值，无法确定则标记待确认。仅在没有任何记忆时首次写入测试默认开、正式默认关。开关打开且确认 D 挡才采集。
+- 在猎装 `EnvironmentData.setEnvironmentData` 增强改写前记录 `decisionInfo.data` 实际条数、可读 XYZ、源时间，区分未观测、缺失、空列、不可读、全零、重复和截断。同帧关联车道、动静目标、挡位、NNP 和 Pilot 原始值及归一值、增强后 `n_x/y/z` 和产点原因。沿 `SrUnityHelper.sendSRData` 发送前记录，用 build、PID、session、operation 关联，不把发送请求当作显示结果。
+- L121 和 L131 的 c1 `collect-only.patch` 仅作采集约定参考，交接摘要为 `f040aaaca820943ca0bc586255306ad958c7320e941f165fa8535b6635f4e440`。沿用猎装自己的接入点，不移植 L 补丁，不使用 m7。保持原车状态、显隐与产点逻辑，不加评分、彩虹或手动蓝带。EP40 仅作对照，第四包暂缓。
+
+## 2026-12-15 EP41 V1.0.0 套餐一红绿灯版歌词布局修复
+
+`s-hunter-v1.0.0-test-261215-02` 在 `261215-01` 上调整第三方音乐卡片布局，给封面、歌词、进度条与播放按钮留出间距。红绿灯和设置的 16 个输入摘要与前版一致，签名 APK 的 17 个变更类回读一致。仅交付本地测试包，布局待车测。见 [成品与复测记录](builds/261215-02/README.md)。
+
+## 2026-12-15 EP41 V1.0.0 套餐一 SR 红绿灯测试包
+
+用户授权本地 AEP 打包。沿用 261214-02 套餐一 VIN 身份和签名，保留测试版采集默认开启及用户原有选择。新增红绿灯四档选源、读秒和第五项「设置」。`s-hunter-v1.0.0-test-261215-01` 的 23 个变化类与最终签名 APK 一致。见 [交付和验包记录](builds/261215-01/README.md)。本批未安装或发布，设备实际供数、日夜画面与重启回读待验。
+
+## 2026-12-14 EP41 V1.0.0 套餐一歌词测试包
+
+- 按车主要求基于车 4 已导入的 `release-261214-01` 制作测试包 `s-hunter-v1.0.0-test-261214-02`，保留原 VIN 激活身份及启动修复。增加汽水专用查词、多个公共词源、换曲保护和绘制诊断。测试版首次使用默认开启环境采集，手动设置优先。
+- 沿 `app-enhance` 原入口单次构建，签名、AEP 创建自检及成品回读通过。30 个变化类匹配，旧回调已移除。成品在 `out/1.0.0/test-261214-02/`，见 [四件摘要、诊断说明与驻车复测](builds/261214-02/README.md)。本包未连车、未发布，目标歌曲的实车命中情况待确认。
+
+## 2026-12-14 EP41 V1.0.0-SR 专版
+
+- 按用户要求保留 VIN 模式，仅含 SR 增强。`s-hunter-sr-v1.0.0-261214-01` 单次构建和签名后读回通过。独立授权标识 `com.hozonauto.multiwindow.s-shootingbrake.sr`，不替换普通版发行记录。
+- [交付与验证](builds/sr01/README.md) · [车主说明](猎装桌面增强-V1.0.0-SR.md)。无设备导入、实车验收、实际发码或发布。
+
+## 2026-12-14 车 4 EP41 实车导入
+
+- 用户更正地址后，`10.66.50.10:35555` 核对为 `HZEP41`、EP41 资源目录、`30826 / 3.08.26.1810.f333e2a.P`，与本包冻结原件一致；`CarUxRestrictionsManagerService` 报 `parked`。此前错误地址 `10.66.45.10:35555` 为 EP32，未传包，已单独记录在本条之后的只读核对中。
+- 按 `app-enhance` 设备流程先开 MAIN 日志监听，再推送 `release-261214-01` AEP 至 `/data/local/tmp/aep-s-hunter-261214-01.aep`。推送退出 0；广播 `io.github.netamade.action.IMPORT_AEP` / `delete_after_success=false` 退出 0。车机终态依次报告包信息验证、解密完成、完整性校验通过、增强已生效和增强成功。
+- 车机系统 APK SHA-256 为 `b597acaea0788e3c4dc1f897fc69f3d873c43d42356906ef690cc9e664e8cfde`，与本地签名 APK 一致；`MainActivity` resumed，目标 PID `1652`。完整记录见 [车 4 导入记录](builds/261214-01/device-validation-ep41-20261214.md)。
+- 本次没有行驶、音源/歌词/色带人工功能矩阵、长时间稳定性、恢复原厂或发码发布操作；远端 AEP 源文件按授权保留。旧 `1213-2153` 包仍停用。
+
+## 2026-12-14 10:44 车 4 广播前核对
+
+- 用户授权向指定地址 `10.66.45.10:35555` 广播导入猎装 `261214-01` 并验证。已按[本批交付记录](builds/261214-01/README.md)重新核对本地 AEP、APK 的 SHA-256，均匹配。工作分支 `main`，保留已有修改。
+- 使用 `C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe` 37.0.0。`devices -l` 仅有这一个在线目标。指定地址的 `get-state`、`shell getprop`、`pm path`、`dumpsys package` 和 `dumpsys car_service --services CarDrivingStateService` 均退出 0。车机报告 Android 11、ARM64、`ro.hozon.car.model=HZEP32`、资源目录 `/system/res/EP32`。桌面 `com.hozonauto.multiwindow` 是 `30814 / 3.08.14.1910.9231940.P`，美式为 `246`。车辆服务返回 `Current Driving State: 0`，未据此认定猎装驻车。
+- 目标与猎装 EP41 的 `30826 / 3.08.26.1810.f333e2a.P` 不符。按 `app-enhance` 设备验证流程在传输前停止，未推送、广播、重启、解除增强或修改设备。没有本批导入结果。待地址指向猎装后重新核对，再执行本次授权内的传输、广播及运行检查。
+
+## 2026-12-14 猎装 V1.0.0 套餐一启动崩溃修复
+
+- 请停用 `1213-2153`。该包实车启动时四次触发同一个 `VerifyError`。保留原件供追溯。修复包为 `out/1.0.0/release-261214-01/多窗口桌面-哪吒 S猎装（EP41）-V1.0.0-一-2026-1214-0909.aep`。本地出包及回读通过，仍需驻车复测。
+- 仅调整 `DockCardMediaHolder.updateMediaView` 的三条指令，歌词视图改用 `v1`，保留 `v2` 作为日志标签。签名 APK 回读确认改动已生效。复用上版 Java，车端请通过加载器 `releaseId` 或 APK 摘要识别本包。详见[修复和复测记录](builds/261214-01/README.md)。
+
+## 2026-12-13 猎装 V1.0.0 套餐一
+
+- 本地成品 `out/1.0.0/release-20261213-215338/多窗口桌面-哪吒 S猎装（EP41）-V1.0.0-一-2026-1213-2153.aep`，SHA-256 `b98d15e015e0c876697067fa84a00c9722b2096b3521eccfca7ec6036b25a7f7`。使用同一作者和 VIN 身份。四件摘要、原名映射、提前取时偏差及验包记录见 [本批交付记录](builds/261213-03/README.md)。
+- R2.5 的音乐、按钮和色带获车主反馈。本批保留首页布局，第二页底部同排放置 NNP、保持、命名、LCC 色带、采集。默认仅 NNP 增强开启。加入环境摘要预览、诊断导出、歌词显示及第三方补词、音源跟随保护和按播放器能力提供的操作。详见 [车主说明](猎装桌面增强-V1.0.0.md) 与 [三包同步清单](三包功能同步清单.md)。
+- 首次 javac 在搜词取消处理处失败，修正后 Java、DEX、变化类汇编、唯一一次完整构建及最终回读均通过。签名 APK 回读 62/62 个变化类一致。外部改名后两份记录定位一致，APK 和 AEP 原字节不变。本版本新增功能待车验，未更新 CURRENT 和正式台账，未接入本批发码、发布或推送。
+
+## 2026-12-13 路线 A R2.5 音源列表与在播跟随
+
+- 成品 `out/1.0.0/sr-route-a-r2.5-test/多窗口桌面-哪吒S猎装-R2.5测试包-2026-1213-1757.aep`，191879443 B，SHA-256 `ac8206c5aaf998569be5dabb405fc81122c6cc368feb299cbda51a8a620d8930`。同目录 `s-hunter-route-a-r2.5-20261213-175700.apk`，191874728 B，SHA-256 `51e406279db14fb0de46c1cddb39aa00bc4a04d023b85fdcae8f18891d4fef6d`。继续使用 VIN 身份。未上车、发码、发布或推送。
+- 唯一批次 `.work/build/s/261213-02`，`task.py capture` 核对前版 17 项与装配基线，保留 18 项写前输入。`phase java-prepare`、`phase java-run`、`dex-plan`、`phase dex-prepare`、`phase dex-run`、`changed-check`、`package-prepare` 均退出 0。两处既有 Drawable.getOpacity 弃用警告。仅汇编 43 个变化类，旧管理页少一个匿名回调。`aep/build-freeze.json` SHA-256 `adfe858e01ef554d01ecf1c93f5d79467bc207fa17e5139da1e0f6e2f6b90d2e`。本地侧栏 `mcp:dbd8d503-55c1-4dd0-b393-4cd0c5d4664f` 在出包前有一次只读目录查询失败，之后 `task.py package-run` 执行一次，实际 46 参数与冻结值全匹配，原始构建、runner 及 PowerShell 均退出 0。`aep-build.exit.json` 终态为 18:14:21 +08。创建自检验证 payload 及 APK 签名，structure 验证 header 及 loader schema。`task.py final-readback` 退出 0，签名 APK 重提取变化类 43/43 匹配，两个版本的输入摘要实际差异 44 项与计划路径一致。保留四件、配方、`aep/work/s-hunter-route-a-r2.5-20261213-175700-logs` 和 `final-readback/receipt.json`，`aep/decoded` 供下批增量使用。Java/DEX 锁已释放，AEP 本批字节锁可立即取得并释放，保留锁文件。
+- `日志/猎装/EP41_1213-162708_all_v2FDEX.zip` 的 `dumpsys.txt` 在 16:27:09 记录外部音频策略的媒体焦点持有者为 `com.luna.music.car`，类型为音乐。16:27:12 的媒体按键目标和首个播放状态为 3 的会话也属于该包。桌面属于 `android.uid.system/1000`，该共享用户持有 `MEDIA_CONTENT_CONTROL`。这是 R2.3 日志中的一个时间点，R2.5 需在桌面进程内重新判断权限和可读会话。
+- R2.4 只把添加入口放入原厂网格，未将保存目录绑定到列表。R2.5 沿用 `fresh_music_directory_v1`，按原记录的身份和服务复核，每个可用第三方应用显示一个图标。原厂编号、回调、三列条目、选中线、主题和默认位置沿用，第三方图标排在原厂音源之后，“添加音源”保持最后。管理页仅用于增删、刷新和导出。新增成功后重新展开列表。直接点图标选择，展开后超时关闭保留原第三方连接。
+- 可读活跃会话时监听播放状态与会话集合。系统接口可用时优先使用处于播放状态的媒体按键目标，否则使用有序会话中的首个在播媒体。按已添加的包、唯一会话及安装身份连接控制器，原厂显式切源和原厂媒体更新继续走车机逻辑。手选后暂时忽略旧在播会话，通话及明确的非媒体用途不参与跟随。无全局读取权限时保留现有公开服务手选。没有请求焦点、主动开播或新增权限。卡片依据这些信号推断在播者，未直接订阅车机外部焦点策略。多会话、应用未对外发布状态或音频焦点与会话状态分离时，跟随可能受限。
+- 驻车测试时先检查已添加应用、重复添加、移除和桌面重启后的图标。再从原厂音源切至应用 A，在应用 B 内主动播放，观察卡片标题、封面、进度与选中线，试暂停、上一首和下一首确认控制目标。切回蓝牙或原厂音乐并确认旧会话不抢回，检查展开列表超时、昼夜及切换大小卡。诊断从“添加音源”导出，按 `s-hunter-route-a-r2.5-20261213` 查 `grid_refresh`、`grid_bind`、`grid_select`、`follow_gate`、`follow_session`、`follow_oem`，结合 `remote_result`、`ui_draw`、`remote_observation` 分辨请求与实际回调。保留 R2.4 的命名按钮和已由车主确认显示的色带，本轮没有新增歌词功能。
+
+## 2026-12-13 路线 A R2.4 车测修订
+
+- 车主回传 `日志/猎装/EP41_1213-162708_all_v2FDEX.zip`（工作区相对路径，HTTP 200，5,112,600 B，SHA-256 `449c60ec30d52941f3ed3768293313e95fff6aab2e23d5d269c122d42dbc7b74`，26 项 CRC 通过）和 `191906.png`。12 月 13 日 16:14:11 的日志含 `s-hunter-route-a-r2.3-20261212-230158` 和 APK 摘要前缀 `eb4b9a64d6668641`。截屏时钟 16:15。日志同时含上一进程 R2.2，不能混算。新日志保留了色带事件，未见本次入口绘制、点击或管理弹窗事件，无法据此断言用户是否点过。车主确认 R2.3 色带已显示。R2.4 沿用原几何、信号、Unity 和首页原厂按钮。
+- 上版交付更正见 `.work/build/s/261212-02/final-readback-r2/receipt.json`。23:01 版为 `out/1.0.0/sr-route-a-r2.3-test-r2`，APK 191874728 B，SHA-256 `eb4b9a64d66686410592c4cb10f1f3f4b4144a650beb9d4dad6da1cc767774bd`，AEP 191879457 B，SHA-256 `fda628db70da4126fd00762b767b060979604534f5c8f8d14b6914cbb1449a17`。上一轮答复错用了 22:22 首候选的两个摘要。23:01 版完整入口退出 0，签名、create、structure 通过，实际变化的 30 个类重提取一致。
+- 上版故障页只调整了显隐，`px_84` 实为 336 dp，直径 `px_24` 为 96 dp。在 800 dp 高的卡片内，旧圆心距顶部 416 dp，与实车车身中央吻合。调整为原卡底部横向居中，正常底距 `px_6` 为 24 dp，圆心距顶部 728 dp。原厂忽略提醒显示时向下让位。正圆与名称统一用 `#349BFF`，配深色圆底。保持 PILOT 的 LCC 或 NNP 分支的 NNP 加上 NCA、NOA、MMP 四态循环和各自记忆。
+- 原卡右上按钮宽 112 dp，原样式左右内边距各 36 dp，文字颜色为日间深色。截图中仅能辨认暗色加号。按用户建议，改为点左上当前音源图标，打开原三列网格，末尾的“添加音源”复用原厂格子与默认文字样式，圆加号取同一文字颜色。点击后先收起网格，再通过当前卡片打开管理页。播放页不额外显示管理按钮。末项不进入 OEM 音源数据或轮换，原厂音源继续走原选择回调。管理弹窗中添加后仍需“连接并使用”。本轮不新增歌词实现。
+- 车测时先看 SR 首页和第二页，核对昼夜、提醒弹出、四次点击及重进后的名称。音乐在蓝牙、第三方、切回原厂三个状态分别展开音源列表，检查末项唯一、标签可读、不会误切源。验证添加、保存、连接、标题/歌手、手动播放、暂停、上一首/下一首和退出恢复。失败时从管理页导出 `SFeatureDiag`，按 `s-hunter-route-a-r2.4-20261213` 和进程、会话筛选。`sr_naming`、`music_source` 的 `layout_draw.geometry` 依次为屏幕左、上、宽、高、文字长度、RGB 三通道、可点击、透明百分比。音源的 `ui_submit` 表示末项绑定，`layout_draw` 表示图标进入绘制，`click`、`manager_open`、`discovery_end`、`operation_end`、`ui_draw` 关联管理弹窗、目录操作与绘制。控制结果看 `playback`。绘制回调无法证明无遮挡和实际出声。
+- 批次 `.work/build/s/261213-01`。根目录首次 `ls -a` 参数歧义退出 1，尺寸查询一次 `rg` 传入含通配符的目录导致 os 123，均改为显式路径读取。实车差异依据截图和 R2.3 实际布局。沿上一候选装配，仅叠加本次变化，未引入 `target` 内多出的 3674 个历史候选文件。`task.py phase java-prepare/java-run` 和 `dex-prepare/dex-run` 依次调用 `scripts/local_feature_build.py`，原生探针和子进程、驱动与 PowerShell 均为 0，Java 仅两处 `getOpacity` 弃用警告，62 个生成类。`changed-check` 定点汇编 39 个变化类通过，移除两个失效匿名回调，另改两份布局。未做全树代码审计或单元测试。
+- 打包输入 `aep/build-freeze.json` SHA-256 `e13b6a8dae8f7bf5e0a0d64f86a362a20a85237dffee5e504ed54574deb2c452`，包含完整参数、工具和环境。可见侧栏 `mcp:be20d134-1da5-4953-927f-ef04d50e4134` 执行会话失败，未见本批原生探针、构建进程、锁或输出。主线 `adf89d77-7119-48a8-af9a-4338854cfd06` 在 local 复核后于 17:02:01 启动 `task.py package-run`，按冻结配方调用 `app-enhance/scripts/build_aep.py`。入口探针 46 项匹配。原包 `com.hozonauto.multiwindow` 3.08.26.1810.f333e2a.P (30826)，SHA-256 `b082f987a9004ec30de6f96af04e8b912612f507540b63fe3ea4d710da96a02e`。沿用原作者、S 签名、`com.hozonauto.multiwindow.s-shootingbrake` 和 VIN 模式。
+
+- 本次成品在 `out/1.0.0/sr-route-a-r2.4-test`，build-id `s-hunter-route-a-r2.4-20261213-165905`，target `s-hunter-fresh-r1`。APK 191874728 B，SHA-256 `635749298174124a2fba45e0600593b8ff89176c89cdbf4d650b628f693b2e92`。`多窗口桌面-哪吒S猎装-R2.4测试包-2026-1213-1659.aep` 191879459 B，SHA-256 `261599a6786270f8f06652dbc46c9a39226d62abc0df9b9c5178fd2043b795a1`。正式入口、Python runner 和 PowerShell 于 17:14:23 均退出 0。apktool、签名、16K 对齐、最终运行库检查、生成自检和独立结构检查通过，未做 envelope full 检查。仅本次 39 个变化类在签名 APK 中重提取规范化对比一致，`final-readback` 及两个原生子进程均退出 0。43 个装配输入差异与冻结增删改清单完全匹配。另一次读取 structure 日志时按纯 JSON 解码失败退出 1，确认首行是 JDK 环境提示，仅读取实际 JSON 行核对结构字段和 SHA 后退出 0，无重新构建。
+- 保留 `final-readback/receipt.json`、`aep/build-freeze.json`、`aep/staging-delta.json`、原始执行日志与四件供回溯。Java、DEX 的锁已释放，AEP 字节锁实测可获取并释放，未见本批构建进程。产品写窗和构建槽已释放。本地 VIN 测试包尚未进行车端安装、功能验收、发布或发码中心正式准入，未修改 CURRENT、授权、台账和历史码，未提交或推送。
+
 ## 2026-12-12 工作区整理与唯一记录
 
 用户授权按工作区整理计划实施。fresh四个历史生成目标的可再生大展开已清退，原r1/r3差异及额外定点比对的r2/r1 builder差异分别保在原批retained目录；当前r4及r2.2实际装配、最新四件、framework和首次失败/恢复日志保留。五件本轮小记录同卷归`docs/builds/261212-01`，两历史模板/driver归`scripts/recipes`，旧冻结路径均为同文件硬链接，SHA/pin保持。历史模板依赖原__file__，不能从新保存位置直接执行；当前r2.2按自身freeze调用原完整入口。

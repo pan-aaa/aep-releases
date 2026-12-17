@@ -50,7 +50,7 @@ final class DiagnosticExport implements View.OnClickListener, Runnable, DialogIn
         form.addView(removable);
         detail = control(form, "深度诊断");
         message = new TextView(host);
-        message.setText("默认保存到本机下载目录。基础诊断持续开启，深度诊断不改变环境采集。");
+        message.setText("默认保存到本机下载目录。普通模式持续记录关键状态与结果；深度30分钟增采细节，可提前停止，进程重启恢复普通。两模式均受采样和容量限制，不改变环境采集。功能日志最多回溯24小时，容量轮转可能提前淘汰。");
         form.addView(message);
         submit = control(form, "开始导出");
         browse = control(form, "打开目录");
@@ -176,6 +176,8 @@ final class DiagnosticExport implements View.OnClickListener, Runnable, DialogIn
 
     private String deliver(String disk, int selection, int interval, long request) throws Exception {
         Diagnostic.flushPending();
+        boolean driveFlushed = selection != 0 && selection != 1 || DriveStore.flush();
+        if (!driveFlushed) throw new IOException("drive_flush_timeout");
         boolean local = "primary".equals(disk);
         String filename = "S-100-" + new java.text.SimpleDateFormat("yyyyMMdd-HHmmss-SSS", Locale.US).format(new java.util.Date()) + ".zip";
         ContentResolver provider = context.getContentResolver();
@@ -202,8 +204,11 @@ final class DiagnosticExport implements View.OnClickListener, Runnable, DialogIn
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
             try (OutputStream output = partial != null ? new FileOutputStream(partial) : provider.openOutputStream(row)) {
                 if (output == null) throw new IOException();
-                assemble(Diagnostic.logs(Diagnostic.folder()), new java.security.DigestOutputStream(output, digest), selection,
-                        interval, request, System.currentTimeMillis(), Diagnostic.buildIdentity(), Diagnostic.health());
+                File[] inputs = Diagnostic.beginExport();
+                try {
+                    assemble(inputs, new java.security.DigestOutputStream(output, digest), selection,
+                            interval, request, System.currentTimeMillis(), Diagnostic.buildIdentity(), Diagnostic.health());
+                } finally { Diagnostic.endExport(); }
             }
             message.post(new Runnable() { public void run() { message.setText("正在校验诊断包"); }});
             long length;
@@ -252,7 +257,15 @@ final class DiagnosticExport implements View.OnClickListener, Runnable, DialogIn
         long cutoff = now - new long[]{1800000L, 7200000L, 86400000L}[period];
         String[] labels = {"完整性", "SR与采集", "红绿灯与读秒", "音乐与歌词", "设置", "异常", "旧版无日期"};
         int damaged = 0;
+        long repeated = 0, limited = 0, oversized = 0, outputFailed = 0, fileDropped = 0, fileFailed = 0;
         StringBuilder entries = new StringBuilder();
+        int currentFiles = 0, legacyFiles = 0;
+        for (File source : sources) {
+            if (source.getParentFile().getName().equals("s-feature-diag")) legacyFiles++; else currentFiles++;
+        }
+        entries.append("保留源目录 desktop-diagnostic：").append(currentFiles).append(" 文件；兼容 s-feature-diag：")
+                .append(legacyFiles).append(" 文件；合计 ").append(sources.length)
+                .append("。正常保留合计最多10文件（含活动文件）、每文件2MiB、24小时淘汰；导出期间延后淘汰，后续常规写入收敛。普通与深度共用同一池；仅新目录写入，不迁移或改写旧行。\n");
         try (ZipOutputStream zip = new ZipOutputStream(new BufferedOutputStream(stream))) {
             for (int part = 0; part < labels.length; part++) {
                 if (part >= 1 && part <= 3 && selected != 0 && part != selected || part == 6 && period != 2) continue;
@@ -277,16 +290,37 @@ final class DiagnosticExport implements View.OnClickListener, Runnable, DialogIn
                             if (part <= 3 && part != category) continue;
                             if (part == 4 && !event.startsWith("preference_") && !event.equals("lamp_setting") && !event.equals("sr_option")) continue;
                             if (part == 5 && !frame.optString("result").equals("failed") && !event.equals("drop_summary")) continue;
+                            if (part <= 3 && event.equals("drop_summary")) {
+                                repeated += frame.optLong("repeated", 0); limited += frame.optLong("limited", 0);
+                                oversized += frame.optLong("oversized", 0); outputFailed += frame.optLong("output_failed", 0);
+                                fileDropped += frame.optLong("file_dropped", 0); fileFailed += frame.optLong("file_failed", 0);
+                            }
                             zip.write(line.getBytes(StandardCharsets.UTF_8)); zip.write(10); rows++;
                         }
                     }
                 }
                 entries.append(entry).append("  ").append(rows).append(" 条\n");
             }
+            if (selected == 0 || selected == 1) {
+                String driveCaptureHealth = DriveObservation.healthSnapshot();
+                zip.putNextEntry(new ZipEntry("DRIVE.jsonl"));
+                long driveSince = period == 2 ? 0 : cutoff;
+                long[] drive = DriveStore.export(zip, driveSince, now);
+                entries.append("DRIVE.jsonl  ").append(drive[2]).append(" 帧；物理行 ").append(drive[0])
+                        .append("；复原帧 ").append(drive[1]).append("；时段排除 ").append(drive[3])
+                        .append("；损坏 ").append(drive[4]).append("；起点 ").append(driveSince).append('\n')
+                        .append("独立原始池4×128MiB，最长时段覆盖仍保留四卷，不受普通24h限制；逐帧独立压缩，无包外引用，导出不清卷。\n")
+                        .append("原始池 ").append(DriveStore.exportHealth()).append("\n资格/采样 ").append(driveCaptureHealth).append('\n');
+            }
             put(zip, "版本.txt", "S 猎装 EP41 1.0.0\n" + build);
             put(zip, "清单.txt", entries + "版本.txt\n诊断摘要.txt\n清单.txt\n");
             put(zip, "诊断摘要.txt", "S 猎装 EP41 1.0.0  " + build + "\n请求 " + request + "\n" + TOPICS[selected] + " · " + TIME[period]
                     + "\n时间(ms) " + cutoff + " 至 " + now + "\n" + entries + "损坏行 " + damaged + "\n" + health
+                    + "\n所选保留记录中的历史汇总：重复 " + repeated + "，限流 " + limited + "，超长拒绝 " + oversized
+                    + "，logcat失败 " + outputFailed + "，文件队列丢弃 " + fileDropped + "，文件写失败 " + fileFailed
+                    + "\n历史汇总可能跨筛选边界；未汇总余量为0不代表历史无抑制。已轮转、未产生或未进入记录器的事件不可恢复。"
+                    + "\n普通保留关键生命周期、终态、失败和状态变化；深度30分钟增采频率并减少重复抑制，可提前停止，进程重启回普通。不是全量无损抓取。"
+                    + "\n本地单文件2MiB、目标最多10文件、功能日志按行筛选最近24小时，容量可能先淘汰。logcat用于实时系统关联，本地JSONL按build/session/seq保留同一事件。"
                     + "\n设置和异常可与分类重叠。零条仅表示没有保留记录。旧版无日期记录仅在全部时段列出。绘制记录不代表屏幕实测。");
         }
     }

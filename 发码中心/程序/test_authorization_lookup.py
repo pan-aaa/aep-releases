@@ -22,7 +22,7 @@ class LookupTests(unittest.TestCase):
 
     def item(self,key='full'):
         ids={'full':'com.hozonauto.multiwindow','music':'com.hozonauto.multiwindow.music-enhancement'}
-        return dict(profile=key,label=key,enhancementId=ids[key],author='author',aep='unused',buildId='fixed',sha256='fixed')
+        return dict(profile=key,label=key,enhancementId=ids[key],author='author',aep='unused',buildId='fixed',sha256='fixed',signable=True)
 
     def payload(self,key='full',vin=VIN,license='first'):
         return dict(vin=vin,licenseId=license,issuedAt='2026-11-29 10:00:00',enhancementId=self.item(key)['enhancementId'],authorKeyFingerprint='author')
@@ -70,6 +70,22 @@ class LookupTests(unittest.TestCase):
         result=self.s.sync_pending();self.assertEqual(result['matched'],0)
         self.assertEqual(json.loads(index.read_text('utf8'))['items'][0]['association']['state'],'conflict')
 
+    def test_link_only_selected_row_and_reject_stale_or_unresolved(self):
+        payload=self.payload();number=self.row(payload);index,source=self.pending(payload)
+        self.pending(self.payload('music',license='other'))
+        old=index.read_bytes();ledger=self.ledger.read_bytes();raw=source.read_bytes()
+        preview=self.s.pending_view();self.assertEqual(index.read_bytes(),old)
+        self.assertNotIn(VIN,json.dumps(preview));self.assertNotIn('source',json.dumps(preview))
+        self.assertEqual([row['state'] for row in preview['items']],['ready','unresolved'])
+        self.assertEqual(preview['items'][0]['row'],number)
+        with self.assertRaisesRegex(ValueError,'没有对应授权行'):self.s.link_pending(1,preview['snapshot'])
+        self.assertEqual(index.read_bytes(),old)
+        linked=self.s.link_pending(0,preview['snapshot'])
+        self.assertEqual(linked['items'][0]['state'],'linked')
+        self.assertEqual(json.loads(index.read_bytes())['items'][1],json.loads(old)['items'][1])
+        with self.assertRaisesRegex(ValueError,'变化'):self.s.link_pending(0,preview['snapshot'])
+        self.assertEqual(self.ledger.read_bytes(),ledger);self.assertEqual(source.read_bytes(),raw)
+
     def test_preview_shows_reuse_and_cannot_sign_when_directory_only(self):
         self.row(self.payload())
         preview=self.s.preview(VIN,['full'],version='1.2.1')
@@ -110,7 +126,9 @@ class LookupTests(unittest.TestCase):
         item=self.item();item['label']='全新显示名'
         self.assertEqual(decision(result,item)['action'],'reuse')
         item['author']='different-author'
-        self.assertEqual(decision(result,item)['action'],'new')
+        self.assertEqual(decision(result,item)['action'],'blocked')
+        with self.assertRaisesRegex(ValueError,'只能签一次'):
+            self.s._find(Ledger(self.ledger.read_bytes()),item,VIN)
         self.assertEqual(decision(result,self.item('music'))['action'],'new')
 
     def test_different_display_package_names_with_same_enhancement_id_reuse_one_authorization(self):
@@ -123,6 +141,13 @@ class LookupTests(unittest.TestCase):
         found=self.s._find(Ledger(self.ledger.read_bytes()),another,VIN)
         self.assertIsNotNone(found)
         self.assertEqual(found[2]['licenseId'],self.payload('full')['licenseId'])
+
+    def test_ledger_id_disagreement_stops_delivery(self):
+        number=self.row(self.payload('music'))
+        book=Ledger(self.ledger.read_bytes())
+        book.auth[number]['D']=self.item('full')['enhancementId']
+        with self.assertRaisesRegex(ValueError,'增强 ID 不一致'):
+            self.s._find(book,self.item('full'),VIN)
 
     def test_association_is_rechecked_if_the_ledger_later_changes(self):
         payload=self.payload();self.row(payload);index,_=self.pending(payload)
@@ -155,6 +180,36 @@ class LookupTests(unittest.TestCase):
         self.assertTrue(Path(preview['outputs']['full']).name.endswith('_1.2.1_'+name+'.txt'))
         self.assertEqual(configured_products()['full']['enhancementId'],'com.hozonauto.multiwindow')
         self.assertEqual(old.read_bytes(),raw);self.assertEqual(self.ledger.read_bytes(),before)
+
+    def test_same_suffix_does_not_match_other_vin_in_ledger_or_files(self):
+        from authorization_lookup import query_text
+        other='A'+VIN[1:]
+        self.row(self.payload(vin=other))
+        self.pending(self.payload('music',vin=other,license='other-file'))
+        result=self.s.lookup_vin(VIN)
+        self.assertEqual(result['records'],[])
+        self.assertEqual(result['pending']['unresolved'],1)
+        text=query_text(result)
+        self.assertIn('未查到授权记录',text.splitlines()[0])
+        self.assertIn('完整 17 位 VIN',text)
+        self.assertNotIn('已有包型',text)
+        self.assertNotIn(VIN,text)
+        matches=self.s.lookup_vin(other)
+        self.assertEqual({row['state'] for row in matches['records']},{'registered','directory-only'})
+        self.assertIn('查到 2 条记录',query_text(matches).splitlines()[0])
+        self.assertNotIn(other,query_text(matches,technical=True))
+
+    def test_lookup_distinguishes_removed_records_and_unreadable_data(self):
+        from authorization_lookup import query_text
+        result=self.s.lookup_vin(VIN)
+        result['warnings']=['原文件无法读取']
+        self.assertIn('资料不完整',query_text(result).splitlines()[0])
+        self.assertNotIn('未查到授权记录',query_text(result))
+        self.row(self.payload())
+        result=self.s.lookup_vin(VIN)
+        result['records'][0]['corrected']='ep41'
+        self.assertIn('仅有已移出的误发记录',query_text(result).splitlines()[0])
+        self.assertNotIn('沿用原码',query_text(result))
 
     def test_query_summary_is_one_line_per_package_with_optional_details(self):
         from authorization_lookup import query_text

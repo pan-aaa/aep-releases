@@ -12,6 +12,8 @@ IGNORE_BYTES = b'/.\xe8\xae\xb0\xe5\xbd\x95/\n/.\xe4\xba\x8b\xe5\x8a\xa1/\n*.loc
 from product_catalog import definitions
 FOLDERS = {key:p.get('storageFolder',p['deliveryLabel']) for key,p in definitions().get('products',{}).items()}
 MAX_FILES = 10000
+REMOVED_FOLDER = '台账已移除'
+REMOVED_PREFIX = '台账已移除_'
 
 
 def identity(author, enhancement_id, vin):
@@ -134,6 +136,16 @@ class Store:
         self.labels = dict(({key:p['deliveryLabel'] for key,p in definitions()['products'].items()} if folders is None else folders) if labels is None else labels)
         self.records = plain(self.root/'.记录')
         self.transaction = plain(self.root/'.事务')
+        self.archive = plain(self.root/REMOVED_FOLDER)
+        self.vehicle_journal = self.transaction/'vehicle.json'
+
+    def archived_code(self, original):
+        original=plain(Path(original))
+        if (original.parent.parent!=self.root or original.parent.name not in self.folders.values()
+                or original.suffix.lower()!='.txt' or original.parent==self.archive):
+            raise ValueError('原码路径与交付目录不匹配。')
+        plain(original.parent)
+        return plain(plain(self.archive)/(REMOVED_PREFIX+original.name))
 
     def initialize(self, restrict):
         # Check the existing ancestors before ACL or directory creation.

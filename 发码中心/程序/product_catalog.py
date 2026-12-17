@@ -62,6 +62,8 @@ def definitions(path=CONFIG):
         if not set(features[key].get('conflicts',[]))<=set(features): raise ValueError('互斥功能不存在。')
     for key in features: visit(key,set())
     for s in software.values():
+        if 'vehicles' in data and s.get('vehicle') not in data['vehicles']:
+            raise ValueError('软件缺少已配置的车型，请核对产品配置。')
         seen=set()
         for system in s['systems']:
             if system['version'] in seen: raise ValueError('同软件系统版本重复。')
@@ -69,6 +71,27 @@ def definitions(path=CONFIG):
             if system.get('target') and not re.fullmatch('[0-9a-f]{64}',system.get('stockApkSha256','')):
                 raise ValueError('缺少真实底包摘要。')
     return data
+
+
+def vehicle_check(data, selected, inventory):
+    vehicles=data.get('vehicles',{})
+    if not vehicles:
+        return 'unknown','尚无车型资料，请人工核对。'
+    if selected not in vehicles:
+        return 'blocked','请先选择车型。'
+    history=set()
+    for row in inventory['records']:
+        if row['state'] not in ('registered','directory-only','conflict'):continue
+        if row.get('corrected'):
+            history.add(row['corrected']);continue
+        for product in data['products'].values():
+            if product['enhancementId']==row['enhancementId']:
+                history.add(data['software'][product['softwareId']]['vehicle'])
+    if history-{selected}:
+        names='、'.join(vehicles[key]['label'] for key in sorted(history))
+        return 'blocked',f"所选为{vehicles[selected]['label']}，历史授权涉及{names}。请核对 VIN，确认误选后点「清除错发包」。"
+    if history:return 'matched','与历史授权车型一致。'
+    return 'unknown','暂无可比对的历史车型，请对照车辆资料核对。'
 
 
 def header(path):
@@ -157,6 +180,18 @@ class Catalog:
                             raise ValueError('公共采集声明不完整。')
                         item['collection']=('本构建已含公共采集；'+('默认关闭' if not capability['defaultEnabled'] else '默认开启（请核对发行政策）')) if capability['included'] else '本构建声明不含公共采集'
                     h,headsha=header(aep['path'])
+                    release_target=system['target']
+                    hunter_sr=product=='s-hunter-fresh-sr-r1'
+                    if hunter_sr and (p['profile']!=product or p['softwareId']!='neta-s-hunter-fresh-desktop' or
+                            p['enhancementId']!='com.hozonauto.multiwindow.s-shootingbrake.sr' or
+                            p['activationMode']!='vin' or row.get('releaseTarget')!=product):
+                        raise ValueError('猎装SR专版身份或发行目标不一致。')
+                    if 'releaseTarget' in row:
+                        if ((product!='s-hunter-fresh-r1' and not hunter_sr) or row['releaseTarget']!=p['profile'] or
+                            release.get('originalApkSha256')!=system['stockApkSha256'] or
+                            release.get('aep')!=report or release.get('sha256')!=report.get('apkSha256')):
+                            raise ValueError('猎装发行目标或原包、成品摘要不一致。')
+                        release_target=row['releaseTarget']
                     author=hashlib.sha256(base64.b64decode(h['author']['publicKey'],validate=True)).hexdigest()
                     if (h['releaseId']!=row['buildId'] or h['package']!=s['hostPackage'] or
                         h['enhancementId']!=p['enhancementId'] or h['activationMode']!=p['activationMode'] or
@@ -164,13 +199,16 @@ class Catalog:
                         report['releaseId']!=row['buildId'] or report['sha256']!=aep['sha256'] or
                         report['headerSha256']!=headsha or report['authorKeyFingerprint']!=author or
                         report['enhancementId']!=p['enhancementId'] or report['activationMode']!=h['activationMode'] or
-                        release['id']!=row['buildId'] or release['target']!=system['target']):
+                        release['id']!=row['buildId'] or release['target']!=release_target):
                         raise ValueError('制品身份、底包或发行记录不一致。')
                     item.update(available=True,aep=aep['path'],sha256=aep['sha256'],author=author,
                         activationMode=h['activationMode'],package=h['package'],compatibility=h['compatibility'],
                         vehicleStatus=row.get('vehicleStatus') or ('发行记录：已实车测试（范围见记录）' if release.get('vehicleTested') else '发行记录未标全功能实车通过'),
                         signable=(accepted or test_only) and p['stableIdentity'] and h['activationMode']=='vin')
-                    if test_only and item['signable']:
+                    if hunter_sr and not (accepted and row.get('VINIssuanceAdmission') is True):
+                        item.update(signable=False,signingMode='blocked',status='待VIN签发准入，禁止签发',
+                            admissionReason='猎装 SR 专版使用独立增强 ID，当前尚未获 VIN 签发准入。')
+                    elif test_only and item['signable']:
                         item['status']='测试包：可签发测试VIN码；该构建仍未正式验收'
                     elif test_only:
                         item['status']='测试包：该构建仍未正式验收；产品身份或激活方式不满足VIN签发条件'
@@ -259,6 +297,7 @@ def describe(item, catalog, technical=False):
         '所选构建：'+item['buildId'],
         '原应用版本：'+item.get('compatibility',{}).get('stockPackageVersionName','未知'),
         '不同车机系统分别选包；已有授权能否沿用，不代表软件包通用。']
+    if item.get('admissionReason'):lines.insert(1,item['admissionReason'])
     if technical: lines+=['', '—— 技术详情 ——',
         '底包：'+item['baseTarget']['target']+' / SHA '+item['baseTarget']['stockApkSha256'],
         '增强身份：'+item['enhancementId'],

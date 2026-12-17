@@ -5,8 +5,11 @@ from pathlib import Path
 import queue
 import threading
 import tkinter as tk
-from tkinter import ttk, messagebox
-from product_catalog import Catalog, SelectionState, describe
+from tkinter import ttk, messagebox, filedialog
+from product_catalog import Catalog, SelectionState, describe, vehicle_check
+import center_theme as theme
+from center_events import Events
+from settings import alias_required, set_alias_required
 
 
 class ToolWindow:
@@ -18,78 +21,113 @@ class ToolWindow:
         self.authorization_cache=None;self.authorization_vin=''
         self.latest_authorization_file=None
         self.existing_authorization=None
-        window.title('发码中心 · 选包与首次授权')
-        width=min(960,max(600,window.winfo_screenwidth()-80))
-        height=min(820,max(420,window.winfo_screenheight()-100))
+        self.vehicle='';self.tiles={};self.last_vin='';self.resetting=False
+        self.history_dialog=None
+        self.activity=Events();self.operation='';self.request_id=''
+        self.required=tk.BooleanVar(value=alias_required())
+        self.settings_snapshot=self.required.get()
+        theme.install(window)
+        window.title('发码中心   /   哪吒 L · S 猎装')
+        width=min(1000,max(600,window.winfo_screenwidth()-80))
+        height=min(790,max(420,window.winfo_screenheight()-100))
         window.geometry(f'{width}x{height}');window.minsize(580,380)
         # Reserve the action area first. Only the form/content above it scrolls.
-        footer=ttk.Frame(window,padding=(12,6,12,8));footer.pack(side='bottom',fill='x')
-        actions=ttk.Frame(footer);actions.pack(fill='x')
-        self.delivery_button=self.button(actions,'预览已有包',self.preview_delivery)
-        self.open_button=self.button(actions,'打开包所在目录',self.open_delivery)
-        self.auth_button=self.button(actions,'首次授权 / 恢复预览',self.preview_auth)
-        self.confirm_button=self.button(actions,'确认签发 / 复用',self.execute)
+        footer=ttk.Frame(window,padding=(10,4,10,5),style='Bar.TFrame');footer.pack(side='bottom',fill='x')
+        self.summary=tk.StringVar()
+        summary_label=ttk.Label(footer,textvariable=self.summary,style='Bar.TLabel',foreground=theme.CYAN)
+        summary_label.pack(anchor='w',padx=4)
+        actions=ttk.Frame(footer,style='Bar.TFrame');actions.pack(fill='x')
+        self.delivery_button=self.button(actions,'取包预览（不发码）',self.preview_delivery,'Accent.TButton')
+        self.open_button=self.button(actions,'打开软件目录',self.open_delivery)
+        self.auth_button=self.button(actions,'授权预览 / 发码',self.preview_auth,'Accent.TButton')
+        self.confirm_button=self.button(actions,'确认签发',self.execute,'Warm.TButton')
         self.copy_button=self.button(actions,'复制授权结果',self.copy_result)
-        self.open_authorization_button=self.button(actions,'打开授权文件所在目录',self.open_authorization_directory)
-        self.action_buttons=[self.delivery_button,self.open_button,self.auth_button,self.confirm_button,self.copy_button,self.open_authorization_button]
+        self.open_authorization_button=self.button(actions,'打开授权目录',self.open_authorization_directory)
+        self.correct_footer_button=self.button(actions,'清除错发包',lambda:self.open_history('vehicle'),'Warm.TButton')
+        self.clear_footer_button=self.button(actions,'下一辆 · 清空',self.clear_form)
+        self.action_buttons=[self.delivery_button,self.open_button,self.auth_button,self.confirm_button,self.copy_button,
+                             self.open_authorization_button,self.correct_footer_button,self.clear_footer_button]
         self.action_columns=0
         actions.bind('<Configure>',self.layout_actions)
         self.status=tk.StringVar(value='就绪')
-        status_label=ttk.Label(footer,textvariable=self.status,wraplength=800)
+        status_label=ttk.Label(footer,textvariable=self.status,wraplength=800,style='Bar.TLabel')
         status_label.pack(anchor='w',fill='x',pady=(4,0))
-        footer.bind('<Configure>',lambda e:status_label.configure(wraplength=max(180,e.width-24)))
-        self.progress=ttk.Progressbar(footer,mode='indeterminate');self.progress.pack(fill='x',pady=(3,0))
+        footer.bind('<Configure>',lambda event:[label.configure(wraplength=max(180,event.width-44)) for label in (summary_label,status_label)])
+        self.progress=ttk.Progressbar(footer,mode='indeterminate')
         body=ttk.Frame(window);body.pack(fill='both',expand=True)
-        self.page_canvas=tk.Canvas(body,highlightthickness=0,borderwidth=0)
+        self.page_canvas=tk.Canvas(body,highlightthickness=0,borderwidth=0,bg=theme.BASE)
         page_scroll=ttk.Scrollbar(body,orient='vertical',command=self.page_canvas.yview)
         page_scroll.pack(side='right',fill='y');self.page_canvas.pack(side='left',fill='both',expand=True)
         self.page_canvas.configure(yscrollcommand=page_scroll.set)
-        frame=ttk.Frame(self.page_canvas,padding=(12,8))
-        self.page_item=self.page_canvas.create_window((0,0),window=frame,anchor='nw')
-        frame.bind('<Configure>',lambda _:self.page_canvas.configure(scrollregion=self.page_canvas.bbox('all')))
+        page=ttk.Frame(self.page_canvas,style='Page.TFrame')
+        self.page_item=self.page_canvas.create_window((0,0),window=page,anchor='nw')
+        page.bind('<Configure>',lambda _:self.page_canvas.configure(scrollregion=self.page_canvas.bbox('all')))
         self.page_canvas.bind('<Configure>',lambda e:self.page_canvas.itemconfigure(self.page_item,width=e.width))
         window.bind('<MouseWheel>',self.scroll_page,add='+')
-        top=ttk.Frame(frame);top.pack(fill='x')
-        hint=ttk.Label(top,text='日常更新：选对应版本取包。新类型首次需要激活时，再进入授权。',wraplength=720)
-        hint.pack(side='left',fill='x',expand=True)
-        top.bind('<Configure>',lambda e:hint.configure(wraplength=max(180,e.width-130)))
-        self.button(top,'刷新制品',self.refresh).pack(side='right',padx=(8,0))
-        select=ttk.LabelFrame(frame,text='① 软件与车机版本',padding=8);select.pack(fill='x',pady=5)
+        top=theme.banner(page)
+        tools=ttk.Frame(top,style='Bar.TFrame');tools.place(relx=1,x=-16,y=34,anchor='e')
+        self.button(tools,'刷新制品',self.refresh,'Header.TButton').pack(side='left',padx=(0,8))
+        frame=ttk.Frame(page,padding=(12,8,12,4),style='Page.TFrame');frame.pack(fill='x')
+        select,heading=theme.panel(frame,'01','车型与软件')
+        ttk.Label(heading,text='日常取包无需填写 VIN',style='Hint.TLabel').pack(side='right')
+        self.tile_row=ttk.Frame(select);self.tile_row.pack(fill='x',pady=(0,3))
+        self.create_tiles()
         self.software=tk.StringVar();self.version=tk.StringVar();self.product=tk.StringVar();self.build=tk.StringVar()
-        self.software_box=self.combo(select,'软件',self.software,self.select_software)
-        self.version_box=self.combo(select,'车机系统版本',self.version,self.select_version)
-        combos=ttk.LabelFrame(frame,text='② 已有组合与软件包',padding=8);combos.pack(fill='x',pady=5)
-        self.product_box=self.combo(combos,'授权包型',self.product,self.select_product)
-        self.build_box=self.combo(combos,'软件包',self.build,self.select_build)
-        identity=ttk.LabelFrame(frame,text='③ VIN查询 / 首次授权资料（普通取包不用填）',padding=8);identity.pack(fill='x',pady=5)
+        choices=ttk.Frame(select);choices.pack(fill='x')
+        choices.columnconfigure(0,weight=1,uniform='pair');choices.columnconfigure(1,weight=1,uniform='pair')
+        self.software_box=self.combo(choices,'软件',self.software,self.select_software,0)
+        self.version_box=self.combo(choices,'车机版本',self.version,self.select_version,1)
+        self.product_box=self.combo(choices,'授权包型',self.product,self.select_product,2)
+        self.build_box=self.combo(choices,'软件包',self.build,self.select_build,3)
+        self.choice_columns=2
+        choices.bind('<Configure>',self.layout_choices)
+        identity,heading=theme.panel(frame,'02','授权资料',theme.AMBER)
+        required=ttk.Checkbutton(heading,text='首次签发必填使用人',variable=self.required,command=self.toggle_required)
+        required.pack(side='right');self.controls.append(required)
+        fields=ttk.Frame(identity);fields.pack(fill='x')
         self.vin=tk.StringVar();self.alias=tk.StringVar();self.note=tk.StringVar()
-        for column,(label,var) in enumerate((('VIN（首次授权必填）',self.vin),('使用人（可选）',self.alias),('备注（可选）',self.note))):
-            cell=ttk.Frame(identity);cell.grid(row=0,column=column,sticky='ew',padx=3);identity.columnconfigure(column,weight=1)
-            ttk.Label(cell,text=label).pack(anchor='w');entry=ttk.Entry(cell,textvariable=var,width=14);entry.pack(fill='x')
-            self.controls.append(entry);var.trace_add('write',lambda *_:self.invalidate())
-        lookup_row=ttk.Frame(identity);lookup_row.grid(row=1,column=0,columnspan=3,sticky='ew',pady=(6,0))
-        self.vin_lookup_button=self.button(lookup_row,'查询此VIN已有包型',self.lookup_vin)
-        self.vin_lookup_button.pack(side='left')
-        if not service:self.vin_lookup_button.configure(state='disabled')
-        ttk.Label(lookup_row,text='查询所有包型，不发码。',wraplength=300).pack(side='left',padx=8)
+        for column,(label,var) in enumerate((('车架号 VIN',self.vin),('使用人',self.alias),('备注（可选）',self.note))):
+            cell=ttk.Frame(fields);cell.grid(row=0,column=column,sticky='ew',padx=(0,8 if column<2 else 0))
+            fields.columnconfigure(column,weight=(5,3,4)[column],uniform='fields')
+            ttk.Label(cell,text=label,style='Hint.TLabel').pack(anchor='w',pady=(0,3))
+            entry=ttk.Entry(cell,textvariable=var,width=10,font=(theme.FONT,10));entry.pack(fill='x')
+            if var is self.alias:self.alias_entry=entry
+            self.controls.append(entry);var.trace_add('write',self.input_changed)
+        lookup_row=ttk.Frame(identity);lookup_row.pack(fill='x',pady=(5,0))
+        self.vin_lookup_button=self.button(lookup_row,'查询 VIN / 核验车型',self.lookup_vin,'Accent.TButton')
+        self.correct_button=self.button(lookup_row,'清除错发包',lambda:self.open_history('vehicle'),'Warm.TButton')
+        self.history_button=self.button(lookup_row,'补填 / 修改使用人',self.manage_alias)
+        self.read_only_button=self.button(lookup_row,'只读查看旧码',self.read_existing)
+        self.again_button=self.button(lookup_row,'同车另选包型',self.same_vehicle)
+        self.lookup_actions=[self.vin_lookup_button,self.correct_button,self.history_button,self.again_button]
+        self.lookup_row=lookup_row;self.lookup_layout=None
+        lookup_row.bind('<Configure>',lambda event:self.layout_lookup())
         self.authorization_hint=tk.StringVar()
-        authorization_label=ttk.Label(identity,textvariable=self.authorization_hint,wraplength=800)
-        authorization_label.grid(row=2,column=0,columnspan=3,sticky='ew',pady=(4,0))
+        authorization_label=ttk.Label(identity,textvariable=self.authorization_hint,wraplength=800,foreground=theme.AMBER)
+        authorization_label.pack(anchor='w',pady=(4,0))
         identity.bind('<Configure>',lambda e:authorization_label.configure(wraplength=max(180,e.width-24)))
-        detail_title=ttk.Frame(frame);detail_title.pack(fill='x',pady=(8,3))
-        ttk.Label(detail_title,text='④ 选择结果与操作说明').pack(side='left')
+        detail_panel,detail_title=theme.panel(frame,'03','核对与结果')
         self.technical=tk.BooleanVar(value=False)
         ttk.Checkbutton(detail_title,text='显示技术详情',variable=self.technical,command=self.render).pack(side='right')
-        detail=ttk.Frame(frame);detail.pack(fill='x')
-        self.output=tk.Text(detail,wrap='word',height=12,font='TkDefaultFont',padx=10,pady=8,spacing1=2,spacing3=3)
+        self.expand_button=self.button(detail_title,'查看全文',self.full_result)
+        self.expand_button.pack(side='right',padx=12)
+        detail=ttk.Frame(detail_panel);detail.pack(fill='x')
+        self.output=tk.Text(detail,wrap='char',height=7,width=1,font=(theme.FONT,10),padx=10,pady=6,spacing3=2,
+                            bg=theme.FIELD,fg='#c7dbea',relief='flat',highlightthickness=0,selectbackground=theme.ACTIVE)
+        self.output.tag_configure('title',foreground=theme.CYAN,font=(theme.FONT,10,'bold'))
         self.output.pack(side='left',fill='both',expand=True)
-        scroll=ttk.Scrollbar(detail,command=self.output.yview);scroll.pack(side='right',fill='y');self.output.configure(yscrollcommand=scroll.set)
+        self.result_scroll=ttk.Scrollbar(detail,command=self.output.yview);self.result_scroll.pack(side='right',fill='y')
+        self.output.configure(yscrollcommand=self.result_position)
         # Text consumes its own wheel; other page controls scroll the whole form.
         self.output.bind('<MouseWheel>',self.scroll_output)
-        self.auxiliary=ttk.LabelFrame(frame,text='辅助查询（可选，与首次授权分开）',padding=8)
-        self.auxiliary.pack(fill='x',pady=(12,5))
+        self.auxiliary=ttk.Frame(frame,padding=(10,5))
+        self.auxiliary.pack(fill='x',pady=(0,5))
+        utilities=ttk.Frame(self.auxiliary);utilities.pack(fill='x')
+        self.button(utilities,'导出诊断',self.export_events).pack(side='right')
+        self.links_button=self.button(utilities,'历史码关联',lambda:self.open_history('links'))
+        self.links_button.pack(side='right',padx=7)
         self.show_auxiliary=tk.BooleanVar(value=False)
-        self.controls.append(ttk.Checkbutton(self.auxiliary,text='展开历史软件包 / 组合查找',variable=self.show_auxiliary,command=self.toggle_auxiliary))
+        self.controls.append(ttk.Checkbutton(utilities,text='展开历史软件包 / 组合查找',variable=self.show_auxiliary,command=self.toggle_auxiliary))
         self.controls[-1].pack(anchor='w')
         self.auxiliary_body=ttk.Frame(self.auxiliary)
         pending=ttk.Frame(self.auxiliary_body);pending.pack(fill='x',pady=(6,0))
@@ -97,8 +135,6 @@ class ToolWindow:
         self.pending_label=tk.StringVar(value=text)
         ttk.Label(pending,textvariable=self.pending_label,wraplength=760).pack(anchor='w')
         self.pending_frame=pending
-        if service: self.button(pending,'打开待关联清单',lambda:os.startfile(str(service.store.records/'待关联.json'))).pack(anchor='w',pady=3)
-        if service:self.button(pending,'同步已有台账关联（不补账、不发码）',self.sync_pending).pack(anchor='w',pady=3)
         self.other=tk.BooleanVar(value=False)
         more=ttk.Checkbutton(self.auxiliary_body,text='查看历史、实验和有限接受包（状态各自保留）',variable=self.other,command=self.select_product)
         more.pack(anchor='w');self.controls.append(more);self.history_toggle=more
@@ -110,8 +146,7 @@ class ToolWindow:
         self.feature_note=tk.StringVar(value='功能勾选用于查找，不会给现成软件包增删功能。公共采集尚未实现，后续新包才能加入。')
         note_label=ttk.Label(self.auxiliary_body,textvariable=self.feature_note,wraplength=800);note_label.pack(anchor='w',fill='x')
         self.auxiliary_body.bind('<Configure>',lambda e:note_label.configure(wraplength=max(180,e.width-24)))
-        self.options(self.software_box,self.software,{k:s['label'] for k,s in self.catalog.selectable_software.items()})
-        self.select_software()
+        self.choose_vehicle('')
         window.protocol('WM_DELETE_WINDOW',self.close)
         window.bind('<Destroy>',self.on_destroy,add='+')
         self.after_id=window.after(40,self.poll)
@@ -120,13 +155,130 @@ class ToolWindow:
         if self.show_auxiliary.get():self.auxiliary_body.pack(fill='x',pady=(8,0))
         else:self.auxiliary_body.pack_forget()
 
+    def create_tiles(self):
+        for tile in self.tiles.values():tile.destroy()
+        self.tiles={}
+        for key,vehicle in self.catalog.data.get('vehicles',{}).items():
+            versions=list(dict.fromkeys(system['version'] for software in self.catalog.selectable_software.values()
+                if software.get('vehicle')==key for system in software['systems'] if system.get('target')))
+            if not versions:continue
+            tile=theme.VehicleTile(self.tile_row,vehicle,versions,lambda key=key:self.choose_vehicle(key))
+            tile.pack(side='left',expand=True,fill='x',padx=3)
+            self.tiles[key]=tile
+
+    def choose_vehicle(self,key):
+        if self.busy:return
+        self.vehicle=key
+        for name,tile in self.tiles.items():
+            tile.selected=key==name;tile.paint()
+        self.software.set('')
+        options={name:software['label'] for name,software in self.catalog.selectable_software.items()
+                 if software.get('vehicle','')==key}
+        self.options(self.software_box,self.software,options,first=True)
+        self.select_software()
+        if not key and self.tiles:self.status.set('请选择本次办理的车型。')
+        if key:self.activity.record('vehicle_check','selected')
+
+    def clear_form(self,keep_vin=False):
+        if self.busy:return
+        self.resetting=True
+        try:
+            if not keep_vin:self.vin.set('')
+            self.alias.set('');self.note.set('');self.other.set(False)
+            self.last_vin=self.vin.get().strip().upper()
+            self.authorization_vin='';self.authorization_cache=None;self.latest_authorization_file=None
+            self.show_auxiliary.set(False);self.toggle_auxiliary()
+            self.choose_vehicle('');self.page_canvas.yview_moveto(0)
+            self.activity.record('form_reset','vin_changed' if keep_vin else 'cleared')
+        finally:self.resetting=False
+
+    def input_changed(self,*args):
+        if self.resetting:return
+        vin=self.vin.get().strip().upper()
+        if self.last_vin and self.last_vin!=vin and (not vin or len(vin)>=17):
+            self.clear_form(keep_vin=True);return
+        if len(vin)==17:self.last_vin=vin
+        self.invalidate();self.render()
+
+    def same_vehicle(self):
+        if self.busy:return
+        self.note.set('');self.product.set('');self.product_box.set('请选择包型')
+        self.select_product();self.page_canvas.yview_moveto(0);self.product_box.focus_set()
+
+    def toggle_required(self):
+        try:
+            set_alias_required(self.required.get())
+            self.settings_snapshot=self.required.get()
+            self.invalidate();self.render()
+            self.status.set('已保存使用人必填设置，请重新预览。')
+            self.activity.record('alias_required','enabled' if self.required.get() else 'disabled')
+        except Exception as error:
+            self.required.set(self.settings_snapshot);self.fail(error)
+            self.activity.record('alias_required','failed',error=error)
+
+    def export_events(self):
+        destination=filedialog.asksaveasfilename(parent=self.window,title='导出脱敏诊断',defaultextension='.log',
+            filetypes=[('诊断日志','*.log')],initialfile='发码中心-操作诊断.log')
+        if not destination:return
+        try:
+            self.activity.export(Path(destination));self.status.set('已导出脱敏操作诊断。')
+        except FileExistsError:self.status.set('请使用新的文件名，以免覆盖已有文件。')
+        except OSError as error:self.fail(error)
+
+    def manage_alias(self):
+        from alias_editor import AliasEditor
+        if not self.busy and self.service:AliasEditor(self)
+
+    def open_history(self,mode):
+        from history_dialog import HistoryDialog
+        if self.busy or self.history_dialog or not self.service:return
+        if mode=='vehicle' and (not self.vehicle or not self.vin.get().strip()):
+            self.status.set('请先选择实际车型并填写 VIN。');return
+        self.invalidate();self.authorization_cache=None;self.authorization_vin=''
+        self.history_dialog=HistoryDialog(self,mode)
+        self.history_dialog.load()
+
+    def result_position(self,first,last):
+        self.result_scroll.set(first,last)
+        text='下方还有内容 · 查看全文' if float(last)<.999 else '查看全文'
+        if self.expand_button.cget('text')!=text:self.expand_button.configure(text=text)
+
+    def full_result(self):
+        dialog=tk.Toplevel(self.window,bg=theme.BASE);dialog.title('核对与结果 · 全文')
+        dialog.transient(self.window);dialog.grab_set();dialog.bind('<Escape>',lambda event:dialog.destroy())
+        dialog.geometry(f'{min(880,dialog.winfo_screenwidth()-70)}x{min(570,dialog.winfo_screenheight()-100)}')
+        ttk.Button(dialog,text='返回',command=dialog.destroy).pack(side='bottom',pady=10)
+        text=tk.Text(dialog,wrap='char',font=(theme.FONT,11),padx=16,pady=14,spacing3=5,relief='flat',
+                     background=theme.FIELD,foreground=theme.TEXT,selectbackground=theme.ACTIVE)
+        scroll=ttk.Scrollbar(dialog,command=text.yview);scroll.pack(side='right',fill='y')
+        text.pack(fill='both',expand=True);text.configure(yscrollcommand=scroll.set)
+        text.insert('1.0',self.output.get('1.0','end-1c'));text.configure(state='disabled')
+
+    def layout_lookup(self):
+        width=self.lookup_row.winfo_width()
+        sizes=[button.winfo_reqwidth()+10 for button in self.lookup_actions]
+        layout=(width,tuple(sizes))
+        if self.lookup_layout==layout:return
+        self.lookup_layout=layout
+        columns=len(sizes) if sum(sizes)<=width else max(1,min(3,width//max(sizes)))
+        for index,button in enumerate(self.lookup_actions):
+            button.grid(row=index//columns,column=index%columns,sticky='ew',padx=(0,7),pady=2)
+
     def layout_actions(self,event):
-        columns=max(1,min(3,event.width//220))
+        minimum=max(button.winfo_reqwidth() for button in self.action_buttons)+8
+        columns=8 if event.width>=minimum*8 else 4 if event.width>=minimum*4 else 2
         if columns==self.action_columns:return
         self.action_columns=columns
-        for c in range(3):event.widget.columnconfigure(c,weight=1 if c<columns else 0)
+        for column in range(8):event.widget.columnconfigure(column,weight=1 if column<columns else 0,uniform='buttons' if column<columns else '')
         for i,button in enumerate(self.action_buttons):
             button.grid(row=i//columns,column=i%columns,sticky='ew',padx=3,pady=3)
+
+    def layout_choices(self,event):
+        columns=2 if event.width>=740 else 1
+        if self.choice_columns==columns:return
+        self.choice_columns=columns
+        for index,box in enumerate(self.boxes):
+            box.master.grid_configure(row=index//columns,column=index%columns,columnspan=2 if columns==1 else 1)
 
     def scroll_page(self,event):
         self.page_canvas.yview_scroll(-int(event.delta/120),'units');return 'break'
@@ -162,7 +314,7 @@ class ToolWindow:
             from authorization_lookup import query_text
             software=self.catalog.software.get(self.software.get(),{}).get('label','')
             product=self.catalog.products.get(self.product.get(),{}).get('label','')
-            selection=' / '.join(s for s in (software,'车机系统 '+self.version.get(),product) if s)
+            selection=' / '.join(s for s in (software,'车机系统 '+self.version.get() if self.version.get() else '',product) if s)
             self.show(query_text(self.lookup_result,technical=self.technical.get(),selection=selection))
         elif self.request_view:
             self.show(self.request_view+(('\n\n—— 技术详情 ——\n'+json.dumps(self.request_data,ensure_ascii=False,indent=2)) if self.technical.get() else ''))
@@ -177,31 +329,54 @@ class ToolWindow:
             return
         else:
             item=self.state.preview or self.builds.get(self.build.get())
-            if item:self.show(describe(item,self.catalog,technical=self.technical.get()))
+            if item:
+                text=describe(item,self.catalog,technical=self.technical.get())
+                if self.state.preview:
+                    text='取包预览已通过 · 仅核对软件包\n'+self.delivery_guidance(item)+'\n\n'+text
+                self.show(text)
+            else:self.show_selection_hint()
 
-    def button(self, parent, label, command):
-        b=ttk.Button(parent,text=label,command=command);self.controls.append(b);return b
+    def show_selection_hint(self):
+        software=self.catalog.software.get(self.software.get(),{})
+        system=next((choice for choice in software.get('systems',[]) if choice['version']==self.version.get()),{})
+        if not self.software.get():text='请选择车型\n选择后只显示对应的软件和车机版本。'
+        elif not self.version.get():text='请选择车机版本\n请按车辆实际版本取包，不同版本的软件包不可混用。'
+        elif not self.product.get():text='请选择授权包型\n取包无需填写 VIN。查询已有授权可直接输入 VIN。'
+        elif self.builds:text='请选择软件包\n请先核对所选构建的接收状态。'
+        else:text=system.get('reason','没有匹配的已接收软件包。可查找组合或复制构建需求。')
+        self.show(text);self.status.set(text.splitlines()[0])
 
-    def combo(self,parent,label,var,callback):
-        row=ttk.Frame(parent);row.pack(fill='x',pady=2)
-        ttk.Label(row,text=label,width=15).pack(side='left')
-        box=ttk.Combobox(row,state='readonly');box.pack(side='left',fill='x',expand=True)
+    def button(self, parent, label, command, style='TButton'):
+        button=ttk.Button(parent,text=label,command=command,style=style,width=0)
+        self.controls.append(button);return button
+
+    def combo(self,parent,label,var,callback,index):
+        row=ttk.Frame(parent);row.grid(row=index//2,column=index%2,sticky='ew',padx=(3,8),pady=3)
+        ttk.Label(row,text=label,width=8,style='Hint.TLabel').pack(side='left')
+        box=ttk.Combobox(row,state='readonly',width=1,font=(theme.FONT,10));box.pack(side='left',fill='x',expand=True)
+        box.prompt='请选择'+label
         def selected(_):
-            var.set(box.keys[box.current()]);callback()
+            if box.current()>=0:var.set(box.keys[box.current()]);callback()
         box.bind('<<ComboboxSelected>>',selected)
         box.bind('<MouseWheel>',self.scroll_page)
         self.controls.append(box);self.boxes.append(box);return box
 
-    def options(self,box,var,options):
+    def options(self,box,var,options,first=False):
         box.keys=list(options);box.configure(values=list(options.values()))
-        if var.get() not in options: var.set(next(iter(options),''))
-        box.set(options.get(var.get(),''))
+        if var.get() not in options:
+            unique=len(options)==1 and box is not self.build_box
+            var.set(next(iter(options),'') if first or unique or not self.tiles else '')
+        box.configure(state='readonly' if options else 'disabled')
+        box.set(options.get(var.get(),box.prompt if options else '—'))
 
     def invalidate(self):
         self.state.invalidate();self.auth=None;self.results=[];self.request_view=None;self.lookup_result=None
-        self.existing_authorization=None;self.latest_authorization_file=None
+        if self.existing_authorization:self.latest_authorization_file=None
+        self.existing_authorization=None
         if self.vin.get().strip().upper()!=self.authorization_vin:
             self.authorization_cache=None;self.authorization_vin=''
+            self.latest_authorization_file=None
+        self.show('')
         self.status.set('选择或输入已变化；旧预览失效，请重新预览。')
         self.sync_buttons()
 
@@ -214,7 +389,7 @@ class ToolWindow:
 
     def select_version(self):
         self.state.choose('version',self.version.get());self.product.set('');self.build.set('')
-        products={k:p['label'] for k,p in self.catalog.products.items() if p['softwareId']==self.software.get()}
+        products={k:p['label'] for k,p in self.catalog.products.items() if p['softwareId']==self.software.get() and self.version.get()}
         self.options(self.product_box,self.product,products);self.select_product()
 
     def select_product(self):
@@ -225,6 +400,8 @@ class ToolWindow:
                 rows=self.catalog.records(self.product.get(),self.version.get(),True)
                 self.builds={r['buildId']:r for r in rows if self.other.get() or r['window']=='当前' or r['kind']=='experimental'}
             labels={k:(r['window']+' '+r['status']+' / '+k) for k,r in self.builds.items()}
+            current=next((key for key,row in self.builds.items() if row['window']=='当前'),'')
+            self.build.set(current)
             self.options(self.build_box,self.build,labels)
             self.select_build()
         except Exception as error: self.fail(error)
@@ -236,10 +413,7 @@ class ToolWindow:
             for key,var in self.features.items():var.set(key in item['features'])
             self.render()
             self.status.set('已选择软件包')
-        else:
-            s=self.catalog.software.get(self.software.get(),{})
-            system=next((v for v in s.get('systems',[]) if v['version']==self.version.get()),{})
-            self.show(system.get('reason','没有匹配的已接收软件包。可查找组合或复制构建需求，不会自动构建。'))
+        else:self.show_selection_hint()
         self.sync_buttons()
 
     def selected_authorization(self):
@@ -248,34 +422,82 @@ class ToolWindow:
             return None
         from authorization_lookup import decision
         plan=decision(self.authorization_cache,item)
+        if self.authorization_cache.get('recovering')==item.get('profile') and item.get('profile'):
+            return dict(action='recover',reason='按原预览继续未完成事务。')
         matches=[r for r in self.authorization_cache['records'] if r['enhancementId']==item['enhancementId'] and r['author']==item.get('author')]
-        plan['canRetrieve']=bool(len(matches)==1 and matches[0]['state']!='conflict' and matches[0]['fileCount'] and item.get('activationMode')=='vin')
+        check,reason=vehicle_check(self.catalog.data,self.vehicle,self.authorization_cache)
+        if check=='blocked':return dict(action='blocked',reason=reason,vehicleConflict=True)
+        plan['canRetrieve']=bool(len(matches)==1 and not matches[0].get('corrected') and matches[0]['state']!='conflict'
+                                 and matches[0]['fileCount'] and item.get('activationMode')=='vin'
+                                 and (plan['action']=='reuse' or matches[0]['state']=='directory-only'))
         if len(matches)==1 and not matches[0]['fileCount']:
             plan['retrievalReason']='已有授权登记，但本机缺少原码文件；请恢复原文件，不会补发。'
         return plan
 
+    def vehicle_status(self):
+        if not self.vehicle or not self.authorization_cache or self.authorization_vin!=self.vin.get().strip().upper():return '',''
+        return vehicle_check(self.catalog.data,self.vehicle,self.authorization_cache)
+
+    def delivery_guidance(self,item):
+        if item.get('activationMode')=='none':return '当前软件包免激活。'
+        conflict=self.vehicle_status()[0]=='blocked'
+        if not item.get('signable'):
+            reason=item.get('admissionReason','当前包尚未获得 VIN 签发准入，不能首次发码。')
+            return ('车型冲突，请核对「清除错发包」。' if conflict else '')+reason
+        if conflict:return '车型冲突。请核对车辆后，到「清除错发包」逐笔标记误选。'
+        if not self.vin.get().strip():return '如需发码，请填写 VIN，再点「授权预览」。'
+        plan=self.selected_authorization()
+        if plan and plan['action']=='blocked':return plan['reason']
+        if plan and plan.get('canRetrieve'):return '已有授权，请点「原授权 · 只读预览」。'
+        if plan and plan['action']=='reuse':return plan.get('retrievalReason','同一 VIN 和增强 ID 已有授权，沿用原码。')
+        if plan and plan['action']=='new' and self.vehicle_status()[0]=='matched':return '车型一致，此增强 ID 尚未发码。请点「首次授权预览」。'
+        return '如需发码，请点「授权预览」，核对后确认签发。'
+
     def sync_buttons(self):
         if not hasattr(self,'confirm_button'): return
         item=self.builds.get(self.build.get(),{})
+        model=self.catalog.data.get('vehicles',{}).get(self.vehicle,{})
+        summary=[model.get('label','尚未选择车型'),self.version.get(),self.catalog.products.get(self.product.get(),{}).get('label','')]
+        if self.vin.get().strip():summary.extend(['VIN 尾号 '+self.vin.get().strip()[-6:],self.alias.get().strip()[:14] or '未填使用人'])
+        self.summary.set('    /    '.join(part for part in summary if part))
+        self.history_button.configure(state='normal' if self.service and not self.busy else 'disabled')
+        self.links_button.configure(state='normal' if self.service and not self.busy else 'disabled')
+        self.correct_button.configure(state='normal' if self.service and self.vehicle and self.vin.get().strip() and not self.busy else 'disabled')
+        self.correct_footer_button.configure(state='normal' if self.service and self.vehicle and self.vin.get().strip() and not self.busy else 'disabled')
+        self.again_button.configure(state='normal' if self.product.get() and self.vin.get().strip() and not self.busy else 'disabled')
         self.delivery_button.configure(state='normal' if not self.busy and item.get('available') else 'disabled')
         self.open_button.configure(state='normal' if not self.busy and self.state.preview and not self.auth else 'disabled')
         plan=self.selected_authorization()
         action=plan['action'] if plan else None
-        retrieve=bool(plan and plan.get('canRetrieve'))
+        retrieve=bool(plan and plan.get('canRetrieve') and action!='blocked')
+        if action=='blocked' and plan.get('canRetrieve'):
+            if self.read_only_button not in self.lookup_actions:self.lookup_actions.append(self.read_only_button)
+        elif self.read_only_button in self.lookup_actions:
+            self.lookup_actions.remove(self.read_only_button);self.read_only_button.grid_forget()
+        self.layout_lookup()
         vin=bool(self.vin.get().strip())
-        auth_text='预览已有原码（只读）' if retrieve else (
+        auth_text='原授权 · 只读预览' if retrieve else (
             '测试签发预览' if action=='new' and item.get('testOnly') else
-            {'reuse':'原码文件缺失','new':'首次授权预览','blocked':'先处理授权关联'}.get(action,
-                '查询并预览授权' if vin else '先填写VIN'))
+            {'reuse':'原码文件缺失','new':'首次授权预览','blocked':'先处理授权关联','recover':'恢复原事务'}.get(action,
+                '授权预览' if vin else '先填写VIN'))
         self.auth_button.configure(text=auth_text,state='normal' if not self.busy and self.service and vin and (retrieve or (item.get('signable') and action not in ('blocked','reuse'))) else 'disabled')
-        hint={'reuse':'已授权，沿用原码','new':'未登记，需首次授权','blocked':'授权资料需核对，禁止签发'}.get(action,'')
-        if retrieve:hint='已有原码可只读取回；不新签、不改台账'
+        hint={'reuse':'已授权，沿用原码','new':'此增强 ID 未登记，需首次授权','blocked':plan.get('reason','') if plan else ''}.get(action,'')
+        if retrieve:hint='已授权，可只读取回原码，不新签、不改台账'
         elif plan and plan.get('retrievalReason'):hint=plan['retrievalReason']
+        check,reason=self.vehicle_status()
+        if check=='matched' and action=='new':hint='同车型的其他包可保留。此增强 ID 未登记，可单独签发。'
         if item.get('testOnly') and item.get('signable'):
             hint='测试包允许签发VIN激活码，但该构建仍未正式验收'+(('；'+hint) if hint else '')
-        if vin and item and not item.get('signable'):hint+=('；' if hint else '')+'当前软件包禁止首次签发；已有原码可独立查询取回'
-        if item.get('activationMode')=='none':hint='所选包免激活（none），无需VIN授权；不提供授权码取回或签发。'
-        self.authorization_hint.set(('当前车机系统 '+self.version.get()+' / '+item['label']+'：'+hint) if hint else '')
+        if check=='blocked':
+            hint=reason;self.auth_button.configure(text='处理车型冲突',state='disabled' if self.busy else 'normal')
+        else:
+            if check and not hint:hint=reason
+        if item.get('activationMode')=='none':hint='当前包免激活，无需发码。'
+        elif item and not item.get('signable'):
+            hint=(reason+'\n' if check=='blocked' else '')+item.get('admissionReason','此包未获 VIN 签发准入，不能首次发码。')+(' 可只读取回已有原码。' if retrieve else '')
+            if not retrieve and check!='blocked':self.auth_button.configure(text='未获签发准入')
+        prefix=('车机 '+self.version.get()+' / '+item['label']+'  ·  ') if item else ''
+        self.authorization_hint.set(prefix+hint if hint else '')
         plans=self.auth.get('authorization',{}) if self.auth else {}
         blocked=any(p['action']=='blocked' for p in plans.values())
         reuse=bool(plans) and all(p['action']=='reuse' for p in plans.values())
@@ -283,29 +505,41 @@ class ToolWindow:
             'reuse':'等待原授权预览','new':'等待首次授权预览','blocked':'先处理授权关联'}.get(action,'请先查询并预览授权')
         if self.auth and not reuse and any(i.get('testOnly') for i in self.auth.get('items',[])):
             confirm_text='确认测试签发'
-        if self.existing_authorization:confirm_text='只读查看原码，无需签发'
+        if self.existing_authorization:confirm_text='原码已取回'
+        missing=bool(self.auth and self.auth.get('needsAlias') and not self.alias.get().strip())
+        if missing:confirm_text='请补填使用人'
+        if not self.auth and not self.existing_authorization:confirm_text='等待预览'
+        readonly=reuse and not self.auth.get('recovering')
+        if readonly:confirm_text='请只读取回'
+        if self.auth and self.auth.get('recovering'):confirm_text='恢复原事务'
         self.confirm_button.configure(text=confirm_text,
-            state='normal' if not self.busy and self.auth and self.state.preview and not blocked else 'disabled')
+            state='normal' if not self.busy and self.auth and self.state.preview and not blocked and not missing and not readonly else 'disabled')
         if not self.service:self.vin_lookup_button.configure(state='disabled')
         self.copy_button.configure(state='normal' if not self.busy and self.results else 'disabled')
         self.open_authorization_button.configure(state='normal' if not self.busy and self.latest_authorization_file else 'disabled')
+        self.clear_footer_button.configure(state='disabled' if self.busy else 'normal')
 
     def set_busy(self,busy):
         self.busy=busy
-        for c in self.controls: c.configure(state='disabled' if busy else ('readonly' if c in self.boxes else 'normal'))
-        if busy: self.progress.start(12)
-        else: self.progress.stop()
+        for control in self.controls:
+            box=control in self.boxes
+            control.configure(state='disabled' if busy or (box and not control.keys) else ('readonly' if box else 'normal'))
+        if busy:self.progress.pack(fill='x',pady=(3,0));self.progress.start(12)
+        else:self.progress.stop();self.progress.pack_forget()
         self.sync_buttons()
 
     def show(self,text):
-        self.output.configure(state='normal');self.output.delete('1.0','end');self.output.insert('1.0',text);self.output.configure(state='disabled')
+        self.output.configure(state='normal');self.output.delete('1.0','end');self.output.insert('1.0',text)
+        self.output.yview_moveto(0)
+        self.output.tag_add('title','1.0','1.end');self.output.configure(state='disabled')
 
     def start(self,kind,work):
         if self.busy: return
         generation=self.state.generation
+        self.operation=kind;self.request_id=self.activity.record(kind,'started',package=self.builds.get(self.build.get()))
         self.state.preview=None;self.results=[];self.lookup_result=None;self.request_view=None;self.set_busy(True)
         self.existing_authorization=None;self.latest_authorization_file=None
-        self.status.set({'execute':'正在处理原授权事务…','lookup':'正在按VIN查询已有包型…','pending':'正在核对历史资料与台账的对应关系…'}.get(kind,'正在核对制品…'))
+        self.status.set({'execute':'正在处理原授权事务…','lookup':'正在按完整 17 位 VIN 查询授权记录…','pending':'正在核对历史资料与台账的对应关系…'}.get(kind,'正在核对制品…'))
         def worker():
             if self.service: self.service.progress=lambda message:self.events.put((generation,'phase',message))
             try: self.events.put((generation,kind,work()))
@@ -326,19 +560,20 @@ class ToolWindow:
         self.invalidate();vin=self.vin.get()
         self.start('lookup',lambda:self.service.lookup_vin(vin))
 
-    def sync_pending(self):
-        if not self.service:return
-        self.authorization_cache=None;self.authorization_vin=''
-        self.invalidate()
-        self.start('pending',self.service.sync_pending)
+    def read_existing(self):
+        plan=self.selected_authorization()
+        if not plan or not plan.get('canRetrieve'):return
+        vin,product,version=self.vin.get(),self.product.get(),self.version.get()
+        self.auth=None
+        self.start('existing',lambda:self.service.existing_authorization(vin,product,version))
 
     def preview_auth(self):
         if not self.service: return
+        if self.vehicle_status()[0]=='blocked':
+            self.open_history('vehicle');return
         plan=self.selected_authorization()
         if plan and plan.get('canRetrieve'):
-            vin,product,version=self.vin.get(),self.product.get(),self.version.get()
-            self.auth=None
-            self.start('existing',lambda:self.service.existing_authorization(vin,product,version))
+            self.read_existing()
             return
         if plan and plan['action']=='reuse':
             self.status.set(plan.get('retrievalReason','请先恢复并核对原授权文件；本操作不会补发。'));return
@@ -347,18 +582,22 @@ class ToolWindow:
         product,version,build=self.product.get(),self.version.get(),self.build.get()
         vin,alias,note=self.vin.get(),self.alias.get(),self.note.get()
         self.auth=None
-        self.start('auth',lambda:self.service.preview(vin,[product],alias,note,version,{product:build}))
+        vehicle=self.vehicle
+        self.start('auth',lambda:self.service.preview(vin,[product],alias,note,version,{product:build},vehicle=vehicle))
 
     def execute(self):
         if self.busy or not self.auth or not self.state.preview: return
         if any(p['action']=='blocked' for p in self.auth.get('authorization',{}).values()):return
+        if not self.auth.get('recovering') and any(plan['action']=='reuse' for plan in self.auth['authorization'].values()):return
         from app import preview_text
         test_only=any(i.get('testOnly') for i in self.auth.get('items',[])) and not all(
             p.get('action')=='reuse' for p in self.auth.get('authorization',{}).values())
         title='确认测试签发' if test_only else '确认首次授权 / 明确恢复'
-        if not messagebox.askyesno(title,preview_text(self.auth)+'\n\n将按原增强包身份处理并登记唯一台账，是否继续？',parent=self.window): return
+        if self.auth.get('needsAlias') and not self.alias.get().strip():return
+        if not messagebox.askyesno(title,preview_text(self.auth)+'\n\n已对照车辆资料核对车型和车机版本，确认继续？',default='no',parent=self.window):
+            self.activity.record('execute','cancelled',self.request_id);return
         snapshot=self.auth
-        self.start('execute',lambda:self.service.execute(snapshot))
+        self.start('execute',lambda:self.service.execute(snapshot,vehicle_confirmed=True))
 
     def open_delivery(self):
         if self.busy or not self.state.preview or self.auth: return
@@ -416,8 +655,7 @@ class ToolWindow:
         try:
             self.catalog=Catalog(self.catalog.config,self.catalog.root)
             self.authorization_cache=None;self.authorization_vin=''
-            self.invalidate();self.options(self.software_box,self.software,{k:s['label'] for k,s in self.catalog.selectable_software.items()})
-            self.select_software()
+            self.create_tiles();self.choose_vehicle(self.vehicle if self.vehicle in self.tiles else '')
         except Exception as error: self.fail(error)
 
     def fail(self,error):
@@ -437,21 +675,34 @@ class ToolWindow:
                     if generation==self.state.generation: self.status.set(value)
                     continue
                 if generation!=self.state.generation:
+                    self.activity.record(self.operation,'expired',self.request_id)
                     self.set_busy(False);continue
-                if kind=='error': self.fail(value)
-                elif kind=='lookup':
+                if self.history_dialog:self.history_dialog.finish(kind,value)
+                if kind=='error':
+                    self.fail(value);self.activity.record(self.operation,'failed',self.request_id,error=value)
+                elif kind in ('lookup','vehicle_history','exclude','restore','vehicle_resume'):
+                    from authorization_lookup import query_summary
                     self.lookup_result=value;self.auth=None;self.state.preview=None
                     self.authorization_cache=value;self.authorization_vin=self.vin.get().strip().upper()
                     self.render();self.update_pending(value['pending'])
-                    self.status.set('查询完成')
-                elif kind=='pending':
-                    self.update_pending(value)
-                    self.show('历史资料关联核对完成。\n\n'+str(value['matched'])+'项已唯一对应原台账，'+str(value['unresolved'])+'项仍待关联。\n只更新原待关联清单的对应关系；原文件、激活码和正式台账均保持。')
-                    self.status.set('关联状态已同步到原清单；没有补账或发码。')
+                    check,reason=self.vehicle_status()
+                    outcome,summary=query_summary(value)
+                    self.status.set(summary+'。'+(reason or '请选择实际车型。'))
+                    self.activity.record('vin_lookup',outcome,self.request_id)
+                    self.activity.record('vehicle_check',check or 'no_selection',self.request_id)
+                elif kind in ('links','link'):
+                    self.update_pending(value['summary'])
+                    self.render()
+                    self.status.set('已核对历史码关联。原台账和码文件保持不变。')
                 elif kind=='auth':
                     from app import preview_text
                     self.authorization_cache=value['vinLookup'];self.authorization_vin=self.vin.get().strip().upper()
+                    if value.get('recovering'):self.authorization_cache['recovering']=self.product.get()
                     self.auth=value;self.state.accept(generation,value);self.render();self.update_pending(value['vinLookup']['pending']);self.status.set('预览完成，请核对授权处理方式。')
+                    self.activity.record('vehicle_check',value.get('vehicleStatus','unknown'),self.request_id)
+                    if value.get('needsAlias') and not value['alias']:
+                        self.alias_entry.focus_set();self.status.set('首次签发请填写使用人，再重新预览。')
+                        self.activity.record('alias_required','missing',self.request_id)
                 elif kind in ('existing','copy-existing','open-existing'):
                     self.auth=None;self.state.preview=None;self.existing_authorization=value
                     self.results=[value];self.latest_authorization_file=value['file'];self.render()
@@ -470,11 +721,18 @@ class ToolWindow:
                     self.status.set('原授权事务完成；车端激活状态仍待确认。')
                 else:
                     self.auth=None;self.request_view=None;self.state.accept(generation,value);self.render()
-                    self.status.set('软件包核对完成，可打开目录。')
+                    self.status.set(self.delivery_guidance(value))
                     if kind=='open':
                         try: os.startfile(str(Path(value['aep']).parent))
                         except OSError as error: self.fail(error)
                 self.set_busy(False)
+                if kind in ('lookup','vehicle_history','exclude','restore','vehicle_resume','auth','delivery','existing'):
+                    item=self.builds.get(self.build.get())
+                    if item:
+                        plan=self.selected_authorization()
+                        self.activity.record('vin_admission','allowed' if item.get('signable') else 'blocked',self.request_id,package=item)
+                        if plan:self.activity.record('authorization',plan['action'],self.request_id,package=item)
+                if kind!='error':self.activity.record(kind,'displayed',self.request_id)
                 if self.closing: self.window.destroy();return
         except queue.Empty: pass
         if not self.destroyed:self.after_id=self.window.after(40,self.poll)

@@ -13,6 +13,7 @@ import android.provider.Settings;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
@@ -225,6 +226,7 @@ public final class SrStatusBarViews {
     }
 
     public static void refresh(ViewGroup root) {
+        if (SrVehicleAdasProducer.currentVersion() >= 0) return;
         ObservedContainer container = find(root);
         if (container != null) container.refresh();
         else SrStatusBarLog.event("refresh.missing:" + System.identityHashCode(root),
@@ -232,11 +234,26 @@ public final class SrStatusBarViews {
     }
 
     public static void onAdasReceived(ViewGroup root, String type, String status, int speed, Boolean visible) {
+        SrVehicleAdasProducer.observeRoadLimit(root, type, status, speed, visible);
         SrStatusBarLog.adas("window.received", root, type, status, speed, visible);
     }
 
     public static void onAdasDispatched(ViewGroup root, boolean posted) {
         SrStatusBarLog.event("window.dispatch:" + System.identityHashCode(root), "handlerPosted=" + posted);
+    }
+
+    static void signDrawn(ImageView sign, String type, int value) {
+        try {
+            if (!(sign.getParent() instanceof ObservedContainer)) return;
+            ObservedContainer owner = (ObservedContainer) sign.getParent();
+            android.graphics.Rect bounds = new android.graphics.Rect();
+            boolean visible = sign.getLocalVisibleRect(bounds);
+            long version = sign == owner.tsr ? owner.prohibitVersion : owner.speedVersion;
+            owner.note("sign.draw." + type, "version=" + version + " generation=" + owner.layoutGeneration
+                    + " value=" + value + " drawable=" + (sign.getDrawable() != null)
+                    + " width=" + sign.getWidth() + " height=" + sign.getHeight() + " shown=" + sign.isShown()
+                    + " clipped=" + (!visible || bounds.width() < sign.getWidth() || bounds.height() < sign.getHeight()));
+        } catch (Throwable error) { SrStatusBarLog.failure("SIGN_DRAW_OBSERVATION", error); }
     }
 
     public static boolean isIndependentUiReady(ViewGroup root) {
@@ -255,7 +272,10 @@ public final class SrStatusBarViews {
     public static void onAdasApplied(ViewGroup root, String type, String status, int speed, Boolean visible) {
         try {
             ObservedContainer owner = find(root);
-            if (owner != null) owner.onOemApplied(type, status);
+            if (owner != null) {
+                if ("container".equals(type) && SrVehicleAdasProducer.currentVersion() >= 0) owner.refresh();
+                owner.onOemApplied(type, status);
+            }
             SrStatusBarLog.adas("window.applied", root, type, status, speed, visible);
             SrStatusBarLog.event("window.slots:" + System.identityHashCode(root),
                     "container=" + SrStatusBarLog.view(root.findViewById(CONTAINER))
@@ -269,10 +289,20 @@ public final class SrStatusBarViews {
         if ("type_tsrprohibit".equals(type)) {
             ObservedContainer tsrOwner = find(root);
             if (tsrOwner != null && tsrOwner.ready && !tsrOwner.failed) {
-                boolean accepted = tsrOwner.tsr.applySnapshot(status, speed, visible);
-                tsrOwner.note(accepted ? "tsr.accept" : "tsr.reject", "status=" + status + " speed=" + speed + " visible=" + visible);
-                tsrOwner.refresh();
-                tsrOwner.firstFrame();
+                try {
+                    long version = SrVehicleAdasProducer.currentVersion();
+                    boolean accepted = tsrOwner.tsr.applySnapshot(status, speed, visible);
+                    if (accepted) tsrOwner.prohibitVersion = version;
+                    tsrOwner.note(accepted ? "tsr.accept" : "tsr.reject", "status=" + status + " speed=" + speed
+                            + " visible=" + visible + " version=" + version);
+                } catch (RuntimeException error) {
+                    tsrOwner.prohibitVersion = -1;
+                    tsrOwner.tsr.applySnapshot("tsr1;v=u", -1, Boolean.FALSE);
+                    SrStatusBarLog.failure("TSR_APPLY_FAILED", error);
+                }
+            } else {
+                SrStatusBarLog.event("tsr.skip:" + System.identityHashCode(root), "reason=no-active-owner version="
+                        + SrVehicleAdasProducer.currentVersion());
             }
             return true;
         }
@@ -283,7 +313,6 @@ public final class SrStatusBarViews {
                 ccOwner.rememberCc(status, speed, visible);
                 if (root.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE) {
                     ccOwner.projectCcOrientation();
-                    ccOwner.refresh();
                     return true; // OEM131 ignores CC in landscape; do not mutate the ACC slot.
                 }
             }
@@ -295,10 +324,11 @@ public final class SrStatusBarViews {
             return true;
         }
         try {
-            int oldSpeedVisibility = owner.speedLimit.getVisibility(), oldArrowVisibility = owner.arrow.getVisibility();
+            owner.deliveryVersion = SrVehicleAdasProducer.currentVersion();
             boolean accepted;
             if ("type_speedlimit".equals(type)) {
                 accepted = owner.speedLimit.applySnapshot(status, speed, visible);
+                if (accepted) owner.speedVersion = owner.deliveryVersion;
             } else {
                 boolean direction = "accarrow_up".equals(status) || "accarrow_down".equals(status);
                 accepted = speed == -1 && visible != null
@@ -310,12 +340,10 @@ public final class SrStatusBarViews {
                     owner.applyOwnedVisuals();
                 }
             }
-            if (accepted && (oldSpeedVisibility != owner.speedLimit.getVisibility()
-                    || oldArrowVisibility != owner.arrow.getVisibility())) owner.firstFrame();
             owner.note(accepted ? "extended.accept" : "extended.reject", "type=" + type
                     + " status=" + status + " speed=" + speed + " visible=" + visible
                     + " limit=" + owner.speedLimit.limitSpeed + " camera=" + owner.speedLimit.camera
-                    + " exceed=" + owner.speedLimit.exceed);
+                    + " exceed=" + owner.speedLimit.exceed + " version=" + owner.deliveryVersion);
         } catch (RuntimeException error) { owner.disable("EXTENDED_APPLY_FAILED", error); }
         return true;
     }
@@ -323,7 +351,7 @@ public final class SrStatusBarViews {
     public static void onSkinApplied(ViewGroup root) {
         ObservedContainer owner = find(root);
         if (owner == null || !owner.ready || owner.failed) return;
-        try { owner.reloadVisuals(); }
+        try { owner.reloadVisuals(); owner.firstFrame(); }
         catch (RuntimeException error) { owner.disable("SKIN_APPLY_FAILED", error); }
     }
 
@@ -362,7 +390,7 @@ public final class SrStatusBarViews {
         return context.getResources().getDimensionPixelSize(id);
     }
 
-    private static final class ObservedContainer extends RelativeLayout implements Runnable {
+    private static final class ObservedContainer extends RelativeLayout implements Runnable, ViewTreeObserver.OnPreDrawListener {
         final LinearLayout left, driveContainer;
         final ImageView acc;
         final ImageView arrow, pilot, fault;
@@ -396,7 +424,9 @@ public final class SrStatusBarViews {
         int primaryRaw = -1;
         boolean containerRequested;
         long layoutGeneration;
-        int boundsAttempts;
+        long deliveryVersion = -1;
+        long speedVersion = -1, prohibitVersion = -1;
+        ViewTreeObserver pendingFrame;
 
         void note(String phase, String detail) {
             SrStatusBarLog.event(phase + ":" + System.identityHashCode(this), detail);
@@ -404,16 +434,36 @@ public final class SrStatusBarViews {
 
         void firstFrame() {
             try {
-                removeCallbacks(this);
-                boundsAttempts = 0;
-                postOnAnimation(this);
+                if (!ready || failed || !isAttachedToWindow()) return;
+                ViewTreeObserver observer = getViewTreeObserver();
+                if (pendingFrame == observer || !observer.isAlive()) return;
+                cancelFrame();
+                observer.addOnPreDrawListener(this);
+                pendingFrame = observer;
             } catch (Throwable error) { SrStatusBarLog.failure("BOUNDS_SCHEDULE", error); }
+        }
+
+        void cancelFrame() {
+            ViewTreeObserver observer = pendingFrame;
+            pendingFrame = null;
+            if (observer != null && observer.isAlive()) observer.removeOnPreDrawListener(this);
+        }
+
+        @Override public boolean onPreDraw() {
+            cancelFrame();
+            run();
+            return true;
         }
 
         @Override public void run() {
             try {
-                if (!ready || !isAttachedToWindow()) return;
-                if (left.getWidth() == 0 && ++boundsAttempts < 3) { postOnAnimation(this); return; }
+                if (!ready || failed || !isAttachedToWindow()) return;
+                note("sign.layout", "version=" + deliveryVersion + " generation=" + layoutGeneration
+                        + " speedVersion=" + speedVersion + " prohibitVersion=" + prohibitVersion
+                        + " stage=pre-draw strip=" + getVisibility() + " speed=" + speedLimit.limitSpeed
+                        + " speedVis=" + speedLimit.getVisibility() + " speedSize=" + speedLimit.getWidth() + "x" + speedLimit.getHeight()
+                        + " prohibit=" + tsr.signCode() + " prohibitVis=" + tsr.getVisibility()
+                        + " prohibitSize=" + tsr.getWidth() + "x" + tsr.getHeight() + " night=" + night);
                 note("frame.container", SrStatusBarLog.view(this));
                 note("frame.left", SrStatusBarLog.view(left));
                 note("frame.drive", SrStatusBarLog.view(driveContainer));
@@ -934,6 +984,7 @@ public final class SrStatusBarViews {
         }
 
         void rollback() {
+            cancelFrame();
             SrVehicleAdasProducer.onUiUnavailable(this);
             speedLimit.stopAnimation();
             note("layout.rollback", SrStatusBarLog.view(this));
@@ -998,6 +1049,7 @@ public final class SrStatusBarViews {
         }
 
         void disable(String stage, RuntimeException error) {
+            cancelFrame();
             SrVehicleAdasProducer.onUiUnavailable(this);
             speedLimit.stopAnimation();
             SrStatusBarLog.failure(stage, error);
@@ -1036,7 +1088,7 @@ public final class SrStatusBarViews {
                 clockPolicyActive = false;
                 containerRequested = false;
                 super.setVisibility(GONE);
-                removeCallbacks(this);
+                cancelFrame();
                 speedLimit.stopAnimation();
                 try { stop(); }
                 finally { releaseClock(); }
@@ -1046,7 +1098,7 @@ public final class SrStatusBarViews {
 
         @Override protected void onVisibilityChanged(View changedView, int visibility) {
             super.onVisibilityChanged(changedView, visibility);
-            if (changedView == this) refresh();
+            if (changedView == this && SrVehicleAdasProducer.currentVersion() < 0) refresh();
         }
 
         @Override protected void onConfigurationChanged(Configuration configuration) {

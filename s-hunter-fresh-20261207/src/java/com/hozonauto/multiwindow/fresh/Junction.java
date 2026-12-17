@@ -7,6 +7,9 @@ import org.json.JSONTokener;
 
 public final class Junction {
     private static final int VALID_MS = 5000;
+    private static final String SPACE = "[ \\t\\n\\r]*";
+    private static final java.util.regex.Pattern ELEMENT = java.util.regex.Pattern.compile(
+            SPACE + "([\\[{},\\]])|" + SPACE + "\"([A-Za-z0-9_]+)\"" + SPACE + ":" + SPACE + "-?(?:0|[1-9][0-9]*)");
     private static final int[] DIRECTION = {0, 2, 1, 3};
     private final int[] recognized = new int[4];
     private final long[] detected = new long[4];
@@ -67,6 +70,36 @@ public final class Junction {
         return total;
     }
 
+    private static boolean numericArray(String payload) {
+        java.util.regex.Matcher token = ELEMENT.matcher(payload);
+        java.util.Set<String> keys = new java.util.HashSet<>();
+        String expected = "[";
+        int offset = 0;
+        while (token.region(offset, payload.length()).lookingAt()) {
+            offset = token.end();
+            String punctuation = token.group(1);
+            if (punctuation == null) {
+                if (!expected.equals("field") || !keys.add(token.group(2))) return false;
+                expected = ",}";
+            } else {
+                if (!expected.contains(punctuation)) return false;
+                switch (punctuation.charAt(0)) {
+                    case '[': expected = "{]"; break;
+                    case '{': keys.clear(); expected = "field"; break;
+                    case '}': expected = ",]"; break;
+                    case ',': expected = expected.equals(",]") ? "{" : "field"; break;
+                    case ']':
+                        while (offset < payload.length()) {
+                            if (" \r\n\t".indexOf(payload.charAt(offset++)) < 0) return false;
+                        }
+                        return true;
+                    default: return false;
+                }
+            }
+        }
+        return false;
+    }
+
     public boolean publish(long sent, long current, long time, boolean route, double lon, double lat,
                            boolean erase, int size, String payload) {
         outcome = 1;
@@ -76,6 +109,7 @@ public final class Junction {
         if (!erase) {
             outcome = 2;
             if (payload == null || payload.length() > 8192 || size < 0 || size > 4) return false;
+            if (!numericArray(payload)) return false;
             try {
                 JSONTokener parser = new JSONTokener(payload);
                 JSONArray lights = new JSONArray(parser);

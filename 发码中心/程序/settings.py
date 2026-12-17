@@ -29,3 +29,18 @@ def configuration(center=CENTER):
 
 def defaults():
     return configuration()
+
+
+def alias_required():
+    return read(CENTER/'设置.json').get('requireAlias',True) is not False
+
+
+def set_alias_required(enabled):
+    from app import file_guard,save
+    path=CENTER/'设置.json'
+    with file_guard(path.with_suffix('.offline-license.lock')):
+        config=read(path)
+        if config.get('schemaVersion')!=1:raise ValueError('发码中心设置版本不支持。')
+        config['requireAlias']=bool(enabled)
+        save(path,config)
+        if alias_required()!=enabled:raise ValueError('使用人设置保存后核对失败。')

@@ -295,6 +295,8 @@ public final class SmallLyricView extends View implements Runnable {
     private void drawn(int kind) {
         if(lastDrawRevision==healthRevision) return;lastDrawRevision=healthRevision;
         LyricFrame frame=identity!=null?identity:diagnosticIdentity;
+        if (kind == LyricFrame.LYRIC && !currentText.isEmpty() && count > 0 && getWidth() > 24)
+            McLyricEngine.bluetoothDrawn(frame, healthRevision);
         if(frame!=null) frame.event(LyricFrame.DRAW,LyricFrame.DRAWN,kind,healthRevision,
                 document!=null && document.plain()?-1:index,transition);
     }
