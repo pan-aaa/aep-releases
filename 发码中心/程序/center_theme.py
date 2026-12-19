@@ -117,10 +117,11 @@ class VehicleTile(tk.Canvas):
         width=self.winfo_width()
         if width<20:return
         active=self.selected
-        edge=CYAN if active or self.focus_get()==self or (event and event.type==tk.EventType.Enter) else RULE
-        rounded(self,1,1,width-2,50,9,ACTIVE if active else FIELD,edge)
+        focused=self.focus_get()==self or bool(event and event.type==tk.EventType.Enter)
+        edge='#39869b' if active else (CYAN if focused else RULE)
+        rounded(self,1,1,width-2,50,9,'#0b233b' if active else FIELD,edge)
         self.create_oval(12,19,26,33,outline=CYAN if active else MUTED,width=1)
         if active:self.create_oval(16,23,22,29,fill=CYAN,outline=CYAN)
-        self.create_text(37,16,anchor='w',text=self.vehicle['label'],fill=CYAN if active else TEXT,font=(FONT,-15,'bold'))
+        self.create_text(37,16,anchor='w',text=self.vehicle['label'],fill=TEXT,font=(FONT,-15,'bold'))
         self.create_text(37,36,anchor='w',text='  /  '.join('V'+version for version in self.versions),fill=MUTED,font=(FONT,-11))
-        self.create_text(width-12,17,anchor='e',text=self.vehicle['platform'],fill=CYAN if active else MUTED,font=(FONT,-11))
+        self.create_text(width-12,17,anchor='e',text=self.vehicle['platform'],fill=MUTED,font=(FONT,-11))

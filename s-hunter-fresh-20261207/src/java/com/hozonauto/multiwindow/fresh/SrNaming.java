@@ -41,10 +41,10 @@ public final class SrNaming {
     private static Branch effective = Branch.PILOT;
     private static Branch observed = Branch.UNKNOWN;
     private static int pilotRaw = -1, nnpRaw = -1;
-    private static long inputSequence, pilotSequence, nnpSequence, nnpExitSequence;
+    private static long inputSequence, pilotSequence, nnpSequence;
     private static long pilotAt, nnpAt, pilotLoggedAt, nnpLoggedAt;
     private static long namingOperation;
-    private static int arbitration;
+    private static int arbitration = 9;
     private static SharedPreferences preferences;
     private static boolean initialized;
     private static boolean startupRecorded;
@@ -58,7 +58,7 @@ public final class SrNaming {
     private SrNaming() {}
 
     private static int index() { return effective == Branch.NNP ? 1 : 0; }
-    private static boolean fiveSlots() { return effective == Branch.PILOT && observed == Branch.PILOT && allowLccNnp; }
+    private static boolean fiveSlots() { return effective == Branch.PILOT && allowLccNnp; }
     private static boolean fifth() { return fiveSlots() && slots[0] == 4; }
     private static int displaySlot() { return index() == 0 && slots[0] == 4 && !fifth() ? 0 : slots[index()]; }
     private static String name() {
@@ -98,15 +98,13 @@ public final class SrNaming {
     private static synchronized void startup() {
         if (startupRecorded) return;
         startupRecorded = true;
-        log(Event.startup, Result.observed, Reason.process_default, -1, 0);
+        stateLog(Event.startup, Result.observed, Reason.process_default, 0, -1, slots[index()], -1);
     }
 
     private static synchronized void initialize(Context context) {
         Diagnostic.initialize(context);
         if (initialized) return;
         initialized = true;
-        // A new process starts PILOT, regardless of the previous process' branch.
-        // Do not reset a signal that arrived before the card was inflated.
         startup();
         try {
             preferences = context.getApplicationContext().getSharedPreferences("fresh_sr_naming_v1", 0);
@@ -135,12 +133,9 @@ public final class SrNaming {
     }
 
     private static boolean nnpActive(int raw) { return raw == 2 || raw == 3 || raw == 4; }
-    private static boolean pilotActive() { return pilotRaw == 2 || pilotRaw == 3; }
-
     private static int pilotQualification() {
         if (pilotSequence == 0) return -1;
         if (pilotRaw < 0 || pilotRaw > 5) return 0;
-        if (pilotActive() && pilotSequence <= nnpExitSequence) return 5;
         return pilotRaw == 2 ? 3 : pilotRaw == 3 ? 4 : pilotRaw == 1 ? 2 : 1;
     }
 
@@ -155,7 +150,7 @@ public final class SrNaming {
     }
 
     private static int[] state(int source, int drawnSlot) {
-        return new int[] { 2, source, pilotRaw, nnpRaw, pilotQualification(), nnpQualification(),
+        return new int[] { 3, source, pilotRaw, nnpRaw, pilotQualification(), nnpQualification(),
                 arbitration, allowLccNnp ? 1 : 0, fiveSlots() ? 5 : 4, drawnSlot,
                 age(pilotSequence, pilotAt), age(nnpSequence, nnpAt) };
     }
@@ -167,15 +162,10 @@ public final class SrNaming {
     }
 
     private static Branch arbitrate() {
-        if (nnpSequence != 0 && nnpActive(nnpRaw)) { arbitration = 1; return Branch.NNP; }
-        if (pilotActive() && pilotSequence > nnpExitSequence) {
-            arbitration = pilotRaw == 2 ? 2 : 3;
-            return Branch.PILOT;
-        }
-        if (nnpRaw == 5 && nnpSequence > pilotSequence) { arbitration = 4; return Branch.PILOT; }
-        arbitration = pilotSequence == 0 ? (nnpSequence == 0 ? 0 : 5)
-                : pilotQualification() == 0 ? 6 : pilotQualification() == 5 ? 8 : 7;
-        return Branch.UNKNOWN;
+        if (nnpSequence == 0) { arbitration = 9; return Branch.UNKNOWN; }
+        if (nnpRaw < 0) { arbitration = 10; return Branch.PILOT; }
+        arbitration = 11;
+        return Branch.NNP;
     }
 
     private static synchronized void receive(int raw, boolean pilot) {
@@ -188,17 +178,16 @@ public final class SrNaming {
         inputSequence++;
         if (pilot) { pilotRaw = raw; pilotSequence = inputSequence; pilotAt = now; }
         else {
-            if (nnpSequence != 0 && nnpActive(nnpRaw) && !nnpActive(raw)) nnpExitSequence = inputSequence;
             nnpRaw = raw; nnpSequence = inputSequence; nnpAt = now;
         }
         observed = arbitrate();
-        if (observed != Branch.UNKNOWN) effective = observed;
+        effective = observed == Branch.UNKNOWN ? Branch.PILOT : observed;
         boolean branchChanged = observed != previousObserved || effective != previousEffective;
         if (branchChanged) namingOperation++;
         if (changed || branchChanged || now - (pilot ? pilotLoggedAt : nnpLoggedAt) >= 30000L) {
             if (pilot) pilotLoggedAt = now; else nnpLoggedAt = now;
             stateLog(Event.branch_input, observed == Branch.UNKNOWN ? Result.unknown : Result.observed,
-                    observed == Branch.UNKNOWN ? Reason.ambiguous_input : observed == Branch.NNP
+                    observed == Branch.UNKNOWN ? Reason.process_default : observed == Branch.NNP
                             ? Reason.explicit_nnp : Reason.explicit_pilot, pilot ? 1 : 2, before, slots[index()], -1);
         }
         if (branchChanged) stateLog(Event.branch_change, Result.observed, Reason.none, pilot ? 1 : 2, before, slots[index()], -1);
@@ -477,7 +466,7 @@ public final class SrNaming {
         @Override public void onClick(View view) {
             synchronized (SrNaming.class) {
             if (!isAttachedToWindow() || !isShown()) {
-                log(Event.click, Result.skipped, Reason.stale_card, -1, -1);
+                stateLog(Event.click, Result.skipped, Reason.stale_card, 6, -1, -1, -1);
                 return;
             }
             int branch = index();
@@ -487,7 +476,7 @@ public final class SrNaming {
             stateLog(Event.click, Result.observed, Reason.none, 6, before, slots[branch], -1);
             render();
             queueWrite(branch, before);
-            if (fifth()) android.widget.Toast.makeText(getContext(), "NNP 仅换标，实际为 LCC", android.widget.Toast.LENGTH_SHORT).show();
+            if (fifth()) android.widget.Toast.makeText(getContext(), "NNP 仅为显示名称，不改变智驾状态", android.widget.Toast.LENGTH_SHORT).show();
             }
         }
     }
@@ -619,7 +608,7 @@ public final class SrNaming {
                     button.submittedGeneration = inputSequence;
                     button.submittedState = state(3, displaySlot());
                 }
-                label.setContentDescription("智驾显示命名：" + name() + (fifth() ? "，实际为 LCC" : "") + "，点击切换名称");
+                label.setContentDescription("智驾显示命名：" + name() + (fifth() ? "，仅换显示名称" : "") + "，点击切换名称");
                 label.invalidate();
                 label.setEnabled(true);
                 stateLog(Event.ui_submit, Result.queued, Reason.submitted_unobserved, 3,

@@ -24,7 +24,7 @@ import org.json.JSONObject;
 
 /** Historical metadata search only: a matching result never proves source playback identity. */
 final class HistoricalLyricsClient {
-    static final long DEADLINE_MS = 30000L;
+    static final long DEADLINE_MS = 8000L;
     static final int SEARCH_BYTES = 262144, LYRIC_BYTES = 393216, LRCLIB_BYTES = 1048576;
     private static final int NETEASE_CANDIDATES = 10;
     private static final String ORIGIN = "https://music.163.com";
@@ -53,7 +53,7 @@ final class HistoricalLyricsClient {
 
     private String cacheKey(LyricProtocol.Track track) {
         String identity = track.id.startsWith("session-metadata-") ? "" : track.id;
-        return new JSONArray().put("lrc16").put(player).put(track.source).put(identity).put(track.title)
+        return new JSONArray().put("lrc16").put(player).put(track.source).put(identity).put(track.generation).put(track.title)
                 .put(track.artist).put(track.album).put(track.durationMs).toString();
     }
     private static synchronized Document cached(String key) {
@@ -74,15 +74,20 @@ final class HistoricalLyricsClient {
         int attempt=1,provider;
         final java.util.HashMap<String,String> replies = new java.util.HashMap<>();
         final java.util.HashMap<String,IOException> failures = new java.util.HashMap<>();
+        final java.util.HashSet<String> recoveryUrls = new java.util.HashSet<>();
         int replyBytes;
+        int recoveryAttempts,scoreEvents,responseStatus;
         boolean primary;
         void context(LyricProtocol.Track track,OfflineMusicDiagnostics.Trace captured,int number) {
-            replies.clear(); failures.clear(); replyBytes=0; primary=true; provider=0;
+            replies.clear(); failures.clear(); recoveryUrls.clear(); replyBytes=0; recoveryAttempts=0; primary=true; provider=0;
             trace=captured;epoch=track.generation;attempt=Math.max(1,number);
             if(trace!=null) trace.lyricAttempt=attempt;
         }
         void event(int phase,int reason,long a,long b,long c,long d) {
             OfflineMusicDiagnostics.lyrics(trace,epoch,attempt,provider,phase,reason,a,b,c,d);
+        }
+        void contract(int code,int reason,long a,long b,long c,long d) {
+            OfflineMusicDiagnostics.lyricContract(trace,epoch,attempt,provider,code,reason,a,b,c,d);
         }
         synchronized boolean attach(HttpURLConnection next) {
             if (cancelled) return false;
@@ -475,12 +480,21 @@ final class HistoricalLyricsClient {
         } catch(IllegalArgumentException malformed) { throw new FetchFailure(FetchFailure.FORMAT,200,0,0); }
     }
     private static Candidate choose(Candidate[] rows,int returned,LyricProtocol.Track track,Cancel cancel) throws IOException {
+        cancel.scoreEvents=0;
         Candidate[] ties=new Candidate[rows.length];int count=0,bestScore=Integer.MIN_VALUE;long best=Long.MAX_VALUE;
         boolean title=false,artist=false,valid=false;
         for(int index=0;index<rows.length;index++) {
             Candidate row=rows[index];int reason=OfflineMusicDiagnostics.OK;
+            int commonScore=row==null?-200:OnlineLyricsFlow.candidateScore(track.title,track.artist,track.durationMs,
+                    row.title,join(row.artists),row.duration);
+            if(cancel.scoreEvents<3) {
+                cancel.contract(58,commonScore>=100?OfflineMusicDiagnostics.OK:OfflineMusicDiagnostics.REFUSED,
+                        index,commonScore,100,cancel.provider==3?1:0);cancel.scoreEvents++;
+            }
             if(row==null || !safeKey(row.id) || row.title==null || row.title.length()>512 || row.duration<=0
                     || row.duration>Integer.MAX_VALUE || row.artists==null || row.artists.length==0) reason=OfflineMusicDiagnostics.CANDIDATE_INVALID;
+            else if(cancel.provider==3 && !OnlineLyricsFlow.versionsMatch(track.title,row.title)) reason=OfflineMusicDiagnostics.TITLE_MISMATCH;
+            else if(cancel.provider==3 && commonScore<100) reason=OfflineMusicDiagnostics.CANDIDATE_MISMATCH;
             else if(titleScore(track.title,row.title)<0) reason=OfflineMusicDiagnostics.TITLE_MISMATCH;
             else {
                 title=true;valid=true;
@@ -563,8 +577,48 @@ final class HistoricalLyricsClient {
         return document(base64(response,"content"));
     }
     private static Candidate sodaCandidate(JSONObject row) {
-        return row==null?null:new Candidate(boundedString(row,"id",128),boundedString(row,"name",512),names(row.optJSONArray("artists")),
+        String id=jsonId(row,"id");if(id==null) id=jsonId(row,"track_id");
+        return row==null?null:new Candidate(id,boundedString(row,"name",512),names(row.optJSONArray("artists")),
                 objectName(row,"album"),row.optLong("duration",0),null);
+    }
+    private static String jsonId(JSONObject row,String key) {
+        Object value=row==null?null:row.opt(key);
+        if(value instanceof String) return ((String)value).length()<=128?(String)value:null;
+        if(value instanceof Number) {
+            double numeric=((Number)value).doubleValue();
+            if(!Double.isNaN(numeric) && !Double.isInfinite(numeric) && numeric>0
+                    && numeric<=Long.MAX_VALUE && numeric==Math.rint(numeric)) return Long.toString(((Number)value).longValue());
+        }
+        return null;
+    }
+    private static Candidate sodaVerifiedCandidate(JSONObject row,LyricProtocol.Track expected,String id,Cancel cancel,int shape) throws IOException {
+        Candidate candidate=sodaCandidate(row);
+        boolean idMatches=candidate!=null && id.equals(candidate.id)
+                && (!row.has("track_id") || id.equals(jsonId(row,"track_id")));
+        boolean versionMatches=candidate!=null && OnlineLyricsFlow.versionsMatch(expected.title,candidate.title);
+        int score=candidate==null?-200:OnlineLyricsFlow.candidateScore(expected.title,expected.artist,expected.durationMs,
+                candidate.title,join(candidate.artists),candidate.duration);
+        boolean scoreMatches=score>=100;
+        boolean titleMatches=candidate!=null && titleScore(expected.title,candidate.title)>=0;
+        boolean artistGate=candidate!=null && artistMatches(expected.artist,candidate.artists);
+        boolean durationMatches=candidate!=null && expected.durationMs>0 && candidate.duration>0
+                && Math.abs(candidate.duration-expected.durationMs)<=8000L;
+        boolean legacyMatches=titleMatches && artistGate && durationMatches;
+        boolean accepted=idMatches && versionMatches && scoreMatches && legacyMatches;
+        int reason=!idMatches?OfflineMusicDiagnostics.IDENTITY:!versionMatches?OfflineMusicDiagnostics.TITLE_MISMATCH
+                :!legacyMatches?OfflineMusicDiagnostics.CANDIDATE_MISMATCH:accepted?OfflineMusicDiagnostics.OK:OfflineMusicDiagnostics.REFUSED;
+        long gates=(idMatches?1:0)|(titleMatches?2:0)|(artistGate?4:0)|(durationMatches?8:0)
+                |(versionMatches?16:0)|(scoreMatches?32:0);
+        cancel.contract(56,reason,shape,gates,score,accepted?1:0);
+        if(!accepted) throw new MatchFailure("identity_mismatch",reason);
+        cancel.scoreEvents=0;
+        return choose(new Candidate[]{candidate},1,expected,cancel);
+    }
+    private static String join(String[] values) {
+        if(values==null || values.length==0) return "";
+        StringBuilder text=new StringBuilder();
+        for(String value:values) { if(value==null) return "";if(text.length()>0) text.append('/');text.append(value); }
+        return text.toString();
     }
     private static final String SHARE_PREFIX = "https://www.qishui.com/share/track?track_id=";
     static String shareTrack(String value) {
@@ -574,16 +628,19 @@ final class HistoricalLyricsClient {
     }
     static String sodaHint(MediaMetadata metadata, String mediaId) {
         String fromId = shareTrack(mediaId);
-        String fromUri = shareTrack(metadata.getString(MediaMetadata.METADATA_KEY_MEDIA_URI));
+        String fromUri = null;
+        try { fromUri = shareTrack(metadata.getString(MediaMetadata.METADATA_KEY_MEDIA_URI)); }
+        catch(RuntimeException malformed) { }
         if (fromId != null && fromUri != null && !fromId.equals(fromUri)) return "conflict";
         String id = fromUri != null ? fromUri : fromId;
         String explicit = null;
-        try {
-            if (metadata.containsKey("track_id")) {
-                explicit = metadata.getString("track_id");
-                if (explicit == null) explicit = Long.toString(metadata.getLong("track_id"));
+        if(metadata.containsKey("track_id")) {
+            try { explicit=metadata.getString("track_id"); } catch(RuntimeException malformed) { explicit=null; }
+            if(explicit==null || explicit.isEmpty()) {
+                try { long value=metadata.getLong("track_id");if(value>0) explicit=Long.toString(value); }
+                catch(RuntimeException malformed) { explicit=null; }
             }
-        } catch (RuntimeException malformed) { explicit = null; }
+        }
         if (explicit != null && explicit.matches("[0-9]{19}")) {
             if (id != null && !explicit.equals(id)) return "conflict";
             id = explicit;
@@ -659,9 +716,29 @@ final class HistoricalLyricsClient {
                     JSONObject status=value.optJSONObject("status_info");
                     if(status!=null && status.has("status_code")) business(status,"status_code",0);
                     JSONObject envelope=endpoint==0?value:value.optJSONObject("seo_track");
-                    JSONObject row=envelope==null?null:envelope.optJSONObject("track");
-                    Candidate confirmed=choose(new Candidate[]{sodaCandidate(row)},1,track,cancel);
-                    if(!id.equals(confirmed.id)) throw new MatchFailure("identity_mismatch",OfflineMusicDiagnostics.IDENTITY);
+                    if(envelope==null) envelope=value;
+                    JSONObject audio=envelope.optJSONObject("audioWithLyricsOption");
+                    if(audio==null) audio=value.optJSONObject("audioWithLyricsOption");
+                    JSONObject row=audio==null?null:audio.optJSONObject("trackInfo");
+                    if(row==null) row=envelope.optJSONObject("trackInfo");
+                    if(row==null) row=envelope.optJSONObject("track");
+                    if(row==null && audio!=null) row=audio;
+                    if(row==null) row=envelope;
+                    int shape=audio!=null && row==audio?2:row==envelope.optJSONObject("trackInfo")?1
+                            :audio!=null && row==audio.optJSONObject("trackInfo")?1:3;
+                    sodaVerifiedCandidate(row,track,id,cancel,shape);
+                    if(audio!=null && audio.has("track_id") && !id.equals(jsonId(audio,"track_id"))
+                            || envelope.has("track_id") && !id.equals(jsonId(envelope,"track_id"))) {
+                        cancel.contract(56,OfflineMusicDiagnostics.IDENTITY,shape,0,0,0);
+                        throw new MatchFailure("identity_mismatch",OfflineMusicDiagnostics.IDENTITY);
+                    }
+                    if(audio!=null) {
+                        String converted=sodaSentences(audio,track,cancel);
+                        if(converted==null) throw new FetchFailure(FetchFailure.NO_LYRICS,200,0,0);
+                        answer=document(converted);
+                        cancel.event(2,OfflineMusicDiagnostics.OK,endpoint,SystemClock.elapsedRealtime()-start,searched?1:0,0);
+                        return answer;
+                    }
                     JSONObject lyric=envelope.optJSONObject("lyric");
                     if(lyric==null) lyric=value.optJSONObject("lyric");
                     String raw=lyric==null?null:boundedString(lyric,"content",LyricDocument.MAX_CHARS);
@@ -710,18 +787,22 @@ final class HistoricalLyricsClient {
         }
         if(end<0) throw new FetchFailure(FetchFailure.FORMAT,200,0,0);
         JSONObject root=json(page.substring(start,end)),loader=root.optJSONObject("loaderData"),track=loader==null?null:loader.optJSONObject("track_page"),
-                audio=track==null?null:track.optJSONObject("audioWithLyricsOption"),lyrics=audio==null?null:audio.optJSONObject("lyrics");
-        if(audio==null || audio.has("track_id") && !id.equals(audio.optString("track_id"))
-                || track.has("track_id") && !id.equals(track.optString("track_id")))
+                audio=track==null?null:track.optJSONObject("audioWithLyricsOption");
+        if(audio==null || audio.has("track_id") && !id.equals(jsonId(audio,"track_id"))
+                || track==null || track.has("track_id") && !id.equals(jsonId(track,"track_id")))
+        { cancel.contract(56,OfflineMusicDiagnostics.IDENTITY,2,0,0,0);
             throw new MatchFailure("identity_mismatch",OfflineMusicDiagnostics.IDENTITY);
+        }
         if(audio.has("status_code")) business(audio,"status_code",0);
         JSONObject info=audio.optJSONObject("trackInfo");
-        if(info!=null && info.has("id") && !id.equals(info.optString("id")))
-            throw new MatchFailure("identity_mismatch",OfflineMusicDiagnostics.IDENTITY);
-        if(!cancel.primary) {
-            Candidate confirmed=choose(new Candidate[]{sodaCandidate(info)},1,expected,cancel);
-            if(!id.equals(confirmed.id)) throw new MatchFailure("identity_mismatch",OfflineMusicDiagnostics.IDENTITY);
-        }
+        if(info==null) info=track.optJSONObject("trackInfo");
+        if(info==null) info=track.optJSONObject("track");
+        if(info==null) info=audio;
+        sodaVerifiedCandidate(info,expected,id,cancel,audio.optJSONObject("trackInfo")==null?2:1);
+        return sodaSentences(audio,expected,cancel);
+    }
+    private static String sodaSentences(JSONObject audio,LyricProtocol.Track expected,Cancel cancel) throws IOException {
+        JSONObject lyrics=audio==null?null:audio.optJSONObject("lyrics");
         long duration=expected.durationMs;
         JSONArray rows=lyrics==null?null:lyrics.optJSONArray("sentences");
         if(rows==null) throw new FetchFailure(FetchFailure.FORMAT,200,0,0);
@@ -1276,24 +1357,63 @@ final class HistoricalLyricsClient {
         String reply=cancellation.replies.get(key);
         if(prior!=null || reply!=null) {
             cancellation.event(18,prior==null?OfflineMusicDiagnostics.OK:failureReason(prior),provider,0,0,0);
+            cancellation.contract(57,prior==null?OfflineMusicDiagnostics.OK:OfflineMusicDiagnostics.REFUSED,
+                    prior==null?1:2,cancellation.recoveryAttempts,0,0);
             if(prior!=null) throw prior;
             return reply;
         }
-        long limit=Math.min(deadline,SystemClock.elapsedRealtime()+4000L);
         int phase=path.contains("search") || path.startsWith("/r.s?")?12:13;
-        cancellation.event(phase,OfflineMusicDiagnostics.OBSERVED,limit-SystemClock.elapsedRealtime(),0,0,0);
-        try {
-            reply=transport(origin,expectedHost,referer,userAgent,path,form,maximumBytes,cancellation,limit,provider);
-            cancellation.check(limit);
+        IOException failure=null;
+        for(int request=0;;request++) {
+            long now=SystemClock.elapsedRealtime();
+            long limit=Math.min(deadline,now+4000L);
+            cancellation.event(phase,OfflineMusicDiagnostics.OBSERVED,limit-now,request,0,0);
+            try {
+                reply=transport(origin,expectedHost,referer,userAgent,path,form,maximumBytes,cancellation,limit,provider);
+                cancellation.check(limit);failure=null;
+            } catch(IOException error) {
+                failure="deadline".equals(error.getMessage()) && SystemClock.elapsedRealtime()<deadline
+                        ?new java.net.SocketTimeoutException("request_timeout"):error;reply=null;
+            }
+            if(failure!=null) cancellation.check(deadline);
+            boolean empty=reply!=null && reply.trim().isEmpty();
+            if(request==0 && (failure!=null || empty) && canRecover(failure,empty)
+                    && cancellation.recoveryAttempts<2 && !cancellation.recoveryUrls.contains(key)
+                    && SystemClock.elapsedRealtime()+1L<deadline) {
+                cancellation.recoveryUrls.add(key);cancellation.recoveryAttempts++;
+                cancellation.contract(57,OfflineMusicDiagnostics.OBSERVED,3,cancellation.recoveryAttempts,
+                        failure==null?0:failureReason(failure),cancellation.responseStatus);
+                continue;
+            }
+            if(failure!=null || empty) {
+                boolean eligible=canRecover(failure,empty);
+                cancellation.contract(57,OfflineMusicDiagnostics.REFUSED,
+                        failure==null?6:eligible?4:5,cancellation.recoveryAttempts,
+                        failure==null?0:failureReason(failure),cancellation.responseStatus);
+            }
+            if(failure!=null) { cancellation.failures.put(key,failure);throw failure; }
+            break;
+        }
+        if(reply!=null) {
             int size=reply.length()*2;
             if(cancellation.replyBytes+size<=8*1024*1024 && cancellation.replies.size()<32) {
                 cancellation.replies.put(key,reply); cancellation.replyBytes+=size;
             } else cancellation.failures.put(key,new MatchFailure("replay_budget",OfflineMusicDiagnostics.REFUSED));
             return reply;
-        } catch(IOException error) {
-            cancellation.failures.put(key,error);
-            throw error;
         }
+        throw new FetchFailure(FetchFailure.FORMAT,cancellation.responseStatus,0,0);
+    }
+
+    private static boolean canRecover(IOException error,boolean emptyResponse) {
+        if(emptyResponse) return true;
+        if(error==null || "cancelled".equals(error.getMessage()) || "deadline".equals(error.getMessage())) return false;
+        if(error instanceof FetchFailure) {
+            FetchFailure response=(FetchFailure)error;
+            return response.httpStatus==429 || response.httpStatus>=500
+                    || response.kind==FetchFailure.TRANSPORT && response.httpStatus==0;
+        }
+        return error instanceof java.net.SocketTimeoutException || error instanceof java.net.SocketException
+                || error instanceof java.net.UnknownHostException;
     }
 
     private static String transport(String origin,String expectedHost,String referer,String userAgent,
@@ -1309,8 +1429,9 @@ final class HistoricalLyricsClient {
                 || url.getUserInfo() != null) throw new IOException("endpoint");
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
         if (!cancellation.attach(connection)) { connection.disconnect(); throw new IOException("cancelled"); }
-        int status = 0,reason=OfflineMusicDiagnostics.OK,totalBytes=0;
+        int status = 0,reason=OfflineMusicDiagnostics.OK,totalBytes=0,shape=0;
         long started=SystemClock.elapsedRealtime();
+        cancellation.responseStatus=0;
         try {
             connection.setConnectTimeout(timeout(deadline, 3000, cancellation));
             connection.setReadTimeout(timeout(deadline, 4000, cancellation));
@@ -1336,6 +1457,7 @@ final class HistoricalLyricsClient {
             cancellation.check(deadline);
             connection.setReadTimeout(timeout(deadline, 4000, cancellation));
             status = connection.getResponseCode();
+            cancellation.responseStatus=status;
             long retry = retryDelay(connection.getHeaderField("Retry-After"));
             boolean service = status == 429 || status == 503 || retry > 0;
             // A genuine server signal also protects a later song if this Run is cancelled meanwhile.
@@ -1371,7 +1493,9 @@ final class HistoricalLyricsClient {
                 }
                 cancellation.check(deadline);
                 totalBytes=total;
-                return new String(output.toByteArray(), StandardCharsets.UTF_8);
+                byte[] body=output.toByteArray();
+                shape=responseShape(body);
+                return new String(body, StandardCharsets.UTF_8);
             }
         } catch (IOException unavailable) {
             reason=failureReason(unavailable);
@@ -1382,7 +1506,17 @@ final class HistoricalLyricsClient {
         } finally {
             cancellation.event(3,reason==OfflineMusicDiagnostics.OK && totalBytes==0?OfflineMusicDiagnostics.NO_LYRICS:reason,
                     status,SystemClock.elapsedRealtime()-started,totalBytes,path.contains("search") || path.startsWith("/r.s?")?12:13);
+            cancellation.contract(59,reason,status,totalBytes,shape,maximumBytes);
             cancellation.detach(connection); connection.disconnect();
         }
+    }
+
+    private static int responseShape(byte[] body) {
+        for(byte value:body) {
+            char first=(char)(value&0xff);
+            if(Character.isWhitespace(first)) continue;
+            return first=='{'?1:first=='['?2:first=='<'?3:4;
+        }
+        return 0;
     }
 }

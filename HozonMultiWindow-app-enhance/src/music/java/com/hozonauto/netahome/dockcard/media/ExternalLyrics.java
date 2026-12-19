@@ -191,7 +191,7 @@ public final class ExternalLyrics {
                 // Header/metadata reads fence observed changes; they are not a source-atomic transaction.
                 MediaMetadata first = controller.getMetadata();
                 boolean neta = NetaSessionLyrics.PACKAGE.equals(entry.packageName);
-                boolean soda = "com.luna.music.car".equals(entry.packageName);
+                boolean soda = OnlineLyricsFlow.sodaPlayer(entry.packageName);
                 NetaSessionLyrics.Input before = null, afterExtras = null;
                 if (!neta) before = NetaSessionLyrics.fromPlayer(first);
                 if (neta) try { before = NetaSessionLyrics.read(entry.packageName, first, controller.getExtras()); }

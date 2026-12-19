@@ -89,7 +89,8 @@ public final class OfflineMusicDiagnostics {
     static final int BT_TITLE = 8;
     private static final String[] LYRIC_PROVIDERS={"route","netease","lrclib","soda","qq","kugou","kuwo","session","bt_title","kugou_mobile"};
     private static final String[] LYRIC_PHASES={"start","terminal","candidates","http","cooldown","retry","cache","metadata","delivery","display","sink",
-            "direct_id","search","detail","score","version_reject","main_terminal","fallback_start","reuse","native","timed_gate","fallback_terminal"};
+            "direct_id","search","detail","score","version_reject","main_terminal","fallback_start","reuse","native","timed_gate","fallback_terminal",
+            "identity","recovery","anonymous_score","response_shape"};
     /** The retained music packages predate two logger methods. Keep their host class intact. */
     private static final class LyricSink {
         static final java.lang.reflect.Method WRITE=method("ssSystemLog",int.class,String.class,String.class,String.class,Throwable.class);
@@ -143,6 +144,7 @@ public final class OfflineMusicDiagnostics {
         if(trace==null) return 1;
         String pkg=PACKAGES[trace.slot];
         if(trace.slot==11) return 3;
+        if(OnlineLyricsFlow.sodaPlayer(pkg)) return 3;
         if(trace.slot==5 || "com.tencent.qqmusic".equals(pkg) || "com.tencent.qqmusiccar".equals(pkg)) return 4;
         if("com.kugou.android".equals(pkg) || "com.kugou.android.auto".equals(pkg)) return 5;
         if("cn.kuwo.player".equals(pkg) || "cn.kuwo.kwmusiccar".equals(pkg)) return 6;
@@ -151,6 +153,16 @@ public final class OfflineMusicDiagnostics {
     /** Fixed enums/numbers only. API acceptance is not durable delivery or visible pixels. */
     static void lyrics(final Trace trace,final long epoch,final int attempt,final int provider,final int phase,
                        final int reason,final long a,final long b,final long c,final long d) {
+        lyricEvent(trace,epoch,attempt,provider,phase,reason,a,b,c,d,0);
+    }
+    /** Dedicated code field for the cross-product lyric contract; legacy numeric stage slots stay unchanged. */
+    static void lyricContract(Trace trace,long epoch,int attempt,int provider,int code,int reason,
+                              long a,long b,long c,long d) {
+        if(code<56 || code>59) return;
+        lyricEvent(trace,epoch,attempt,provider,22+(code-56),reason,a,b,c,d,code);
+    }
+    private static void lyricEvent(final Trace trace,final long epoch,final int attempt,final int provider,final int phase,
+                                   final int reason,final long a,final long b,final long c,final long d,final int contractCode) {
         if(trace==null || epoch<0 || attempt<0 || provider<0 || provider>=LYRIC_PROVIDERS.length
                 || phase<0 || phase>=LYRIC_PHASES.length || reason<0 || reason>=REASONS.length) return;
         try {
@@ -164,6 +176,7 @@ public final class OfflineMusicDiagnostics {
                             +" selection="+trace.selection+" connection="+trace.connection+" flow="+trace.flow+" request="+trace.request
                             +" wall_ms="+wall+" mono_ms="+mono+" build="+lyricBuild+" profile="+lyricProfile+" package_profile="+lyricPackageProfile
                             +" track_epoch="+epoch+" attempt="+attempt+" provider="+LYRIC_PROVIDERS[provider]+" phase="+LYRIC_PHASES[phase]
+                            +" contract_code="+contractCode
                             +" reason="+REASONS[reason]+" event_seq="+seq+" detail_a="+a+" detail_b="+b+" detail_c="+c+" detail_d="+d
                             +" queue_dropped="+drop+" recovered_drops="+recovered+" legacy_queue_dropped="+DROPPED.get()
                             +" store_budget_dropped="+logical[3]+" store_queue_rejected="+logical[7]+" store_worker_failures="+logical[0]

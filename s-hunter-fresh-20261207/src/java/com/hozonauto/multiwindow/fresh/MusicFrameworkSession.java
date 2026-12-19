@@ -181,7 +181,8 @@ public final class MusicFrameworkSession {
                 snapshot.album = text(metadata.getString(MediaMetadata.METADATA_KEY_ALBUM));
                 snapshot.mediaId = id;
                 snapshot.playerPackage = candidate.packageName;
-                snapshot.qishui = "com.luna.music.car".equals(candidate.packageName);
+                snapshot.qishui = "com.luna.music.car".equals(candidate.packageName)
+                        || "com.luna.music".equals(candidate.packageName);
                 snapshot.lyrics = lyrics(metadata);
                 if (!snapshot.lyrics.isEmpty()) snapshot.lyricInput = 1;
                 try {
@@ -299,10 +300,23 @@ public final class MusicFrameworkSession {
 
     private static void readSodaIdentity(MediaMetadata metadata, MusicPlayback.Snapshot snapshot) {
         try {
-            String uri = LyricSearch.shareId(metadata.getString(MediaMetadata.METADATA_KEY_MEDIA_URI));
+            String uri = "";
+            if (metadata.containsKey(MediaMetadata.METADATA_KEY_MEDIA_URI)) {
+                try { uri = LyricSearch.shareId(metadata.getString(MediaMetadata.METADATA_KEY_MEDIA_URI)); }
+                catch (RuntimeException invalidType) { snapshot.lyricInput |= 64; }
+            }
             String shared = LyricSearch.shareId(snapshot.mediaId);
-            String track = metadata.getString("track_id");
-            if (track == null && metadata.containsKey("track_id")) track = Long.toString(metadata.getLong("track_id"));
+            String track = null;
+            if (metadata.containsKey("track_id")) {
+                try { track = metadata.getString("track_id"); } catch (RuntimeException invalidType) { }
+                if (track == null) {
+                    try {
+                        long numeric = metadata.getLong("track_id");
+                        if (numeric > 0) track = Long.toString(numeric);
+                        else snapshot.lyricInput |= 256;
+                    } catch (RuntimeException unavailable) { snapshot.lyricInput |= 64; }
+                } else if (!track.matches("[0-9]{6,24}")) snapshot.lyricInput |= 256;
+            }
             String hint = track != null && track.matches("[0-9]{6,24}") ? track : "";
             String selected = uri.isEmpty() ? shared : uri;
             if ((!uri.isEmpty() && !shared.isEmpty() && !uri.equals(shared))
@@ -310,6 +324,7 @@ public final class MusicFrameworkSession {
                 snapshot.lyricInput |= 16;
                 return;
             }
+            if ((snapshot.lyricInput & 64) != 0 && selected.isEmpty() && hint.isEmpty()) return;
             snapshot.qishuiTrack = selected.isEmpty() ? hint : selected;
             if (!selected.isEmpty()) snapshot.lyricInput |= 4;
             else if (!hint.isEmpty()) snapshot.lyricInput |= 8;

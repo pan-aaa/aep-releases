@@ -47,6 +47,13 @@ s-hunter-fresh-20261207/reference/*.json -text whitespace=cr-at-eol
 /.work/package-operations-workbook-20261125/profile_collection_links.py -text whitespace=cr-at-eol
 /HozonMultiWindow-app-enhance/out/CURRENT.json -text whitespace=cr-at-eol
 
+/HozonMultiWindow-app-enhance/out/multiwindow-full-stock30814-20261219-align-r2.apk filter=lfs diff=lfs merge=lfs -text
+/HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒*EP32*.aep filter=lfs diff=lfs merge=lfs -text
+/.work/build/l-adapt/261219-triple-align/EP41/out/s-hunter-v1.0.0-261219-triple-align.apk filter=lfs diff=lfs merge=lfs -text
+/.work/build/l-adapt/261219-triple-align/EP41/out/多窗口桌面-哪吒*S猎装*.aep filter=lfs diff=lfs merge=lfs -text
+/.work/build/l-adapt/261219-triple-align/L131/producer-r5/workspace/out/multiwindow-full-05.33.33-20261219-l131-r5.apk filter=lfs diff=lfs merge=lfs -text
+/.work/build/l-adapt/261219-triple-align/L131/producer-r5/workspace/out/多窗口桌面-哪吒*EP32*.aep filter=lfs diff=lfs merge=lfs -text
+
 # 2026-11-30 exact release-source snapshots; preserve raw pinned bytes
 /.work/package-operations-workbook-20261125/music-revision-collection-footer-ready/profile-collection-ledger.f131-ready.mjs -text whitespace=cr-at-eol
 /.work/package-operations-workbook-20261125/music-revision-collection-footer-ready/profile-collection-ledger.r121-ready.mjs -text whitespace=cr-at-eol

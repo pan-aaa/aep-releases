@@ -15,7 +15,7 @@ import static com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.*;
 final class OnlineLyricsFlow {
     private static final int NET=1, LRC=2, SODA=3, QQ=4, KG=5, KUWO=6, MOBILE=9;
     private static final int THRESHOLD=100;
-    private static final long ONLINE_MS=24000L;
+    private static final long ONLINE_MS=8000L;
     private static final String[] TAGS={"live","伴奏","翻唱","升调","降调","remix","dj","sped","slowed","ktv"};
     private static final Pattern MARK=Pattern.compile("\\[([0-9]{1,3}):([0-9]{1,2})(?:[.:]([0-9]{1,3}))?]");
     private static final Pattern WORD=Pattern.compile("</?[0-9]{1,3}:[0-9]{1,2}(?:[.:][0-9]{1,3})?>");
@@ -35,7 +35,7 @@ final class OnlineLyricsFlow {
         int platform=lyricPlatform(trace);
         String id=song.id;
         boolean net=song.source==8 || "com.netease.cloudmusic".equals(player) || "com.netease.cloudmusic.car".equals(player);
-        boolean trustedSoda=song.source==-1001 && "com.luna.music.car".equals(player);
+        boolean trustedSoda=sodaPlayer(player);
         boolean kuwo="cn.kuwo.player".equals(player) || "cn.kuwo.kwmusiccar".equals(player);
         if (NetaSessionLyrics.PACKAGE.equals(player) && id.indexOf(':')>0) {
             String source=id.substring(0,id.indexOf(':'));
@@ -49,6 +49,10 @@ final class OnlineLyricsFlow {
             if(id.startsWith("MUSIC_")) id=id.substring(6);
             direct=(net || kuwo) && id.matches("[1-9][0-9]{0,17}")?id:null;
         }
+    }
+
+    static boolean sodaPlayer(String player) {
+        return "com.luna.music".equals(player) || "com.luna.music.car".equals(player);
     }
 
     private int[] priority() {
@@ -116,9 +120,11 @@ final class OnlineLyricsFlow {
     }
 
     private static String normalized(String value) {
+        if(value==null) return "";
         return value.toLowerCase(Locale.ROOT).replaceAll("[\\s\\p{Z}\\p{P}\\p{Cf}]+","");
     }
     private static int tags(String value) {
+        if(value==null) return 0;
         String lower=value.toLowerCase(Locale.ROOT);
         int flags=lower.contains("现场")?1:0;
         for(int index=0;index<TAGS.length;index++) if(lower.contains(TAGS[index])) flags|=1<<index;
@@ -188,6 +194,17 @@ final class OnlineLyricsFlow {
         String value=row.optString(key,"");
         return value.length()<=512?value.trim():"";
     }
+    private static String idField(JSONObject row,String key) {
+        if(row==null) return "";
+        Object value=row.opt(key);
+        if(value instanceof String) return ((String)value).length()<=128?(String)value:"";
+        if(value instanceof Number) {
+            double number=((Number)value).doubleValue();
+            if(!Double.isNaN(number) && !Double.isInfinite(number) && number>0
+                    && number<=Long.MAX_VALUE && number==Math.rint(number)) return Long.toString(((Number)value).longValue());
+        }
+        return "";
+    }
     private static String singers(JSONObject row,String key,boolean all) {
         JSONArray names=row.optJSONArray(key);
         if(names==null) return "";
@@ -209,7 +226,19 @@ final class OnlineLyricsFlow {
         if(expected.isEmpty() || actual.isEmpty()) return 0;
         return expected.equals(actual)?equal:overlap(expected,actual)?partial:mismatch;
     }
+    static boolean versionsMatch(String expected,String candidate) { return tags(expected)==tags(candidate); }
+    static int candidateScore(String expectedTitle,String expectedArtist,long expectedDuration,
+                              String candidateTitle,String candidateArtist,long candidateDuration) {
+        int score=points(normalized(expectedTitle),normalized(candidateTitle),100,55,-80)
+                +points(normalized(expectedArtist),normalized(candidateArtist),70,45,-45);
+        if(expectedDuration>0 && candidateDuration>0) {
+            long delta=Math.abs(expectedDuration-candidateDuration);if(delta<0) delta=Long.MAX_VALUE;
+            score+=delta<=2000?35:delta<=5000?25:delta<=15000?5:-20;
+        }
+        return score;
+    }
     private JSONObject select(JSONArray rows,int kind) throws IOException {
+        cancel.scoreEvents=0;
         int count=rows==null?0:rows.length(), versions=0, invalid=0, below=0, best=-200, top=-200;
         int examined=Math.min(count,128);
         String wanted=normalized(title), singer=normalized(artist);
@@ -237,13 +266,13 @@ final class OnlineLyricsFlow {
                         invalid++; continue;
                     }
             }
-            if(tags(title)!=tags(name)) { versions++; continue; }
+            if(!versionsMatch(title,name)) { versions++; continue; }
             String candidate=normalized(name);
             if(candidate.isEmpty() || wanted.isEmpty()) { invalid++; continue; }
-            int score=points(wanted,candidate,100,55,-80)+points(singer,normalized(performer),70,45,-45);
-            if(track.durationMs>0 && duration>0) {
-                long delta=Math.abs(track.durationMs-duration);
-                score+=delta<=2000?35:delta<=5000?25:delta<=15000?5:-20;
+            int score=candidateScore(title,artist,track.durationMs,name,performer,duration);
+            if(cancel.scoreEvents<3) {
+                cancel.contract(58,score>=THRESHOLD?OfflineMusicDiagnostics.OK:OfflineMusicDiagnostics.REFUSED,
+                        index,score,THRESHOLD,1);cancel.scoreEvents++;
             }
             top=Math.max(top,score);
             if(score<THRESHOLD) { below++; continue; }
@@ -300,7 +329,7 @@ final class OnlineLyricsFlow {
                         if(entry!=null) tracks.put(child(child(entry,"entity"),"track"));
                     }
                 }
-                id=field(select(tracks,SODA),"id"); break;
+                row=select(tracks,SODA);id=idField(row,"id");if(id.isEmpty()) id=idField(row,"track_id");break;
             case KG: case MOBILE:
                 String suffix="";
                 if(source==MOBILE) {

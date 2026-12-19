@@ -10,7 +10,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
 import java.net.URLEncoder;
-import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -19,6 +18,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.net.ssl.HttpsURLConnection;
@@ -71,7 +71,7 @@ final class LyricSearch {
     private static final int MAX_LYRIC_CHARS = 64 * 1024;
     private static final int MAX_INPUT_CHARS = 256;
     private static final int MAX_QUERY_CHARS = 768;
-    private static final int MAX_RESULTS = 10;
+    private static final int MAX_RESULTS = 128;
     private static final int MAX_CACHE_ENTRIES = 48;
     private static final int MAX_CACHE_BYTES = 512 * 1024;
     private static final long POSITIVE_CACHE_MS = 6L * 60L * 60L * 1000L;
@@ -88,19 +88,14 @@ final class LyricSearch {
             "remastered", "remaster", "重制版", "重录版", "升调版", "降调版"
     };
     private static final String[][] VERSION_GROUPS = {
-            {"live", "liveversion", "现场", "现场版", "演唱会"},
-            {"cover", "coverversion", "翻唱", "翻唱版"},
-            {"dj"},
-            {"remix", "mix"},
-            {"karaoke", "instrumental", "伴奏", "纯音乐"},
-            {"demo", "试听版"},
-            {"remaster", "remastered", "重制版", "重录版"},
-            {"升调"}, {"降调"}, {"加速"}, {"慢速", "降速"}, {"女生版", "女声版"}, {"男生版", "男声版"}
+            {"live"}, {"现场"}, {"cover"}, {"翻唱"}, {"伴奏"}, {"升调"}, {"降调"},
+            {"remix"}, {"dj"}, {"sped"}, {"slowed"}, {"ktv"}
     };
 
     private static final Object CACHE_LOCK = new Object();
     private static final LinkedHashMap<String, CacheEntry> CACHE = new LinkedHashMap<String, CacheEntry>(16, 0.75f, true);
     private static int cacheBytes;
+    private static final ThreadLocal<AtomicBoolean> CANCELLATION = new ThreadLocal<AtomicBoolean>();
     private static final ProviderGate[] GATES = {null, null, new ProviderGate(250L), new ProviderGate(500L),
             new ProviderGate(400L), new ProviderGate(350L), new ProviderGate(350L), null, new ProviderGate(350L)};
     static { GATES[SOURCE_MOBILE] = GATES[SOURCE_KUGOU]; }
@@ -132,6 +127,16 @@ final class LyricSearch {
     }
 
     static Outcome find(android.content.Context application, String key, String title, String artist, String album, long durationMs, int request,
+            MusicPlayback.Snapshot snapshot, AtomicBoolean cancelled) {
+        CANCELLATION.set(cancelled);
+        try {
+            return findActive(application, key, title, artist, album, durationMs, request, snapshot);
+        } finally {
+            CANCELLATION.remove();
+        }
+    }
+
+    private static Outcome findActive(android.content.Context application, String key, String title, String artist, String album, long durationMs, int request,
             MusicPlayback.Snapshot snapshot) {
         diagnostic(request, 10, RESULT_STARTED, DETAIL_NONE);
 
@@ -169,13 +174,13 @@ final class LyricSearch {
         if (isInterrupted()) return finish(request, RESULT_CANCELLED, SOURCE_NONE, false, null);
         if (hit != null) {
             cachePut(key, hit, SystemClock.elapsedRealtime());
-            if (application != null) LyricFiles.save(application, key, hit, request);
+            if (application != null && !isInterrupted()) LyricFiles.save(application, key, hit, request);
             return finish(request, RESULT_SYNCED, online.provider, true, hit);
         }
         long now = SystemClock.elapsedRealtime();
         long deadline = now + TOTAL_BUDGET_MS;
         boolean qishui = online.origin.equals("soda");
-        String qishuiTrack = qishui ? online.direct : "";
+        String qishuiTrack = qishui ? online.sodaCandidate : "";
         if (isInterrupted()) return finish(request, RESULT_CANCELLED, SOURCE_NONE, false, null);
         Diagnostic.lyricTrace(request, 50, online.provider, now >= online.end ? 9 : online.errors > 0 ? 4 : 3,
                 online.errors, online.attempt);
@@ -214,6 +219,10 @@ final class LyricSearch {
         if (isInterrupted()) return finish(request, RESULT_CANCELLED, SOURCE_NONE, false, null);
         if (best != null) {
             boolean synced = best.payload.synchronizedLyrics;
+            if (synced) {
+                cachePut(key, best.payload.text, SystemClock.elapsedRealtime());
+                if (application != null && !isInterrupted()) LyricFiles.save(application, key, best.payload.text, request);
+            }
             return finish(request, synced ? RESULT_SYNCED : RESULT_PLAIN, best.source, synced, best.payload.text, !synced && retryable);
         }
         return finish(request, complete ? RESULT_NO_RESULT : RESULT_FAILED, SOURCE_NONE, false, null, retryable);
@@ -236,7 +245,8 @@ final class LyricSearch {
     }
 
     private static boolean isInterrupted() {
-        return Thread.currentThread().isInterrupted();
+        AtomicBoolean cancelled = CANCELLATION.get();
+        return Thread.currentThread().isInterrupted() || cancelled != null && cancelled.get();
     }
 
     private static String cleanField(String value) {
@@ -271,6 +281,7 @@ final class LyricSearch {
         int size = key.length() * 2 + (lyric == null ? 0 : lyric.length() * 2);
         if (size > MAX_CACHE_BYTES) return;
         synchronized (CACHE_LOCK) {
+            if (isInterrupted()) return;
             CacheEntry previous = CACHE.remove(key);
             if (previous != null) cacheBytes -= previous.bytes;
             while (CACHE.size() >= MAX_CACHE_ENTRIES || cacheBytes + size > MAX_CACHE_BYTES) {
@@ -307,9 +318,11 @@ final class LyricSearch {
     private static final class Online {
         final LyricMatch song;
         final int request;
-        final String origin, direct;
+        final String origin, direct, sodaCandidate;
         final long end = SystemClock.elapsedRealtime() + 24000L;
         final Map<String, HttpResponse> seen = new LinkedHashMap<String, HttpResponse>();
+        final java.util.Set<String> recovered = new java.util.HashSet<String>();
+        int recoveryCount;
         boolean retryable;
         int provider, errors, attempt;
 
@@ -342,6 +355,14 @@ final class LyricSearch {
             if (source.equals("kuwo")) id = id.replaceFirst("^MUSIC_", "");
             if (source.equals("soda")) direct = id.matches("[0-9]{6,24}") ? id : "";
             else direct = (source.equals("netease") || source.equals("kuwo")) && id.matches("[1-9][0-9]{0,18}") ? id : "";
+            boolean bare = source.equals("soda") && direct.isEmpty()
+                    && ("com.luna.music".equals(player) || "com.luna.music.car".equals(player))
+                    && (snapshot.lyricInput & (16 | 64 | 256)) == 0 && media.matches("[0-9]{19}")
+                    && !song.title.isEmpty() && !song.artist.isEmpty() && song.duration > 0;
+            sodaCandidate = bare ? media : source.equals("soda") ? direct : "";
+            Diagnostic.lyricTrace(request, 56, 0, direct.isEmpty() ? bare ? 2 : 0 : 1,
+                    snapshot.lyricInput, media.length(), sodaCandidate.length(), song.title.length(),
+                    song.artist.length(), bounded(song.duration / 1000));
         }
 
         int[] priority() {
@@ -408,8 +429,12 @@ final class LyricSearch {
             if (isInterrupted()) return HttpResponse.cancelled();
             HttpResponse previous = seen.get(key);
             if (previous != null) {
-                Diagnostic.lyricTrace(request, 46, source, phase, number, previous.status);
-                return previous;
+                int decision = recoveryDecision(previous, recovered.contains(key), recoveryCount, limit - SystemClock.elapsedRealtime());
+                Diagnostic.lyricTrace(request, 57, source, phase, number, decision, recoveryCount, previous.status, previous.failureKind);
+                if (decision != 1) {
+                    Diagnostic.lyricTrace(request, 46, source, phase, number, previous.status);
+                    return previous;
+                }
             }
             ProviderGate gate = GATES[source];
             long start = SystemClock.elapsedRealtime();
@@ -419,6 +444,7 @@ final class LyricSearch {
             else if (!gate.acquire(limit)) reply = isInterrupted() ? HttpResponse.cancelled()
                     : HttpResponse.failure(0, SystemClock.elapsedRealtime() >= limit ? 4 : 6);
             else {
+                if (previous != null) { recovered.add(key); recoveryCount++; }
                 reply = timedRequest(url, form, Math.min(limit, SystemClock.elapsedRealtime() + 4000L), source);
                 if (!reply.cancelled) gate.record(reply.status, reply.failureKind == 2 ? 0 : reply.failureKind);
             }
@@ -428,6 +454,8 @@ final class LyricSearch {
                 retryable |= reply.status == 0 || reply.status >= 500 || reply.status == 429 || reason == DETAIL_EMPTY_RESPONSE;
             }
             Diagnostic.lyricTrace(request, 43, source, phase, number, reply.status, reason, bounded(SystemClock.elapsedRealtime() - start));
+            Diagnostic.lyricTrace(request, 59, source, phase, number, reply.status, reply.failureKind,
+                    reply.body == null ? 0 : bounded(reply.body.length()), responseShape(reply.body));
             if (!reply.cancelled && reply.failureKind != 6) seen.put(key, reply);
             return reply;
         }
@@ -517,7 +545,7 @@ final class LyricSearch {
         private JSONObject pick(JSONArray rows, int type) {
             JSONObject winner = null;
             int best = -999, versions = 0, titles = 0, low = 0, unavailable = 0, plain = 0;
-            for (int index = 0; index < rows.length() && !isInterrupted() && SystemClock.elapsedRealtime() < end; index++) {
+            for (int index = 0; index < Math.min(MAX_RESULTS, rows.length()) && !isInterrupted() && SystemClock.elapsedRealtime() < end; index++) {
                 JSONObject item = rows.optJSONObject(index);
                 if (item == null) { unavailable++; continue; }
                 String name = item.optString("name", "");
@@ -553,7 +581,20 @@ final class LyricSearch {
                         artist = item.optString("artistName", item.optString("artist", ""));
                     }
                 }
-                int score = song.score(name, artist, duration);
+                int score = publicScore(song.title, song.artist, song.duration, name, artist, duration);
+                if (type == SOURCE_QISHUI && (song.score(name, artist, duration) < LyricMatch.MIN_SCORE
+                        || song.duration > 0 && duration > 0
+                        && absoluteDifference(song.duration, duration) > MAX_DURATION_DELTA_MS)) {
+                    low++;
+                    continue;
+                }
+                if (index < 3) {
+                    int titleScore = points(song.title, name, 100, 55, -80);
+                    int artistScore = points(song.artist, artist, 70, 45, -45);
+                    Diagnostic.lyricTrace(request, 58, provider, type, index, score, titleScore,
+                            artistScore, durationPoints(song.duration, duration),
+                            bounded(Math.abs(song.duration - duration)), name.length(), artist.length(), LyricMatch.MIN_SCORE);
+                }
                 if (score == LyricMatch.VERSION) versions++;
                 else if (score == LyricMatch.TITLE) titles++;
                 else if (score < LyricMatch.MIN_SCORE) low++;
@@ -590,7 +631,13 @@ final class LyricSearch {
             if (soda) {
                 if (!id.matches("[0-9]{6,24}")) return null;
                 JSONObject audio = shareAudio(body(qishuiUrl(id), "", 2), id);
-                if (audio == null) return null;
+                JSONObject identity = audio == null ? null : audio.optJSONObject("trackInfo");
+                if (identity == null) identity = audio;
+                if (!verifiedSoda(identity, id, song)) {
+                    Diagnostic.lyricTrace(request, 56, 1, 0, 1);
+                    return null;
+                }
+                Diagnostic.lyricTrace(request, 56, 1, 1, 1);
                 rows = array(audio.optJSONObject("lyrics"), "sentences");
             } else {
                 JSONObject root = json("https://www.kuwo.cn/openapi/v1/www/lyric/getlyric?musicId=" + encode(id), "", 2);
@@ -725,10 +772,6 @@ final class LyricSearch {
                 emitRejections(request, 33, batch.rejections);
                 if (batch.badResponse) { failure = DETAIL_BAD_RESPONSE; break; }
                 if (batch.candidates.isEmpty()) continue;
-                if (ambiguous(batch.candidates)) {
-                    diagnostic(request, 33, RESULT_REJECTED, 601);
-                    return null;
-                }
                 if (provider == SOURCE_LRCLIB) {
                     LyricChoice match = bestLrclibChoice(batch.candidates);
                     if (match == null) diagnostic(request, 35, RESULT_EMPTY_LYRICS, 0);
@@ -793,10 +836,12 @@ final class LyricSearch {
                     }
                     JSONObject envelope = index == 0 ? root.optJSONObject("seo_track") : root;
                     JSONObject track = envelope == null ? null : envelope.optJSONObject(index == 1 ? "trackInfo" : "track");
-                    if (track == null || !id.equals(track.optString("id")) || track.optLong("duration") <= 0) {
+                    if (!verifiedSoda(track, id, online.song)) {
+                        Diagnostic.lyricTrace(request, 56, 1, 0, index + 2);
                         diagnostic(request, 36, RESULT_REJECTED, index + 1);
                         continue;
                     }
+                    Diagnostic.lyricTrace(request, 56, 1, 1, index + 2);
                     int[] reasons = new int[6];
                     RankedCandidate candidate = qishuiCandidate(track, title, artist, album, duration, reasons);
                     if (candidate == null) {
@@ -1016,7 +1061,8 @@ final class LyricSearch {
         if (!(data instanceof JSONObject)) return null;
         JSONObject details = ((JSONObject) data).getJSONObject("loaderData").getJSONObject("track_page");
         JSONObject audio = details.getJSONObject("audioWithLyricsOption");
-        return expected.equals(details.optString("track_id", expected)) && expected.equals(audio.optString("track_id", expected)) ? audio : null;
+        return expected.equals(details.optString("track_id", ""))
+                && expected.equals(audio.optString("track_id", "")) ? audio : null;
     }
 
     private static LyricPayload sentences(JSONObject audio, long duration) throws org.json.JSONException {
@@ -1106,40 +1152,46 @@ final class LyricSearch {
     private static RankedCandidate rank(long id, String candidateTitle, String candidateArtist,
             String candidateAlbum, long candidateDurationMs, LyricPayload payload,
             String title, String artist, String album, long durationMs, int[] rejections) {
-        String titleScoreText = titleCore(mainTitle(candidateTitle));
-        String expectedTitle = titleCore(mainTitle(title));
-        int titleScore = titleSimilarity(expectedTitle, titleScoreText);
-        if (titleScore < 0) {
-            rejections[1]++;
-            return null;
-        }
         if (versionMismatch(title, candidateTitle)) {
             rejections[2]++;
             return null;
         }
-        int artistScore = artist.length() == 0 ? 0 : artistSimilarity(canonicalArtist(artist), canonicalArtist(candidateArtist));
+        int artistScore = points(artist, candidateArtist, 70, 45, -45);
         long difference = 0L;
-        int durationScore = 0;
         if (durationMs > 0L && candidateDurationMs > 0L) {
             difference = absoluteDifference(durationMs, candidateDurationMs);
             if (difference > MAX_DURATION_DELTA_MS) {
                 rejections[4]++;
                 return null;
             }
-            if (difference <= 2000L) durationScore = 35;
-            else if (difference <= 5000L) durationScore = 25;
-            else if (difference <= 15000L) durationScore = 5;
-            else durationScore = -20;
         }
-        int albumScore = album.length() == 0 ? 0 : similarity(normalize(album), normalize(candidateAlbum), 10, 6);
-        int identityScore = titleScore + artistScore + durationScore;
+        int identityScore = publicScore(title, artist, durationMs, candidateTitle, candidateArtist, candidateDurationMs);
         if (identityScore < 100) {
             rejections[artistScore < 0 ? 3 : 5]++;
             return null;
         }
-        int score = identityScore + albumScore;
         return new RankedCandidate(id, candidateTitle, candidateArtist, candidateAlbum,
-                candidateDurationMs, score, difference, payload);
+                candidateDurationMs, identityScore, difference, payload);
+    }
+
+    private static int publicScore(String title, String artist, long duration,
+            String candidateTitle, String candidateArtist, long candidateDuration) {
+        if (versionMismatch(title, candidateTitle)) return LyricMatch.VERSION;
+        return points(title, candidateTitle, 100, 55, -80)
+                + points(artist, candidateArtist, 70, 45, -45) + durationPoints(duration, candidateDuration);
+    }
+
+    private static int points(String expected, String actual, int exact, int partial, int mismatch) {
+        String left = normalize(expected), right = normalize(actual);
+        if (left.isEmpty() || right.isEmpty()) return 0;
+        if (left.equals(right)) return exact;
+        return left.contains(right) || right.contains(left) ? partial : mismatch;
+    }
+
+    private static int durationPoints(long expected, long actual) {
+        if (expected <= 0 || actual <= 0) return 0;
+        long delta = absoluteDifference(expected, actual);
+        return delta <= 2000L ? 35 : delta <= 5000L ? 25 : delta <= 15000L ? 5 : -20;
     }
 
     private static int similarity(String expected, String actual, int exact, int partial) {
@@ -1213,13 +1265,7 @@ final class LyricSearch {
 
     private static String normalize(String value) {
         if (value == null || value.length() == 0) return "";
-        String decomposed = Normalizer.normalize(value.toLowerCase(Locale.ROOT), Normalizer.Form.NFKD);
-        StringBuilder normalized = new StringBuilder(decomposed.length());
-        for (int index = 0; index < decomposed.length(); index++) {
-            char character = decomposed.charAt(index);
-            if (Character.isLetterOrDigit(character)) normalized.append(character);
-        }
-        return normalized.toString();
+        return value.toLowerCase(Locale.ROOT).replaceAll("[\\s\\p{Z}\\p{P}\\p{Cf}]+", "");
     }
 
     private static long absoluteDifference(long left, long right) {
@@ -1241,10 +1287,7 @@ final class LyricSearch {
     private static void sortCandidates(List<RankedCandidate> candidates) {
         Collections.sort(candidates, new Comparator<RankedCandidate>() {
             public int compare(RankedCandidate left, RankedCandidate right) {
-                if (left.score != right.score) return right.score - left.score;
-                if (left.durationDifferenceMs != right.durationDifferenceMs)
-                    return left.durationDifferenceMs < right.durationDifferenceMs ? -1 : 1;
-                return left.id < right.id ? -1 : left.id == right.id ? 0 : 1;
+                return Integer.compare(right.score, left.score);
             }
         });
     }
@@ -1374,6 +1417,43 @@ final class LyricSearch {
     private static int bounded(long value) {
         if (value < 0L) return 0;
         return (int) Math.min(value, 65535L);
+    }
+
+    private static int recoveryDecision(HttpResponse response, boolean alreadyRecovered, int count, long remaining) {
+        if (response.cancelled || response.body != null || response.failureKind == 3) return 0;
+        if (!(response.status == 0 && (response.failureKind == 1 || response.failureKind == 4)
+                || response.status == 200 && response.failureKind == 2
+                || response.status == 429 || response.status >= 500)) return 0;
+        if (alreadyRecovered) return 2;
+        if (count >= 2) return 3;
+        return remaining <= 1000L ? 4 : 1;
+    }
+
+    private static int responseShape(String body) {
+        if (body == null) return 0;
+        String text = body.trim();
+        if (text.isEmpty()) return 1;
+        char first = text.charAt(0);
+        return first == '{' ? 2 : first == '[' ? 3 : first == '<' ? 4 : 5;
+    }
+
+    private static boolean verifiedSoda(JSONObject track, String expected, LyricMatch song) {
+        if (track == null || !expected.equals(track.optString("id", ""))
+                || song.title.isEmpty() || song.artist.isEmpty() || song.duration <= 0) return false;
+        String name = track.optString("name", "");
+        String artist = joinArtists(track.optJSONArray("artists"));
+        long duration = track.optLong("duration");
+        if (name.isEmpty() || artist.isEmpty() || duration <= 0
+                || song.score(name, artist, duration) < LyricMatch.MIN_SCORE
+                || publicScore(song.title, song.artist, song.duration, name, artist, duration) < LyricMatch.MIN_SCORE) return false;
+        return qishuiCandidate(track, song.title, song.artist, "", song.duration, new int[6]) != null;
+    }
+
+    private static long numericId(String value) {
+        try {
+            long parsed = Long.parseLong(value);
+            return parsed > 0 ? parsed : 0;
+        } catch (NumberFormatException invalid) { return 0; }
     }
 
     private static final class ProviderGate {

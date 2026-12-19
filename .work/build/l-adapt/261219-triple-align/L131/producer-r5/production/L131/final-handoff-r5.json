@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "kind": "L131-r5-final-handoff",
+  "recordedAt": "2026-12-19 20:59:56 +08:00",
+  "freeze": {
+    "path": "E:/muwindown/.work/build/l-adapt/261219-triple-align/L131/producer-r5/production/L131/production-freeze-r5.json",
+    "sha256": "B5D5BD08753E8C729C34CE8AD631D0DEFE3C43E08E220C3374AC9E53C9FDD445"
+  },
+  "launcher": {
+    "path": "E:/muwindown/.work/build/l-adapt/261219-triple-align/L131/launch_l131_r5.py",
+    "sha256": "64239DD9274876654CD0CFFBA1B68DF6F4B2DA5FF6E62A11938FC69900A2EAE1"
+  },
+  "outer": {
+    "status": "completed",
+    "exitCode": 0,
+    "evidence": "single r5 launch session reached terminal completion without wrapper error"
+  },
+  "runner": {
+    "entry": "E:/muwindown/.work/build/l-adapt/261219-triple-align/L131/launch_l131_r5.py",
+    "status": "completed",
+    "exitCode": 0,
+    "producerPid": 18264,
+    "startedAt": "2026-12-19T20:34:53.977896+08:00",
+    "completedAt": "2026-12-19T20:53:22.573565+08:00",
+    "producerExitCode": 0
+  },
+  "lock": {
+    "path": "E:/muwindown/.work/build/l-adapt/261219-triple-align/L131/producer-r5/workspace/.work/release-l131-r5/build-work/aep-build.lock",
+    "receiptReleasedLockToVerify": true,
+    "recipeAcquireRelease": true,
+    "postbuildAcquireReleaseProbe": true,
+    "fileRetainedAsEvidence": true
+  },
+  "processScope": {
+    "query": "r5 stage/audit/work paths with build_aep/check_apk/aep/apktool/apksigner/zipalign",
+    "activeCountAfterCompletion": 0
+  },
+  "artifacts": [
+    {"kind": "final-apk", "path": "E:/muwindown/.work/build/l-adapt/261219-triple-align/L131/producer-r5/workspace/out/multiwindow-full-05.33.33-20261219-l131-r5.apk", "bytes": 207763690, "sha256": "3471576927A16F05B4C2708802E7E2A09E1D9534FC1A560B0C9F2A6B660589F9"},
+    {"kind": "release-record", "path": "E:/muwindown/.work/build/l-adapt/261219-triple-align/L131/producer-r5/workspace/out/multiwindow-full-05.33.33-20261219-l131-r5.json", "bytes": 2195839, "sha256": "1BEA740E9E5F6D7B773F3B82204B3FDE31FEBE01AB3107C4D4710674CF290CE0"},
+    {"kind": "aep-index", "path": "E:/muwindown/.work/build/l-adapt/261219-triple-align/L131/producer-r5/workspace/out/multiwindow-full-05.33.33-20261219-l131-r5.aep.json", "bytes": 1235, "sha256": "0F7151269CCDC66475292510B27E1824C13E2EC8FF1A265031028472A2CE24F9"},
+    {"kind": "final-aep", "path": "E:/muwindown/.work/build/l-adapt/261219-triple-align/L131/producer-r5/workspace/out/多窗口桌面-哪吒 L（EP32）-V1.3.1-一-2026-1219-2034.aep", "bytes": 207770513, "sha256": "6C1029C657514783E6007594994F9918BAB02A1114419AA183CC01575841EDD4"}
+  ],
+  "runtimeVerified": false,
+  "consumerRelease": {
+    "status": "released",
+    "writer": "L131 r5 producer",
+    "releasedAt": "2026-12-19 20:59:56 +08:00",
+    "retained": ["four final artifacts", "producer-output.json", "build.exit.json", "raw stdout/stderr"]
+  }
+}

@@ -10,7 +10,6 @@ import org.json.JSONObject;
 import org.json.JSONTokener;
 
 public final class TrafficSignals {
-    private static final long TTL = 5000;
     private static final Pattern FIELD = Pattern.compile(
             "[ \\t\\r\\n]*\"([a-zA-Z0-9_]+)\"[ \\t\\r\\n]*:[ \\t\\r\\n]*-?(?:0|[1-9][0-9]*)[ \\t\\r\\n]*([,}])");
     private final int[] car = new int[4];
@@ -19,7 +18,7 @@ public final class TrafficSignals {
     private long[] expiry = new long[4];
     private long[] countdownEnd = new long[4];
     private int inconsistent;
-    private long lastStamp, streamDeadline;
+    private long lastStamp, lastArrival;
     private boolean navigation, hasPoint, cleared;
     private double longitude, latitude;
     String reason = "start";
@@ -43,7 +42,7 @@ public final class TrafficSignals {
         Arrays.fill(expiry, 0);
         Arrays.fill(countdownEnd, 0);
         inconsistent = 0;
-        lastStamp = streamDeadline = 0;
+        lastStamp = lastArrival = 0;
         navigation = hasPoint = cleared = false;
     }
 
@@ -92,7 +91,7 @@ public final class TrafficSignals {
     public boolean receive(String json, int count, boolean clear, boolean navigating, double lon, double lat,
                            long stamp, long wall, long now) {
         boolean empty = clear || count == 0;
-        if (stamp <= 0 || stamp < lastStamp || stamp > wall || wall - stamp >= TTL
+        if (stamp <= 0 || stamp < lastStamp || stamp > wall
                 || stamp == lastStamp && (!empty || cleared)) return reject("stale");
         int[] next = new int[4];
         long[] ends = new long[4];
@@ -100,6 +99,7 @@ public final class TrafficSignals {
         int mismatch = 0;
         long arrival = now - (wall - stamp);
         if (!clear) {
+            Arrays.fill(ends, Long.MAX_VALUE);
             if (json == null || json.length() > 8192 || count < 0 || count > 4) return reject("size");
             if (!validFrame(json, count)) return reject("format_or_count");
             try {
@@ -121,8 +121,8 @@ public final class TrafficSignals {
                     if (rawEnd != null && !(rawEnd instanceof Long || rawEnd instanceof Integer)) return reject("end");
                     long end = item.optLong("curEndTime", 0);
                     if (end < 0) return reject("end");
-                    long duration = end > 0 ? end - stamp : seconds == 0 ? TTL : seconds * 1000L;
-                    ends[slot] = arrival + Math.min(TTL, duration);
+                    long duration = end > 0 ? end - stamp : seconds * 1000L;
+                    if (end > 0 || seconds > 0) ends[slot] = arrival + duration;
                     if (seconds > 0 && duration > (seconds - 1) * 1000L && duration <= seconds * 1000L)
                         clocks[slot] = arrival + duration;
                     else if (seconds > 0) mismatch |= 1 << slot;
@@ -130,13 +130,12 @@ public final class TrafficSignals {
                 }
             } catch (JSONException malformed) { return reject("json"); }
         }
-        boolean restarted = !empty && hasPoint && now >= streamDeadline;
         boolean moved = hasPoint && (lon != longitude || lat != latitude);
-        boolean changed = lastStamp != 0 && (navigation != navigating || !empty && (cleared || restarted || moved));
+        boolean changed = lastStamp != 0 && (navigation != navigating || !empty && (cleared || moved));
         if (!empty) { hasPoint = true; longitude = lon; latitude = lat; }
         cleared = empty;
-        reason = restarted ? "stream_restart" : changed ? "junction_reset" : empty ? "clear" : "snapshot";
-        streamDeadline = arrival + TTL;
+        reason = changed ? "junction_reset" : empty ? "clear" : "snapshot";
+        lastArrival = arrival;
         lastStamp = stamp;
         navigation = navigating;
         map = next;
@@ -149,24 +148,26 @@ public final class TrafficSignals {
     String mapObservation(long now) {
         if (lastStamp == 0) return "地图增强灯态 · 等待广播";
         if (cleared) return "地图增强灯态 · 已清屏";
-        if (now >= streamDeadline) return "地图增强灯态 · 已断流";
-        for (long end : expiry) {
-            if (end > now) return "地图增强灯态 · " + ((now - streamDeadline + TTL) / 1000) + " 秒前收到";
+        for (int slot = 0; slot < 4; slot++) {
+            if (active(slot, now)) {
+                return "地图增强灯态 · " + Math.max(0, now - lastArrival) / 1000 + " 秒前收到";
+            }
         }
         return "地图增强灯态 · 当前相位已结束";
     }
 
+    private boolean active(int slot, long now) {
+        return map[slot] != 0 && (expiry[slot] == Long.MAX_VALUE || now < expiry[slot]);
+    }
+
     String decision(long now) {
-        int phase = 0, stream = 0, knownCar = 0;
+        int phase = 0, knownCar = 0;
         for (int slot = 0; slot < 4; slot++) {
             int bit = 1 << slot;
-            if (map[slot] != 0 && now >= expiry[slot]) {
-                if (expiry[slot] < streamDeadline) phase |= bit;
-                else stream |= bit;
-            }
+            if (map[slot] != 0 && !active(slot, now)) phase |= bit;
             if (known[slot]) knownCar |= bit;
         }
-        return " mismatch=" + inconsistent + " phaseEnd=" + phase + " streamEnd=" + stream
+        return " mismatch=" + inconsistent + " phaseEnd=" + phase + " streamEnd=0"
                 + " carEnd=0 noFusion=0 carPolicy=property carKnown=" + knownCar;
     }
 
@@ -174,7 +175,7 @@ public final class TrafficSignals {
         int[] result = new int[4];
         for (int slot = 0; slot < 4; slot++) {
             int vehicle = mode != 2 ? car[slot] : 0;
-            int light = mode != 3 && now < expiry[slot] ? map[slot] : 0;
+            int light = mode != 3 && active(slot, now) ? map[slot] : 0;
             if (light == 0 || mode == 1 && vehicle != 0) result[slot] = vehicle;
             else {
                 long remaining = countdownEnd[slot] - now;
@@ -188,8 +189,10 @@ public final class TrafficSignals {
     long delay(long now) {
         long wake = Long.MAX_VALUE;
         for (int slot = 0; slot < 4; slot++) {
-            if (expiry[slot] <= now) continue;
-            wake = Math.min(wake, expiry[slot]);
+            if (expiry[slot] != Long.MAX_VALUE) {
+                if (expiry[slot] <= now) continue;
+                wake = Math.min(wake, expiry[slot]);
+            }
             long remaining = countdownEnd[slot] - now;
             if (remaining > 0) wake = Math.min(wake, now + 1 + (remaining - 1) % 1000);
         }

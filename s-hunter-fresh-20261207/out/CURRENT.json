@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "successfulBuilds": [
+    {
+      "baseTarget": {
+        "target": "ep41-05.31.85",
+        "stockApkSha256": "b082f987a9004ec30de6f96af04e8b912612f507540b63fe3ea4d710da96a02e"
+      },
+      "profile": "s-hunter-fresh-r1",
+      "buildId": "s-hunter-v1.0.0-release-261214-01",
+      "releaseTarget": "s-hunter-fresh-r1",
+      "vehicleEvidence": "docs/builds/261214-01/device-validation-ep41-20261214.md",
+      "enhancementId": "com.hozonauto.multiwindow.s-shootingbrake",
+      "artifacts": [
+        {
+          "kind": "AEP",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\release-261214-01\\多窗口桌面-哪吒 S猎装（EP41）-V1.0.0-一-2026-1214-0909.aep",
+          "source": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\release-261214-01\\多窗口桌面-哪吒 S猎装（EP41）-V1.0.0-一-2026-1214-0909.aep",
+          "size": 191946124,
+          "sha256": "818ed3c39f712e9a0eabe739d1884135befcc6702c97e2813f1f4625925e65b8"
+        },
+        {
+          "kind": "APK",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\release-261214-01\\s-hunter-v1.0.0-release-261214-01.apk",
+          "source": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\release-261214-01\\s-hunter-v1.0.0-release-261214-01.apk",
+          "size": 191940264,
+          "sha256": "b597acaea0788e3c4dc1f897fc69f3d873c43d42356906ef690cc9e664e8cfde"
+        },
+        {
+          "kind": "JSON",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\release-261214-01\\s-hunter-v1.0.0-release-261214-01.json",
+          "source": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\release-261214-01\\s-hunter-v1.0.0-release-261214-01.json",
+          "size": 2310382,
+          "sha256": "ea1b77762220611b38c1f4794c7af21b3dabea6162a1dbc10b92db04ef0c99de"
+        },
+        {
+          "kind": "AEPJSON",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\release-261214-01\\s-hunter-v1.0.0-release-261214-01.aep.json",
+          "source": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\release-261214-01\\s-hunter-v1.0.0-release-261214-01.aep.json",
+          "size": 1248,
+          "sha256": "895fc7ff30f11973a085e0fdd5724bbc029f9ad03c70d2a8070d57dbb17e852d"
+        }
+      ],
+      "accepted": true,
+      "testOnly": false,
+      "successfulAt": "2026-12-14T09:19:15+08:00",
+      "formalAcceptance": true,
+      "VINIssuanceAdmission": true,
+      "receptionStatus": "客户发码制品已登记，驻车导入与启动核对通过，完整功能待复测",
+      "vehicleStatus": "EP41 车4：驻车导入成功，增强已生效，挂载 APK 摘要与本地修复包一致；未完成完整功能矩阵复测",
+      "runtimeVerified": false,
+      "vehicleTested": true,
+      "vehicleAccepted": false,
+      "installed": true,
+      "published": false,
+      "reception": {
+        "path": "E:\\muwindown\\s-hunter-fresh-20261207\\docs\\builds\\261214-01\\README.md",
+        "sha256": "b53b1343f1e74ef1f9b3335c61ab331ef872e4482302f5b0daa6e2eee864e63d"
+      }
+    },
+    {
+      "baseTarget": {
+        "target": "ep41-05.31.85",
+        "stockApkSha256": "b082f987a9004ec30de6f96af04e8b912612f507540b63fe3ea4d710da96a02e"
+      },
+      "profile": "s-hunter-fresh-sr-r1",
+      "buildId": "s-hunter-sr-v1.0.0-261214-01",
+      "releaseTarget": "s-hunter-fresh-sr-r1",
+      "enhancementId": "com.hozonauto.multiwindow.s-shootingbrake.sr",
+      "artifacts": [
+        {
+          "kind": "APK",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-261214-01\\s-hunter-sr-v1.0.0-261214-01.apk",
+          "source": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-261214-01\\s-hunter-sr-v1.0.0-261214-01.apk",
+          "size": 191825576,
+          "sha256": "663ab4124a445b6751e1550bc2945cf5639821c08e66f95079471af1d3ba0753"
+        },
+        {
+          "kind": "AEP",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-261214-01\\多窗口桌面-哪吒 S猎装（EP41）-V1.0.0-SR-2026-1214-1914.aep",
+          "source": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-261214-01\\多窗口桌面-哪吒 S猎装（EP41）-V1.0.0-SR-2026-1214-1914.aep",
+          "size": 191830719,
+          "sha256": "d30c3c08e86f320b86558970a194e6670a1d2865a9060dee94db234e99bfdedd"
+        },
+        {
+          "kind": "JSON",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-261214-01\\s-hunter-sr-v1.0.0-261214-01.json",
+          "source": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-261214-01\\s-hunter-sr-v1.0.0-261214-01.json",
+          "size": 2299210,
+          "sha256": "92fc83d18c51e5bc35e01e34e5a2422e306efc57174b0072ebaff28275b13a14"
+        },
+        {
+          "kind": "AEPJSON",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-261214-01\\s-hunter-sr-v1.0.0-261214-01.aep.json",
+          "source": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-261214-01\\s-hunter-sr-v1.0.0-261214-01.aep.json",
+          "size": 1245,
+          "sha256": "e0fa24abc0ee2e8ea9c93da3fdceb007921e2553e1a7a7eaa5b3b7bef3427abf"
+        }
+      ],
+      "accepted": true,
+      "testOnly": false,
+      "successfulAt": "2026-12-14T19:14:15+08:00",
+      "formalAcceptance": true,
+      "VINIssuanceAdmission": true,
+      "receptionStatus": "四件同件接收，按用户确认开放 SR 专版独立 VIN 签发，实车待验",
+      "vehicleStatus": "EP41 SR专版未实车验证",
+      "runtimeVerified": false,
+      "vehicleTested": false,
+      "vehicleAccepted": false,
+      "installed": false,
+      "published": false,
+      "reception": {
+        "path": "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\build\\s\\sr-check\\receipt.json",
+        "sha256": "9ffe3e70aaf1a47c7a52d70f3104724e0c5bbec8d8baf3ed4d4b8f8c818684dc"
+      }
+    },
+    {
+      "baseTarget": {
+        "target": "ep41-05.31.85",
+        "stockApkSha256": "b082f987a9004ec30de6f96af04e8b912612f507540b63fe3ea4d710da96a02e"
+      },
+      "profile": "s-hunter-fresh-r1",
+      "releaseTarget": "s-hunter-fresh-r1",
+      "buildId": "s-hunter-v1.0.0-test-261217-joint-r1",
+      "enhancementId": "com.hozonauto.multiwindow.s-shootingbrake",
+      "artifacts": [
+        {
+          "kind": "APK",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\test-261217-joint\\s-hunter-v1.0.0-test-261217-joint-r1.apk",
+          "source": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\test-261217-joint\\s-hunter-v1.0.0-test-261217-joint-r1.apk",
+          "size": 192054952,
+          "sha256": "1cee04eb8c469e887a66ec177c7ed0678c1a3785ff53dcaefb869ec29ef00ce5"
+        },
+        {
+          "kind": "JSON",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\test-261217-joint\\s-hunter-v1.0.0-test-261217-joint-r1.json",
+          "source": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\test-261217-joint\\s-hunter-v1.0.0-test-261217-joint-r1.json",
+          "size": 2315741,
+          "sha256": "92449cdab5e289b32705722f8d20349ed7269cb0e739e33ace84a7d9f848d85c"
+        },
+        {
+          "kind": "AEP",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\test-261217-joint\\多窗口桌面-哪吒 S猎装（EP41）-V1.0.0-一-2026-1217-0810.aep",
+          "source": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\test-261217-joint\\多窗口桌面-哪吒 S猎装（EP41）-V1.0.0-一-2026-1217-0810.aep",
+          "size": 192061332,
+          "sha256": "79124963ce689ddaa929f68449f6021e57883addf06125ab59012535f71757d3"
+        },
+        {
+          "kind": "AEPJSON",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\test-261217-joint\\s-hunter-v1.0.0-test-261217-joint-r1.aep.json",
+          "source": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\test-261217-joint\\s-hunter-v1.0.0-test-261217-joint-r1.aep.json",
+          "size": 1251,
+          "sha256": "262a18d2cf36996f05efad523fb7b6cbe9c3977ea2eed120ceaa1afd953a3ef6"
+        }
+      ],
+      "accepted": false,
+      "testOnly": false,
+      "VINIssuanceAdmission": false,
+      "formalAcceptance": false,
+      "runtimeVerified": false,
+      "vehicleTested": false,
+      "installed": false,
+      "published": false,
+      "vehicleAccepted": false,
+      "successfulAt": "2026-12-17T08:59:15.662997+08:00",
+      "enhancementRevision": "V1.0.0-一",
+      "receptionStatus": "本轮离线同件测试接收；未正式验收，禁止签发，车端待验",
+      "vehicleStatus": "未执行本轮设备安装、运行或功能验收",
+      "reception": {
+        "path": "E:\\muwindown\\.work\\build\\joint\\261217-intake\\S_EP41\\independent-same-four-reception.json",
+        "sha256": "203ca7eaf94355caabf77ba15e02e97e3f211037ab1b820744c373ef97e25359"
+      },
+      "ledgerSha256AtCommit": "b2f944d38afdcd5c08c82883cd9076b48c5ac2886c75165e4bba8632ddcf59df"
+    }
+  ],
+  "retiredBuilds": [
+    {
+      "baseTarget": {
+        "target": "ep41-05.31.85",
+        "stockApkSha256": "b082f987a9004ec30de6f96af04e8b912612f507540b63fe3ea4d710da96a02e"
+      },
+      "profile": "s-hunter-fresh-r1",
+      "buildId": "s-hunter-r8-test-r1-20261208-090000",
+      "enhancementId": "com.hozonauto.multiwindow.s-shootingbrake",
+      "artifacts": [
+        {
+          "kind": "APK",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-naming-music-r1\\s-hunter-r8-test-r1-20261208-090000.apk",
+          "source": "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\release-20261208-r8-test-r1\\out\\s-hunter-r8-test-r1-20261208-090000.apk",
+          "size": 191862440,
+          "sha256": "9ae84d2a5688efc1a75290428f953b72215f26d9603fe181a9fa9fb2d46c029e"
+        },
+        {
+          "kind": "AEP",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-naming-music-r1\\多窗口桌面-哪吒S猎装-重适配测试r1-2026-1208-0852.aep",
+          "source": "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\release-20261208-r8-test-r1\\out\\多窗口桌面-哪吒S猎装-重适配测试r1-2026-1208-0852.aep",
+          "size": 191867155,
+          "sha256": "88ca986b3bc0251970b44ddafdefb9ca5abd841bb218002fcdf280884e2119e0"
+        },
+        {
+          "kind": "JSON",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-naming-music-r1\\s-hunter-r8-test-r1-20261208-090000.json",
+          "source": "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\release-20261208-r8-test-r1\\out\\s-hunter-r8-test-r1-20261208-090000.json",
+          "size": 282,
+          "sha256": "018cab1b39a6730f01603558ee6545fcf123236c6f58896af2f803c7b8839096"
+        },
+        {
+          "kind": "AEPJSON",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-naming-music-r1\\s-hunter-r8-test-r1-20261208-090000.aep.json",
+          "source": "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\release-20261208-r8-test-r1\\out\\s-hunter-r8-test-r1-20261208-090000.aep.json",
+          "size": 1246,
+          "sha256": "08a42d7b0860693c699278ad0e84509f36785702e571e23f3fc54b28e745dc00"
+        }
+      ],
+      "accepted": false,
+      "testOnly": false,
+      "successfulAt": "2026-12-08T13:26:19.051643+08:00",
+      "formalAcceptance": false,
+      "VINIssuanceAdmission": false,
+      "receptionStatus": "待发行/未接入；用户实测增强失败，待排查；正式验收未通过，禁止签发",
+      "vehicleStatus": "用户实测：原码可用/无输入提示，但增强失败；导入、挂载及功能未通过验收",
+      "runtimeVerified": false,
+      "vehicleTested": false,
+      "vehicleAccepted": false,
+      "installed": false,
+      "published": false,
+      "reception": {
+        "path": "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\tool-integration-20261208-r1\\offline-intake.json",
+        "sha256": "e79bedb08acb01f13e6bff13dd717f54ed06ad7df3bf2d2fc54288b85f9f18d3"
+      }
+    },
+    {
+      "baseTarget": {
+        "target": "ep41-05.31.85",
+        "stockApkSha256": "b082f987a9004ec30de6f96af04e8b912612f507540b63fe3ea4d710da96a02e"
+      },
+      "profile": "s-hunter-fresh-r1",
+      "buildId": "s-hunter-crash-id-r2-20261208",
+      "enhancementId": "com.hozonauto.multiwindow.s-shootingbrake",
+      "artifacts": [
+        {
+          "kind": "AEP",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-naming-music-r2\\多窗口桌面-哪吒S猎装-重适配测试r2-2026-1208-1705.aep",
+          "source": "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\release-20261208-crash-id-r2\\out\\多窗口桌面-哪吒S猎装-重适配测试r2-2026-1208-1705.aep",
+          "size": 191867135,
+          "sha256": "fe8cadca0d1fb54d678cf8ec69069fbc0341735c1c373cb5213fd75c2b4c0521"
+        },
+        {
+          "kind": "AEPJSON",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-naming-music-r2\\s-hunter-crash-id-r2-20261208.aep.json",
+          "source": "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\release-20261208-crash-id-r2\\out\\s-hunter-crash-id-r2-20261208.aep.json",
+          "size": 1240,
+          "sha256": "04e05b7a7a7d3336c5ab88c50d6cc5c0045098f88ff2cf5c3a3dfacd7881ba34"
+        },
+        {
+          "kind": "APK",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-naming-music-r2\\s-hunter-crash-id-r2-20261208.apk",
+          "source": "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\release-20261208-crash-id-r2\\out\\s-hunter-crash-id-r2-20261208.apk",
+          "size": 191862440,
+          "sha256": "8538adf2dce124f8b3d742762637801285d1f713f9060d65673a71cb7fae0c6a"
+        },
+        {
+          "kind": "JSON",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-naming-music-r2\\s-hunter-crash-id-r2-20261208.json",
+          "source": "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\release-20261208-crash-id-r2\\out\\s-hunter-crash-id-r2-20261208.json",
+          "size": 270,
+          "sha256": "27d14ae532e4d0c834fc6104ae5845a1bdb35afa64a33434f32d38d87ff8f97c"
+        }
+      ],
+      "accepted": false,
+      "testOnly": false,
+      "successfulAt": "2026-12-08T18:28:48.526584+08:00",
+      "formalAcceptance": false,
+      "VINIssuanceAdmission": false,
+      "receptionStatus": "待发行/未接入；r2缺ID修复离线检查通过，实车待验；未正式验收，禁止签发",
+      "vehicleStatus": "r2缺ID修复与诊断补齐已通过离线检查；车辆未连接，r2导入/挂载/功能及崩溃修复效果待验",
+      "runtimeVerified": false,
+      "vehicleTested": false,
+      "vehicleAccepted": false,
+      "installed": false,
+      "published": false,
+      "diagnosticScope": "本批SR/音乐目录、早期初始化、绘制及有界可导出诊断；源码/最终APK静态证明不代替车辆结果",
+      "reception": {
+        "path": "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\tool-integration-20261208-r2\\offline-intake.json",
+        "sha256": "835ade0e49eeefe457014f5ee5762c1a0b4864a0a4746a1a51ea51d6976bef03"
+      }
+    },
+    {
+      "baseTarget": {
+        "target": "ep41-05.31.85",
+        "stockApkSha256": "b082f987a9004ec30de6f96af04e8b912612f507540b63fe3ea4d710da96a02e"
+      },
+      "profile": "s-hunter-fresh-r1",
+      "buildId": "s-hunter-remote-npe-r3-20261209",
+      "enhancementId": "com.hozonauto.multiwindow.s-shootingbrake",
+      "artifacts": [
+        {
+          "kind": "APK",
+          "source": "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\crash-remote-dependency-20261209-control-r2\\release\\out\\s-hunter-remote-npe-r3-20261209.apk",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-naming-music-r3\\s-hunter-remote-npe-r3-20261209.apk",
+          "size": 191862440,
+          "sha256": "c67fbcfa1952a68a2888bc12690d43a381c56913dae9207d13e2f7feb6de7f2b"
+        },
+        {
+          "kind": "AEP",
+          "source": "E:\\muwindown\\.work\\crash-remote-dependency-recovery-20261209-r2\\attempt2\\output\\多窗口桌面-哪吒S猎装-重适配测试r3-2026-1209-1645.aep",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-naming-music-r3\\多窗口桌面-哪吒S猎装-重适配测试r3-2026-1209-1645.aep",
+          "size": 191867047,
+          "sha256": "1b81b2f10eb04c3cdecf3f229f2b06da27abbc934490e5a9c83d1ab524ddfc10"
+        },
+        {
+          "kind": "JSON",
+          "source": "E:\\muwindown\\.work\\crash-remote-dependency-recovery-20261209-r2\\attempt2\\output\\s-hunter-remote-npe-r3-20261209.json",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-naming-music-r3\\s-hunter-remote-npe-r3-20261209.json",
+          "size": 274,
+          "sha256": "25ca61c8e7aa2a50325d215561c98127637d2fdc1e010a88469b3ae48a641719"
+        },
+        {
+          "kind": "AEPJSON",
+          "source": "E:\\muwindown\\.work\\crash-remote-dependency-recovery-20261209-r2\\attempt2\\output\\s-hunter-remote-npe-r3-20261209.aep.json",
+          "path": "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-naming-music-r3\\s-hunter-remote-npe-r3-20261209.aep.json",
+          "size": 1242,
+          "sha256": "1cfc60ec10348e3dfd1f78189baf36bd0f7e5697b0ccbce27fef2cfede57d0ae"
+        }
+      ],
+      "successfulAt": "2026-12-10T00:36:49.309379+08:00",
+      "receptionStatus": "待发行/未接入；r3远端空指针隔离离线检查通过，实车待验；未正式验收，禁止签发",
+      "vehicleStatus": "r3远端空指针隔离与诊断离线通过；本批实车导入、挂载与功能待验",
+      "runtimeVerified": false,
+      "vehicleTested": false,
+      "installed": false,
+      "published": false,
+      "diagnosticScope": "远端Dependency异常隔离与可导出诊断；不新增色带、歌词或标准播放控制",
+      "reception": {
+        "path": "E:\\muwindown\\.work\\s-r3-collection-mainline-20261210\\receipt.json",
+        "sha256": "ddb827b21c896fe7b61f7af59aa95575f55525a77f778bddc513377698971791"
+      },
+      "accepted": false,
+      "testOnly": false,
+      "formalAcceptance": false,
+      "VINIssuanceAdmission": false,
+      "vehicleAccepted": false
+    }
+  ]
+}

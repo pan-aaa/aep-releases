@@ -305,7 +305,7 @@ public class RoadTestLog {
     public static final class Archive {
         private static volatile android.content.Context context;
         private static volatile long until;
-        private static final int LIMIT = 2 * 1024 * 1024;
+        private static final int LIMIT = 100 * 1024 * 1024;
         private static final AtomicLong missed = new AtomicLong();
         private static final AtomicLong failed = new AtomicLong();
         private static final AtomicLong sampled = new AtomicLong();
@@ -473,7 +473,7 @@ public class RoadTestLog {
             StringBuilder inventory = new StringBuilder("条目\t记录数\n");
             File[] files = records(dir);
             inventory.append("保留源目录 desktop-diagnostic，发现文件 ").append(files.length)
-                    .append("；合计目标最多10文件（含活动文件）、每文件2MiB、24小时淘汰，容量可能先淘汰。\n");
+                    .append("；合计目标最多10文件（含活动文件）、每文件100MiB、总上限1GiB、24小时淘汰，容量可能先淘汰。\n");
             int rejected = 0, total = 0;
             long historyLost = 0, historyFailed = 0, historySampled = 0;
             try (ZipOutputStream zip = new ZipOutputStream(new BufferedOutputStream(destination))) {
@@ -538,7 +538,7 @@ public class RoadTestLog {
                         + "\n当前模式 " + (remaining() > 0 ? "深度" : "普通") + "，深度剩余ms " + remaining()
                         + "，最近深度开始/截止wall_ms " + deepStartedWall + "/" + deepDeadlineWall
                         + "\n普通持续保留关键生命周期、终态、失败和状态变化；深度30分钟增加细节频率，可提前停止，进程重启恢复普通。两模式均有采样、队列和容量边界，不改变环境采集。"
-                        + "\n本地单文件2MiB、目标最多10文件、24小时筛选；logcat供实时关联，本地JSONL用diagnostic_seq关联logcat seq。"
+                        + "\n本地单文件100MiB、目标最多10文件（含活动文件）、总上限1GiB、24小时筛选；logcat供实时关联，本地JSONL用diagnostic_seq关联logcat seq。"
                         + "\n零条表示当前范围无保留记录。设置与异常是分类记录的子集。draw 表示控件绘制，实际屏幕效果需现场确认。")
                         .getBytes(StandardCharsets.UTF_8));
             }

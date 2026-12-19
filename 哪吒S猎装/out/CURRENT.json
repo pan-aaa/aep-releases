@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "successfulBuilds": [
+    {
+      "baseTarget": {
+        "target": "ep41-05.31.85",
+        "stockApkSha256": "b082f987a9004ec30de6f96af04e8b912612f507540b63fe3ea4d710da96a02e"
+      },
+      "profile": "s-shootingbrake",
+      "enhancementId": "com.hozonauto.multiwindow.s-shootingbrake",
+      "buildId": "s-shootingbrake-v100-20261202-195041-r1",
+      "accepted": true,
+      "successfulAt": "2026-12-02T20:29:35.182571+08:00",
+      "artifacts": [
+        {
+          "path": "out/1.0.0/s-shootingbrake-v100-20261202-195041-r1.apk",
+          "size": 191809192,
+          "sha256": "5884b227a30ecef8b1eddb99b51b37011064836552b57609d7bd8e2cb9c41e2c"
+        },
+        {
+          "path": "out/1.0.0/s-shootingbrake-v100-20261202-195041-r1.json",
+          "size": 290,
+          "sha256": "4b7f6a953fb94c315c95489a149c0dcb6be720b47334a23a561d3f4c8f879c70"
+        },
+        {
+          "path": "out/1.0.0/多窗口桌面-哪吒S猎装-猎装V1.0.0-2026-1202-1950.aep",
+          "size": 191813824,
+          "sha256": "3b260d85215176b709df07def0b00fd654a44ab2cdf24d3f9b585fd18020dd0c"
+        },
+        {
+          "path": "out/1.0.0/s-shootingbrake-v100-20261202-195041-r1.aep.json",
+          "size": 1245,
+          "sha256": "1698a871947a9f417dd5a8b5c529f77e3f62f8fff12951c8ca30d6be131f6c14"
+        }
+      ],
+      "reception": {
+        "path": "E:\\muwindown\\.work\\s-sr\\m5-main-acceptance.json",
+        "sha256": "9d7be8f308dcc2c3bc2a23a780fdbf5b4613ab52068dc743588c4a637cd65b02"
+      },
+      "finalLocation": {
+        "path": "E:\\muwindown\\.work\\s-sr\\m5-final-location.json",
+        "sha256": "7228ed5de5c0fd8628b808b288746c5b3a3ae094c09beede228fe0bebe76fffa"
+      },
+      "vehicleTested": false,
+      "fileDiagnosticsIncluded": false
+    },
+    {
+      "baseTarget": {
+        "target": "ep41-05.31.85",
+        "stockApkSha256": "b082f987a9004ec30de6f96af04e8b912612f507540b63fe3ea4d710da96a02e"
+      },
+      "profile": "s-shootingbrake",
+      "enhancementId": "com.hozonauto.multiwindow.s-shootingbrake",
+      "buildId": "s-shootingbrake-v100-filelog-20261202-204932-r1",
+      "accepted": true,
+      "successfulAt": "2026-12-02T22:15:14.359840+08:00",
+      "artifacts": [
+        {
+          "path": "out/1.0.0/s-shootingbrake-v100-filelog-20261202-204932-r1.apk",
+          "size": 191809192,
+          "sha256": "e62860e6a4e5e81c35478ce89816a7ba09d8d22085d12a410b9ca7c0bc43ed47"
+        },
+        {
+          "path": "out/1.0.0/s-shootingbrake-v100-filelog-20261202-204932-r1.json",
+          "size": 306,
+          "sha256": "7ac1bd353a237864a0e59311ab7eca1e131e26e681b2e8e2e869fca939aa799a"
+        },
+        {
+          "path": "out/1.0.0/多窗口桌面-哪吒S猎装-猎装V1.0.0-2026-1202-2049.aep",
+          "size": 191814072,
+          "sha256": "ca03bf3ff49a091db86bea51590696f4d6c66d1c4d0c8144d09f1857662ffc86"
+        },
+        {
+          "path": "out/1.0.0/s-shootingbrake-v100-filelog-20261202-204932-r1.aep.json",
+          "size": 1253,
+          "sha256": "90a4b2f3cf2383de08aa796430778a68eb5dadaae91481c362bb3e0e370b7c41"
+        }
+      ],
+      "reception": {
+        "path": "E:\\muwindown\\.work\\s-sr\\m6-main-acceptance.json",
+        "sha256": "31e11d6635cb204c2b77f28e864263d92f8d7c3cb3f5ded89f4f1287d60fa849"
+      },
+      "finalLocation": {
+        "path": "E:\\muwindown\\.work\\s-sr\\m6a-preview-repair\\b-final-location.json",
+        "sha256": "2ca07c66fec9dc1d2d45b984c3061f320e472710d642408c37a6132320d44218"
+      },
+      "vehicleTested": false,
+      "fileDiagnosticsIncluded": true,
+      "fileDiagnostics": "Mutwindown/s-desktop 三卷各10MiB；默认尝试落盘；OEM公共存储权限与实车未验"
+    },
+    {
+      "baseTarget": {
+        "target": "ep41-05.31.85",
+        "stockApkSha256": "b082f987a9004ec30de6f96af04e8b912612f507540b63fe3ea4d710da96a02e"
+      },
+      "profile": "s-shootingbrake",
+      "buildId": "s-shootingbrake-v100-buttoncollisionfix-20261203-174645-r1",
+      "enhancementId": "com.hozonauto.multiwindow.s-shootingbrake",
+      "artifacts": [
+        {
+          "path": "E:\\muwindown\\哪吒S猎装\\out\\1.0.0\\s-shootingbrake-v100-buttoncollisionfix-20261203-174645-r1.apk",
+          "size": 191809192,
+          "sha256": "25ae4676e5e1837da4e45dc38129bd9539c1e27ca002dcab02d3389898faa773",
+          "digestSource": "accepted-original-producer-record-and-result",
+          "source": "E:\\muwindown\\.work\\s-sr\\button-collision-fix-20261203\\out\\s-shootingbrake-v100-buttoncollisionfix-20261203-174645-r1.apk"
+        },
+        {
+          "path": "E:\\muwindown\\哪吒S猎装\\out\\1.0.0\\多窗口桌面-哪吒S猎装-猎装V1.0.0-2026-1203-1746.aep",
+          "size": 191814082,
+          "sha256": "19abf93e791ebc134b18f7fdf8897b7debf89be1150266f748660f9b52a89158",
+          "digestSource": "accepted-original-producer-record-and-result",
+          "source": "E:\\muwindown\\.work\\s-sr\\button-collision-fix-20261203\\out\\多窗口桌面-哪吒S猎装-猎装V1.0.0-2026-1203-1746.aep"
+        },
+        {
+          "path": "E:\\muwindown\\哪吒S猎装\\out\\1.0.0\\s-shootingbrake-v100-buttoncollisionfix-20261203-174645-r1.json",
+          "size": 2297978,
+          "sha256": "ca03711ef11b68d81812852c80861f4a7678510327958e28ac2c14fe338d0e20",
+          "digestSource": "accepted-original-producer-record-and-result",
+          "source": "E:\\muwindown\\.work\\s-sr\\button-collision-fix-20261203\\out\\s-shootingbrake-v100-buttoncollisionfix-20261203-174645-r1.json"
+        },
+        {
+          "path": "E:\\muwindown\\哪吒S猎装\\out\\1.0.0\\s-shootingbrake-v100-buttoncollisionfix-20261203-174645-r1.aep.json",
+          "size": 1264,
+          "sha256": "af624b76864bb78e643dd8ceac0f314f7201e9a0c09274f9934494a31082a5c2",
+          "digestSource": "accepted-original-producer-record-and-result",
+          "source": "E:\\muwindown\\.work\\s-sr\\button-collision-fix-20261203\\out\\s-shootingbrake-v100-buttoncollisionfix-20261203-174645-r1.aep.json"
+        }
+      ],
+      "accepted": true,
+      "successfulAt": "2026-12-03T19:58:43.976368+08:00",
+      "archiveRestoreVerified": false,
+      "baselineAssessed": false,
+      "activeBaseline": false,
+      "activeConsumers": [],
+      "reception": {
+        "path": "E:\\muwindown\\.work\\s-sr\\button-collision-fix-20261203\\mainline-final-acceptance.json",
+        "sha256": "75f2672953ff38da6faaf7eb2f64cc9cd67258cc9443461c25c5d4c3c7fa147e"
+      },
+      "ledgerSha256AtCommit": "76a55375ed51ba89f792309d435ae7a4cd3cf0eb2004a11810aa4face37f8244"
+    },
+    {
+      "baseTarget": {
+        "target": "ep41-05.31.85",
+        "stockApkSha256": "b082f987a9004ec30de6f96af04e8b912612f507540b63fe3ea4d710da96a02e"
+      },
+      "profile": "s-shootingbrake",
+      "buildId": "s-shootingbrake-v100-music-logcat-sampling-icons-20261204-131302-r1",
+      "enhancementId": "com.hozonauto.multiwindow.s-shootingbrake",
+      "artifacts": [
+        {
+          "path": "E:\\muwindown\\哪吒S猎装\\out\\1.0.0\\s-shootingbrake-v100-music-logcat-sampling-icons-20261204-131302-r1.apk",
+          "source": "E:\\muwindown\\.work\\s-sr\\music-logcat-sampling-icons-20261204\\out\\s-shootingbrake-v100-music-logcat-sampling-icons-20261204-131302-r1.apk",
+          "size": 192252343,
+          "sha256": "270da972799a541a5194e1d31d8fa2e89be7f2291a22d02f670f7efaf5f2c5ac",
+          "digestSource": "mainline-accepted-original-producer-and-same-apk-proof"
+        },
+        {
+          "path": "E:\\muwindown\\哪吒S猎装\\out\\1.0.0\\s-shootingbrake-v100-music-logcat-sampling-icons-20261204-131302-r1.json",
+          "source": "E:\\muwindown\\.work\\s-sr\\music-logcat-sampling-icons-20261204\\out\\s-shootingbrake-v100-music-logcat-sampling-icons-20261204-131302-r1.json",
+          "size": 2336770,
+          "sha256": "20e95d40bef7924553959f3f055796e4ff5342217b33e9e234f750e1ea76dbbb",
+          "digestSource": "mainline-accepted-original-producer-and-same-apk-proof"
+        },
+        {
+          "path": "E:\\muwindown\\哪吒S猎装\\out\\1.0.0\\s-shootingbrake-v100-music-logcat-sampling-icons-20261204-131302-r1.aep.json",
+          "source": "E:\\muwindown\\.work\\s-sr\\music-logcat-sampling-icons-20261204\\out\\s-shootingbrake-v100-music-logcat-sampling-icons-20261204-131302-r1.aep.json",
+          "size": 1273,
+          "sha256": "38d7da2f565395ced83cdb16c7b59b97275d3d94a2ea6c0aca24d03429b23297",
+          "digestSource": "mainline-accepted-original-producer-and-same-apk-proof"
+        },
+        {
+          "path": "E:\\muwindown\\哪吒S猎装\\out\\1.0.0\\多窗口桌面-哪吒S猎装-猎装V1.0.0-2026-1204-1313.aep",
+          "source": "E:\\muwindown\\.work\\s-sr\\music-logcat-sampling-icons-20261204\\out\\多窗口桌面-哪吒S猎装-猎装V1.0.0-2026-1204-1313.aep",
+          "size": 192258106,
+          "sha256": "e3bd18ce4c66bce1ea458222f9d6a5c0f1186932eec6a468b3886d9fdc143259",
+          "digestSource": "mainline-accepted-original-producer-and-same-apk-proof"
+        }
+      ],
+      "accepted": true,
+      "successfulAt": "2026-12-04T16:07:26.445852+08:00",
+      "archiveRestoreVerified": false,
+      "baselineAssessed": false,
+      "activeBaseline": false,
+      "activeConsumers": [],
+      "reception": {
+        "path": "E:\\muwindown\\.work\\s-sr\\music-logcat-sampling-icons-20261204\\execution-delivery\\mainline-artifact-acceptance.json",
+        "sha256": "a9aec98258541fcad565ef23e322108bf97629e04a2e7ec117ff378d0c593978"
+      },
+      "vehicleTested": false,
+      "ARTVerified": false
+    },
+    {
+      "baseTarget": {
+        "target": "ep41-05.31.85",
+        "stockApkSha256": "b082f987a9004ec30de6f96af04e8b912612f507540b63fe3ea4d710da96a02e"
+      },
+      "profile": "s-shootingbrake",
+      "buildId": "s-shootingbrake-v100-l-parity-20261205-r4",
+      "enhancementId": "com.hozonauto.multiwindow.s-shootingbrake",
+      "artifacts": [
+        {
+          "path": "E:\\muwindown\\哪吒S猎装\\out\\1.0.0\\s-shootingbrake-v100-l-parity-20261205-r4.apk",
+          "source": "E:\\muwindown\\.work\\s-sr\\l-parity-20261205-r4\\out\\s-shootingbrake-v100-l-parity-20261205-r4.apk",
+          "size": 192306602,
+          "sha256": "c691a25ae5357ce414f452f9184f02d08804ccd35f8e0e78509b4ed9831b9469",
+          "kind": "APK"
+        },
+        {
+          "path": "E:\\muwindown\\哪吒S猎装\\out\\1.0.0\\s-shootingbrake-v100-l-parity-20261205-r4.json",
+          "source": "E:\\muwindown\\.work\\s-sr\\l-parity-20261205-r4\\out\\s-shootingbrake-v100-l-parity-20261205-r4.json",
+          "size": 2339944,
+          "sha256": "1da4fdbb8dec0c185763428b9f2088e810369a8fa0ca4f64fe2c487e4c747145",
+          "kind": "JSON"
+        },
+        {
+          "path": "E:\\muwindown\\哪吒S猎装\\out\\1.0.0\\多窗口桌面-哪吒S猎装-猎装V1.0.0-2026-1206-0024.aep",
+          "source": "E:\\muwindown\\.work\\s-sr\\l-parity-20261205-r4\\out\\多窗口桌面-哪吒S猎装-猎装V1.0.0-2026-1206-0024.aep",
+          "size": 192311488,
+          "sha256": "ca3ea32a4f2001b6cfa3cc444909714caacd2b188c81815d9274de82eb97f56c",
+          "kind": "AEP"
+        },
+        {
+          "path": "E:\\muwindown\\哪吒S猎装\\out\\1.0.0\\s-shootingbrake-v100-l-parity-20261205-r4.aep.json",
+          "source": "E:\\muwindown\\.work\\s-sr\\l-parity-20261205-r4\\out\\s-shootingbrake-v100-l-parity-20261205-r4.aep.json",
+          "size": 1247,
+          "sha256": "df57cb25ec62874c88f44127bb0c202cf07b87946aff6a2eb86561a40194fd32",
+          "kind": "AEPJSON"
+        }
+      ],
+      "accepted": false,
+      "successfulAt": "2026-12-06T00:56:22.625821+08:00",
+      "archiveRestoreVerified": false,
+      "baselineAssessed": false,
+      "activeBaseline": false,
+      "activeConsumers": [],
+      "reception": {
+        "path": "E:\\muwindown\\.work\\s-sr\\l-parity-20261205-r4\\execution-once-20261206\\execution-handoff.json",
+        "sha256": "4adda225bad841a4d491a05b0c0dd05b33d95869e4774f6964e5b3d4831250aa"
+      },
+      "ledgerSha256AtCommit": "47dbefc0bbbc49a4aff526ab5835ab39e000de0f73e6c900630ff6c2d9715103",
+      "vehicleTested": false,
+      "ARTVerified": false,
+      "runtimeVerified": false,
+      "allOriginalComponentsReviewed": false,
+      "installed": false,
+      "published": false
+    }
+  ],
+  "retiredBuilds": [
+    {
+      "baseTarget": {
+        "target": "ep41-05.31.85",
+        "stockApkSha256": "b082f987a9004ec30de6f96af04e8b912612f507540b63fe3ea4d710da96a02e"
+      },
+      "profile": "s-shootingbrake",
+      "buildId": "s-shootingbrake-v100-registerfix-20261203-084511-r1",
+      "enhancementId": "com.hozonauto.multiwindow.s-shootingbrake",
+      "artifacts": [
+        {
+          "path": "E:\\muwindown\\哪吒S猎装\\out\\1.0.0\\s-shootingbrake-v100-registerfix-20261203-084511-r1.apk",
+          "sha256": "8908d76aa362c5230bdb31d806f4b9c1c98728796465760262d9c6ece41215ed",
+          "size": 191809192,
+          "digestSource": "original-producer-record-and-result",
+          "source": "E:/muwindown/.work/s-sr/m7-out/s-shootingbrake-v100-registerfix-20261203-084511-r1.apk"
+        },
+        {
+          "path": "E:\\muwindown\\哪吒S猎装\\out\\1.0.0\\多窗口桌面-哪吒S猎装-猎装V1.0.0-2026-1203-0845.aep",
+          "sha256": "5b6aacedf9e4ad9535cbf1ab1c6021f5a26bb1d1c5fee3ab394fb608615e45c4",
+          "size": 191814075,
+          "digestSource": "original-producer-record-and-result",
+          "source": "E:/muwindown/.work/s-sr/m7-out/多窗口桌面-哪吒S猎装-猎装V1.0.0-2026-1203-0845.aep"
+        },
+        {
+          "path": "E:\\muwindown\\哪吒S猎装\\out\\1.0.0\\s-shootingbrake-v100-registerfix-20261203-084511-r1.json",
+          "sha256": "a3e18d63825e879157ab290710ca2ae75ee096abc2a80a7f66b5b1a04aeb0c80",
+          "size": 2297950,
+          "source": "E:/muwindown/.work/s-sr/m7-out/s-shootingbrake-v100-registerfix-20261203-084511-r1.json"
+        },
+        {
+          "path": "E:\\muwindown\\哪吒S猎装\\out\\1.0.0\\s-shootingbrake-v100-registerfix-20261203-084511-r1.aep.json",
+          "sha256": "eeaf267636be5ab1219b2c336caaf60c3f929dfd4b47bef212952f4a495007a9",
+          "size": 1257,
+          "source": "E:/muwindown/.work/s-sr/m7-out/s-shootingbrake-v100-registerfix-20261203-084511-r1.aep.json"
+        }
+      ],
+      "accepted": true,
+      "successfulAt": "2026-12-03T10:18:08.303747+08:00",
+      "archiveRestoreVerified": false,
+      "baselineAssessed": false,
+      "activeBaseline": false,
+      "activeConsumers": [],
+      "reception": {
+        "path": "E:\\muwindown\\.work\\s-sr\\m7-register-fix\\mainline-artifact-acceptance.json",
+        "sha256": "bc6e6ab0961edfc93a4dd44f475a517a4dff6a9e3a517b9e56fcbd146dda02b5"
+      },
+      "ledgerSha256AtCommit": "becf075d4cf31c50d38b1c3ec37b04e0543185cb8235baab6430590d2a7c1e8c"
+    }
+  ]
+}

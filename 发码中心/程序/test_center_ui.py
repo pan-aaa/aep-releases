@@ -265,6 +265,7 @@ class CenterTests(unittest.TestCase):
         view.lookup_vin();self.wait_for_view(window,view)
         self.assertEqual(view.correct_button.winfo_manager(),'grid')
         self.assertEqual(view.history_button.winfo_manager(),'grid')
+        self.assertEqual(view.auth_button.winfo_manager(),'')
         self.assertTrue(any(event['event']=='button_visibility' for event in
             (json.loads(line) for line in view.activity.path.read_text('utf8').splitlines())))
         self.assertIn('清除错发包',view.authorization_hint.get())
@@ -324,6 +325,28 @@ class CenterTests(unittest.TestCase):
         self.assertEqual(view.open_authorization_button.winfo_manager(),'grid')
         self.assertEqual(str(view.copy_button['state']),'normal')
         self.assertEqual(str(view.open_authorization_button['state']),'normal')
+        view.copy_button.invoke()
+        self.assertIn('临时码',window.clipboard_get())
+
+    def test_delivery_preview_then_open_directory(self):
+        window=tk.Tk();self.addCleanup(window.destroy)
+        view=ToolWindow(window,self.service);view.activity=Events(self.root/'delivery-ui.log')
+        profile='s-hunter-fresh-sr-r1'
+        view.product.set(profile);view.version.set('1.0.0');view.build.set('ui-fixture')
+        item=dict(product=profile,profile=profile,buildId='ui-fixture',label='临时软件包',activationMode='vin',
+            available=True,signable=True,testOnly=False,features=[],version='1.0.0',aep=str(self.root/'fixture.aep'))
+        view.builds={'ui-fixture':item};view.sync_buttons();window.update()
+        self.assertEqual(view.delivery_button.winfo_manager(),'grid')
+        self.assertEqual(view.open_button.winfo_manager(),'')
+        with patch('product_ui.Catalog') as catalog,patch('product_ui.describe',return_value='取包核对完成'):
+            catalog.return_value.delivery_preview.return_value=item
+            view.delivery_button.invoke();self.wait_for_view(window,view)
+            self.assertEqual(view.open_button.winfo_manager(),'grid')
+            self.assertEqual(str(view.open_button['state']),'normal')
+            catalog.return_value.validate_preview.return_value=item
+            with patch('product_ui.os.startfile') as open_folder:
+                view.open_button.invoke();self.wait_for_view(window,view)
+                open_folder.assert_called_once_with(str(Path(item['aep']).parent))
 
     def test_high_dpi_compact_window(self):
         window=tk.Tk();self.addCleanup(window.destroy);window.tk.call('tk','scaling',2.0)

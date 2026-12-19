@@ -500,7 +500,7 @@ class ToolWindow:
         self.links_button.configure(state='normal' if self.service and not self.busy else 'disabled')
         show_delivery=bool(item.get('available'))
         show_open=bool(self.state.preview and not self.auth and not self.existing_authorization)
-        show_auth=bool(current_query and item.get('activationMode')=='vin' and full_vin)
+        show_auth=bool(current_query and item.get('activationMode')=='vin' and full_vin and not (check=='blocked' and show_clear))
         show_confirm=bool(self.auth and self.state.preview and not self.existing_authorization)
         show_copy=bool(self.results or self.existing_authorization)
         show_authorization_directory=bool(self.latest_authorization_file or self.existing_authorization)

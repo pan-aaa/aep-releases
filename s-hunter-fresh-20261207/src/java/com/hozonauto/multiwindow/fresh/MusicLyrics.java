@@ -21,6 +21,7 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -93,6 +94,7 @@ public final class MusicLyrics {
     private final android.content.Context application;
     private int lastInput = -1;
     private Future<?> search;
+    private AtomicBoolean searchCancelled;
     private MusicPlayback.Snapshot latest;
     private Document playerDocument;
     private Document localDocument;
@@ -300,6 +302,8 @@ public final class MusicLyrics {
         final int currentRequest = request;
         final String expectedTrack = track;
         final long duration = Math.max(0, snapshot.duration);
+        final AtomicBoolean cancelled = new AtomicBoolean();
+        searchCancelled = cancelled;
         log(currentRequest, 2, RESULT_NONE, playerDocument == null ? 0 : 1);
         try {
             search = SEARCHER.submit(new Runnable() {
@@ -309,7 +313,7 @@ public final class MusicLyrics {
                     Document parsed = null;
                     try {
                         LyricSearch.Outcome found = LyricSearch.find(application, expectedTrack, title, artist, album,
-                                duration, currentRequest, snapshot);
+                                duration, currentRequest, snapshot, cancelled);
                         transientFailure = found.retryable;
                         if (Thread.currentThread().isInterrupted()) {
                             log(currentRequest, 5, RESULT_CANCELLED, 1);
@@ -327,7 +331,7 @@ public final class MusicLyrics {
                     final boolean retry = transientFailure;
                     if (!main.post(new Runnable() {
                         public void run() {
-                            if (closed || currentRequest != request || !expectedTrack.equals(track) || activeSynced()
+                            if (closed || cancelled.get() || currentRequest != request || !expectedTrack.equals(track) || activeSynced()
                                     || latest == null || !latest.connected) {
                                 log(currentRequest, 5, RESULT_CANCELLED, 1);
                                 return;
@@ -355,6 +359,8 @@ public final class MusicLyrics {
     }
 
     private void cancelSearch(int reason) {
+        if (searchCancelled != null) searchCancelled.set(true);
+        searchCancelled = null;
         main.removeCallbacks(lookup);
         if (pendingLookup) log(request, 5, RESULT_CANCELLED, reason);
         pendingLookup = false;
@@ -689,7 +695,13 @@ public final class MusicLyrics {
             oemIndex = Math.max(0, index);
             if (!raw.equals(oemRaw)) {
                 oemRaw = raw;
-                oemPlayerDocument = parse(raw);
+                int conflict = source == 1 ? 0 : new LyricMatch(title, artist, duration).conflicts(LyricMatch.clean(raw));
+                Document incoming = conflict != 0 || LyricSearch.isPlaceholder(raw) ? null : parse(raw);
+                int decision = incoming == null ? conflict != 0 ? 2 : 1
+                        : oemPlayerDocument != null && oemPlayerDocument.synced && !incoming.synced ? 4 : 0;
+                if (decision == 0) oemPlayerDocument = incoming;
+                Diagnostic.lyricTrace(oemRequest, 60, 1, decision, source,
+                        oemPlayerDocument == null ? 0 : oemPlayerDocument.result, raw.length());
             }
             Document previous = oemDocument;
             document = oemPlayerDocument;
@@ -731,25 +743,29 @@ public final class MusicLyrics {
     public static void oemLyric(int source, int index, List<?> lyrics, View mediaInfoView) {
         if (mediaInfoView == null) return;
         String raw = listText(lyrics);
-        Document parsed = parse(raw);
         Document document;
         boolean clear;
         long position;
         synchronized (OEM_LOCK) {
-            if (source != oemSource) {
-                resetOemLocked();
-                oemSource = source;
-                oemRequest = nextRequest();
-                log(oemRequest, 1, RESULT_NONE, detailSource(source));
+            if (source != oemSource || oemInfo == null || oemTrack.isEmpty()) {
+                Diagnostic.lyricTrace(oemRequest, 60, 3, 3, source, 0, raw.length());
+                return;
             }
+            int conflict = source == 1 ? 0 : new LyricMatch(readString(oemInfo, "getTitle"),
+                    readString(oemInfo, "getArtist"), readLong(oemInfo, "getDuration")).conflicts(LyricMatch.clean(raw));
+            Document parsed = conflict != 0 || LyricSearch.isPlaceholder(raw) ? null : parse(raw);
+            int decision = parsed == null ? conflict != 0 ? 2 : 1
+                    : oemPlayerDocument != null && oemPlayerDocument.synced && !parsed.synced ? 4 : 0;
+            if (!raw.equals(oemRaw)) Diagnostic.lyricTrace(oemRequest, 60, 2, decision, source,
+                    decision == 0 ? parsed.result : oemPlayerDocument == null ? 0 : oemPlayerDocument.result, raw.length());
             oemIndex = Math.max(0, index);
             oemRaw = raw;
-            oemPlayerDocument = parsed;
+            if (decision == 0) oemPlayerDocument = parsed;
             Document previous = oemDocument;
-            document = parsed;
-            if (source == 1 && (parsed == null || !parsed.synced) && oemScrolling)
+            document = oemPlayerDocument;
+            if (source == 1 && (document == null || !document.synced) && oemScrolling)
                 document = oemScrollDocumentLocked();
-            else if (parsed != null && parsed.synced) {
+            else if (document != null && document.synced) {
                 oemScrolling = false;
                 OEM_SCROLL_LINES.clear();
             }
@@ -851,6 +867,7 @@ public final class MusicLyrics {
     }
 
     private static void resetOemLocked() {
+        oemRequest = nextRequest();
         oemSource = -1;
         oemIndex = 0;
         oemPosition = 0;

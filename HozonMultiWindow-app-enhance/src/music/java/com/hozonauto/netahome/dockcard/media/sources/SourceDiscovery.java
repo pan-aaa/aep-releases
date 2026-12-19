@@ -72,7 +72,8 @@ final class SourceDiscovery {
             for(ApplicationInfo app:pm.getInstalledApplications(PackageManager.MATCH_DISABLED_COMPONENTS))
                 if(app.category==ApplicationInfo.CATEGORY_AUDIO) reasons.put(app.packageName,"系统音频分类");
         } catch(SecurityException denied) { restricted=true; }
-        reasons.put("com.luna.music.car","已知适配"); reasons.put("com.fenghuolun.audio.player","已知适配");
+        reasons.put("com.luna.music","已知适配"); reasons.put("com.luna.music.car","已知适配");
+        reasons.put("com.fenghuolun.audio.player","已知适配");
         reasons.put("com.tencent.qqmusiccar","原厂应用"); reasons.put("com.netease.cloudmusic.iot","原厂应用");
         ArrayList<Found> result=new ArrayList<Found>();
         for(Map.Entry<String,String> value:reasons.entrySet()) {
